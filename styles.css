@@ -12,7 +12,7 @@
   --sage: #788b74;
   --sage-pale: #e4e9e1;
   --copper: #b88959;
-  --gutter: clamp(22px, 5.4vw, 88px);
+  --gutter: max(clamp(24px, 5vw, 88px), calc((100vw - 1720px) / 2 + 20px));
   --serif: Georgia, "Times New Roman", serif;
   --sans: Aptos, "Segoe UI", Arial, sans-serif;
 }
@@ -146,7 +146,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   transition: color .22s ease, background .22s ease, border-color .22s ease;
 }
 
-.nav-contact span { margin-left: 8px; }
 .primary-nav .nav-contact:hover { border-color: var(--navy); color: white; background: var(--navy); }
 
 .menu-toggle { display: none; }
@@ -200,7 +199,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   margin: 0;
   color: var(--navy);
   font-family: var(--serif);
-  font-size: clamp(66px, 7.5vw, 112px);
+  font-size: clamp(66px, 8vw, 126px);
   font-weight: 400;
   letter-spacing: -.075em;
   line-height: .88;
@@ -214,7 +213,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 
 .hero-lead {
-  max-width: 590px;
+  max-width: 700px;
   margin: 34px 0 0;
   color: #43515a;
   font-family: var(--serif);
@@ -226,7 +225,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .hero-lead span { color: var(--sage); }
 
 .hero-description {
-  max-width: 520px;
+  max-width: 610px;
   margin: 16px 0 0;
   color: var(--muted);
   font-size: 14px;
@@ -247,7 +246,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 25px;
+  gap: 0;
   border: 1px solid transparent;
   border-radius: 999px;
   font-size: 11px;
@@ -255,9 +254,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   transition: transform .24s ease, background .24s ease, color .24s ease, border-color .24s ease;
 }
 
-.button span { transition: transform .24s ease; }
 .button:hover { transform: translateY(-2px); }
-.button:hover span { transform: translate(2px, -2px); }
 .button-dark { color: white; background: var(--navy); }
 .button-dark:hover { background: #254760; }
 .button-outline { border-color: rgba(23, 46, 66, .24); color: var(--navy); }
@@ -419,8 +416,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .section {
   padding: clamp(84px, 9.5vw, 142px) var(--gutter);
   display: grid;
-  grid-template-columns: clamp(120px, 14vw, 205px) minmax(0, 1fr);
-  gap: clamp(18px, 4vw, 58px);
+  grid-template-columns: clamp(110px, 10vw, 160px) minmax(0, 1fr);
+  gap: clamp(18px, 3.2vw, 48px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -438,14 +435,14 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .section-rail span:first-child { color: var(--copper); }
 
 .section-content { min-width: 0; }
-.section-heading { max-width: 1040px; }
+.section-heading { max-width: 1200px; }
 .section-heading .eyebrow { margin-bottom: 17px; }
 
 .section h2 {
   margin: 0;
   color: var(--navy);
   font-family: var(--serif);
-  font-size: clamp(45px, 6vw, 82px);
+  font-size: clamp(45px, 6.2vw, 88px);
   font-weight: 400;
   letter-spacing: -.065em;
   line-height: .99;
@@ -521,7 +518,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   gap: 40px;
 }
 .section-aside {
-  max-width: 310px;
+  max-width: 420px;
   margin: 0 0 7px;
   color: #bdc5c6;
   font-size: 12px;
@@ -534,7 +531,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   min-height: 106px;
   padding: 16px 2px;
   display: grid;
-  grid-template-columns: 44px minmax(220px, 1fr) minmax(130px, .62fr) 112px 35px;
+  grid-template-columns: 44px minmax(220px, 1fr) minmax(130px, .62fr) 112px;
   align-items: center;
   gap: 16px;
   border: 0;
@@ -550,7 +547,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .project-name {
   color: #f8f7f1;
   font-family: var(--serif);
-  font-size: clamp(24px, 3vw, 37px);
+  font-size: clamp(25px, 3.2vw, 42px);
   letter-spacing: -.04em;
   line-height: 1.1;
 }
@@ -564,19 +561,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   font-size: 9px;
   white-space: nowrap;
 }
-.row-arrow {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, .27);
-  border-radius: 50%;
-  color: #e0c49f;
-  transition: color .22s ease, background .22s ease, transform .22s ease;
+.project-row:hover .project-name,
+.project-row:focus-visible .project-name {
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 196, 159, .68);
+  text-underline-offset: 6px;
 }
-.project-row:hover .row-arrow { color: var(--navy); background: #e1d0b6; transform: rotate(45deg); }
 .project-disclaimer { margin: 21px 0 0; color: #aeb9ba; font-size: 10px; line-height: 1.7; }
-.project-disclaimer span { margin-right: 7px; color: #d6bd9d; }
 
 .focus-grid {
   margin-top: clamp(42px, 6vw, 76px);
@@ -678,13 +669,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   line-height: .95;
 }
 .contact-copy h2 em { color: #c5d0bf; font-weight: 400; }
-.contact-copy > p:last-child { max-width: 540px; margin: 24px 0 0; color: #c0c9c9; font-size: 12px; line-height: 1.8; }
+.contact-copy > p:last-child { max-width: 620px; margin: 24px 0 0; color: #c0c9c9; font-size: 12px; line-height: 1.8; }
 .contact-links { border-top: 1px solid rgba(255, 255, 255, .27); }
 .contact-links a {
   min-height: 76px;
   padding: 14px 2px;
   display: grid;
-  grid-template-columns: 1fr 24px;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto;
   align-items: center;
   border-bottom: 1px solid rgba(255, 255, 255, .18);
@@ -692,8 +683,18 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 .contact-links a:hover { padding-right: 10px; padding-left: 10px; background: rgba(255, 255, 255, .045); }
 .contact-links a span { color: #aab8b8; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.contact-links a strong { min-width: 0; overflow-wrap: anywhere; color: #f8f7f1; font-size: 12px; font-weight: 550; }
-.contact-links a i { grid-column: 2; grid-row: 1 / 3; justify-self: end; color: #d0b28b; font-size: 15px; font-style: normal; }
+.contact-links a strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #f8f7f1;
+  font-size: 12px;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color .2s ease, opacity .2s ease;
+}
+.contact-links a:hover strong { opacity: .84; text-decoration-color: currentColor; }
 
 .site-footer {
   min-height: 72px;
@@ -707,8 +708,14 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   font-size: 9px;
 }
 .site-footer b { font-weight: 500; }
-.site-footer a { color: #e5e2d7; transition: color .2s ease; }
-.site-footer a:hover { color: #d9b789; }
+.site-footer a {
+  color: #e5e2d7;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.site-footer a:hover { color: #d9b789; text-decoration-color: currentColor; }
 
 .project-dialog {
   width: min(760px, calc(100% - 32px));
@@ -768,7 +775,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   .hero-art { min-height: 400px; }
   .section { grid-template-columns: 120px minmax(0, 1fr); gap: 24px; }
   .profile-layout { grid-template-columns: minmax(200px, .7fr) minmax(0, 1.3fr); gap: 40px; }
-  .project-row { grid-template-columns: 35px minmax(180px, 1fr) 110px 35px; gap: 12px; }
+  .project-row { grid-template-columns: 35px minmax(180px, 1fr) 110px; gap: 12px; }
   .project-type { display: none; }
   .focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .focus-item-featured { grid-column: span 2; min-height: 290px; }
@@ -849,14 +856,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   .project-row {
     min-height: 90px;
     padding: 14px 0;
-    grid-template-columns: 28px minmax(0, 1fr) 32px;
+    grid-template-columns: 28px minmax(0, 1fr);
     grid-template-rows: auto auto;
     gap: 6px 10px;
   }
   .project-row:hover { padding-right: 3px; padding-left: 3px; }
   .project-name { font-size: clamp(22px, 6vw, 30px); }
   .project-status { grid-column: 2; grid-row: 2; justify-self: start; padding: 5px 8px; font-size: 8px; }
-  .row-arrow { grid-column: 3; grid-row: 1 / 3; }
   .focus-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
   .focus-item, .focus-item-featured { grid-column: auto; min-height: 270px; }
   .focus-item h3 { font-size: 29px; }
