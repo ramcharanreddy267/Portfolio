@@ -32,15 +32,6 @@ document.querySelectorAll(".fact").forEach((fact) => {
   });
 });
 
-const responsibilityToggle = document.querySelector(".details-toggle");
-const responsibilityPanel = document.querySelector(".details-panel");
-responsibilityToggle?.addEventListener("click", () => {
-  const open = responsibilityToggle.getAttribute("aria-expanded") === "true";
-  responsibilityToggle.setAttribute("aria-expanded", String(!open));
-  responsibilityToggle.querySelector("span").textContent = open ? "+" : "−";
-  responsibilityPanel?.classList.toggle("open", !open);
-});
-
 const topbar = document.querySelector(".topbar");
 const progress = document.querySelector(".progress");
 function updateScroll() {
@@ -51,6 +42,10 @@ function updateScroll() {
 }
 window.addEventListener("scroll", updateScroll, { passive: true });
 updateScroll();
+
+document.querySelectorAll(
+  ".section-index, .profile-main, .projects-head, .project-card, .capabilities-main, .contact .section-kicker, .contact h2, .contact-links a, .skill-cloud span"
+).forEach((element) => element.classList.add("reveal"));
 
 const revealElements = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
@@ -68,6 +63,20 @@ if ("IntersectionObserver" in window) {
   });
 } else {
   revealElements.forEach((element) => element.classList.add("visible"));
+}
+
+const sections = document.querySelectorAll("#profile, #projects, #skills, #contact");
+const navLinks = document.querySelectorAll(".nav a[href^='#']");
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => {
+        link.classList.toggle("current", link.getAttribute("href") === `#${entry.target.id}`);
+      });
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  sections.forEach((section) => sectionObserver.observe(section));
 }
 
 const cursor = document.querySelector(".cursor");
