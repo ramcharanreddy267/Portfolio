@@ -1,0 +1,203 @@
+:root {
+  --navy: #0b1f33;
+  --ink: #17202a;
+  --paper: #f7f7f4;
+  --white: #fff;
+  --grey: #68717a;
+  --line: #dfe3e6;
+  --accent: #9b7a45;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+.project-header {
+  height: 74px;
+  color: #fff;
+  background: var(--navy);
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+.project-header-inner {
+  max-width: 1120px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.back-link {
+  font-size: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.5);
+  padding-bottom: 5px;
+}
+
+.project-hero {
+  color: #fff;
+  background: var(--navy);
+}
+.project-hero-inner {
+  max-width: 1120px;
+  min-height: 390px;
+  margin: 0 auto;
+  padding: 74px 28px 64px;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: end;
+  gap: 30px;
+}
+.project-index {
+  align-self: start;
+  color: #bda26f;
+  font-family: "Libre Baskerville", serif;
+  font-size: 13px;
+}
+.project-category {
+  margin: 0 0 16px;
+  color: #b6c2cb;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.project-hero h1 {
+  max-width: 850px;
+  margin: 0;
+  font-family: "Libre Baskerville", serif;
+  font-size: clamp(44px, 6vw, 68px);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+.status-label {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255,255,255,.28);
+  color: #d6dde2;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.project-body {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 80px 28px 110px;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 60px;
+}
+.project-aside {
+  border-top: 1px solid var(--ink);
+}
+.project-aside dl { margin: 0; }
+.project-aside div {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.project-aside dt {
+  margin-bottom: 7px;
+  color: #929a9f;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.project-aside dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.project-content { max-width: 780px; }
+.project-section {
+  padding: 0 0 42px;
+  margin: 0 0 42px;
+  border-bottom: 1px solid var(--line);
+}
+.project-section:last-child { margin-bottom: 0; }
+.project-section h2 {
+  margin: 0 0 18px;
+  font-family: "Libre Baskerville", serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+.project-section p {
+  margin: 0;
+  color: #56616a;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.placeholder-box {
+  margin-top: 18px;
+  padding: 18px;
+  border-left: 2px solid var(--accent);
+  background: #efefea;
+  color: #657079;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.deliverables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+.deliverable {
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #737c83;
+  font-size: 11px;
+}
+.deliverable strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.project-footer {
+  color: #fff;
+  background: var(--navy);
+}
+.project-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 34px 28px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  .project-header-inner,
+  .project-hero-inner,
+  .project-body,
+  .project-footer-inner { padding-left: 20px; padding-right: 20px; }
+  .project-hero-inner {
+    min-height: 360px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .project-index { align-self: auto; }
+  .project-hero h1 { font-size: 42px; }
+  .project-body {
+    grid-template-columns: 1fr;
+    padding-top: 56px;
+  }
+  .deliverables { grid-template-columns: 1fr; }
+  .project-footer-inner {
+    height: 90px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
