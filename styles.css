@@ -1700,6 +1700,10 @@ body * {
 }
 
 @media (max-width: 760px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .section,
   .projects {
     grid-template-columns: minmax(0, 1fr);
