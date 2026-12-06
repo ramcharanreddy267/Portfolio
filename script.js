@@ -44,7 +44,7 @@ window.addEventListener("scroll", updateScroll, { passive: true });
 updateScroll();
 
 document.querySelectorAll(
-  ".section-index, .profile-main, .projects-head, .project-card, .capabilities-main, .contact .section-kicker, .contact h2, .contact-links a, .skill-cloud span"
+  ".section-index, .profile-main, .projects-head, .project-card, .capabilities-main, .capability-card, .contact .section-kicker, .contact h2, .contact-links a, .skill-cloud span"
 ).forEach((element) => element.classList.add("reveal"));
 
 const revealElements = document.querySelectorAll(".reveal");
