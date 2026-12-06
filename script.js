@@ -47,7 +47,7 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 
 const revealElements = document.querySelectorAll(
-  ".section-rail, .section-heading, .profile-intro, .profile-detail, .project-row, .focus-item, .contact-copy, .contact-links a"
+  ".section-heading, .profile-intro, .profile-detail, .project-row, .focus-item, .contact-copy, .contact-links a"
 );
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
