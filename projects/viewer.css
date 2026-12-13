@@ -101,3 +101,20 @@ dialog .sheet-scroll table {
   .project-aside dd { overflow-wrap: anywhere; }
 }
 dialog .sheet-scroll th[colspan="1"] { position: static; }
+.project-feature .model-viewer { height: clamp(400px, 55vh, 640px); }
+.model-viewer .sheet-toggle {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+}
+.sheet-scroll table[aria-label="Model"] {
+  min-width: calc(1080px * var(--zoom, 1));
+  font-size: calc(13px * var(--zoom, 1));
+}
+.sheet-scroll table[aria-label="Model"] th[colspan="8"] {
+  background: var(--navy);
+  color: white;
+  padding: .8em;
+}
+@media (max-width: 540px) {
+  .sheet-scroll table[aria-label="Model"] th { position: static; }
+}

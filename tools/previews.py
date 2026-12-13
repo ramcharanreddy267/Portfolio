@@ -1,5 +1,6 @@
 """Export selected worksheet cells using Excel's cached results. Never save the workbook."""
 import json
+from datetime import datetime
 from pathlib import Path
 
 from openpyxl import load_workbook
@@ -7,7 +8,7 @@ from openpyxl.cell.cell import MergedCell
 
 ROOT = Path(__file__).resolve().parents[1] / "projects"
 MODELS = {
-    "UltraTech_Kesoram_WSP": ["Summary", "Earnings", "Funding"],
+    "UltraTech_Kesoram_WSP": ["Model", "Summary", "Earnings", "Funding"],
     "Persistent_Systems_Project_2_Expanded": ["Summary", "DCF", "Capital", "Sensitivity"],
     "Asian_Paints_Revised": ["Overview", "Income", "Balance", "Cash"],
 }
@@ -16,6 +17,10 @@ MODELS = {
 def display(value, fmt):
     if value is None:
         return ""
+    if isinstance(value, datetime):
+        return value.strftime("%d %b %Y")
+    if fmt == "0.0000000":
+        return f"{value:.7f}"
     if not isinstance(value, (int, float)) or fmt == "General":
         return str(value)
     if value == 0 and fmt.endswith(';"-"'):
@@ -63,11 +68,23 @@ def export(sheet, formulas, model):
         for i in range(col.min, min(col.max, len(widths)) + 1):
             widths[i - 1] = round(col.width, 2)
 
+    # The merger model uses B:I for content. Notes in I extend into blank columns.
+    merger = sheet.title == "Model" and model == "UltraTech_Kesoram_WSP"
+    if merger:
+        widths = widths[1:9]
+        widths[-1] = 24
+
     styles = []
     rows = []
     for row in sheet.rows:
         if not any(c.value is not None for c in formulas[sheet.title][row[0].row]):
             continue
+        if merger:
+            row = row[1:9]
+            # Excel lets long headings spill over adjacent empty cells.
+            if row[0].value and not any(c.value is not None for c in row[1:]):
+                spans[row[0].coordinate] = len(row)
+                row = row[:1]
         cells = []
         for c in row:
             if isinstance(c, MergedCell):

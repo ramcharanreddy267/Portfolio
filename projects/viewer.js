@@ -1,5 +1,6 @@
 (() => {
-  const base = new URL("previews/", document.currentScript.src);
+  const source = new URL(document.currentScript.src);
+  const base = new URL("previews/", source);
 
   function tableFor(name, { widths, rows, styles }) {
     const table = document.createElement("table");
@@ -31,7 +32,7 @@
         <div class="sheet-options"></div>
         <div class="sheet-actions">
           ${dialog ? '<button aria-label="Zoom out">−</button><output></output><button aria-label="Zoom in">+</button>' : ''}
-          <button class="sheet-toggle">${dialog ? "Close" : "Enlarge"}</button>
+          <button class="sheet-toggle">${dialog ? "Close" : "Full screen"}</button>
         </div>
       </div>
       <div class="sheet-scroll" tabindex="0" role="region"></div>`;
@@ -89,6 +90,7 @@
       modal.showModal();
       document.documentElement.classList.add("sheet-open");
     }
+    toggle.setAttribute("aria-haspopup", "dialog");
     toggle.onclick = enlarge;
     area.onclick = () => {
       if (window.getSelection().isCollapsed) enlarge();
@@ -97,7 +99,7 @@
 
   async function load(root) {
     try {
-      const response = await fetch(new URL(root.dataset.model + ".json", base));
+      const response = await fetch(new URL(root.dataset.model + ".json" + source.search, base));
       if (!response.ok) throw new Error(response.status);
       const sheets = await response.json();
       display(root, sheets, Object.keys(sheets)[0], false);
