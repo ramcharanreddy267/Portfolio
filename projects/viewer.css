@@ -8,7 +8,7 @@
   min-width: 0;
   color: var(--ink);
   background: var(--paper);
-  height: clamp(370px, 32vw, 550px);
+  height: clamp(380px, 32vw, 456px);
   border: 1px solid var(--line);
 }
 .model-viewer:not(dialog), dialog.model-viewer[open] {
@@ -16,58 +16,50 @@
   flex-direction: column;
 }
 #worksheets .model-viewer { height: 65vh; min-height: 360px; }
-.sheet-tools, .sheet-options, .sheet-actions {
+.sheet-tools, .sheet-actions {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 8px;
 }
 .sheet-tools {
   justify-content: space-between;
-  padding: 5px 12px;
-  gap: 4px;
+  padding: 8px 14px;
   background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
-.model-viewer button, .sheet-actions output {
-  font: 600 12px/1.2 var(--sans);
-  color: var(--muted);
+.sheet-tools :is(button, output, select, a) {
+  font: 600 13px/1.25 var(--sans);
+  color: var(--navy);
   background: transparent;
+  padding: 10px;
   border: 0;
-  padding: 12px 10px;
+  white-space: nowrap;
 }
-.model-viewer button { cursor: pointer; }
-.model-viewer button:focus-visible, .sheet-scroll:focus-visible {
+.sheet-tools :is(button, select) { cursor: pointer; }
+.sheet-tools select { min-width: 0; padding-left: 0; text-overflow: ellipsis; }
+.model-viewer :focus-visible {
   outline: 2px solid var(--copper);
   outline-offset: -2px;
 }
-.model-viewer button:hover, .model-viewer button[aria-pressed=true] {
-  color: var(--navy);
+.sheet-tools .sheet-toggle { border: 1px solid var(--line); }
+.sheet-tools :is(button,a):hover, .sheet-tools button[aria-pressed=true] {
   box-shadow: inset 0 -2px var(--copper);
 }
-.sheet-actions button { color: var(--navy); }
-.sheet-actions button[aria-label] { font-size: 18px; }
-.sheet-actions button:disabled { opacity: .4; }
+.sheet-actions button[aria-label] { font-size: 19px; }
+.sheet-actions output { min-width: 6ch; padding: 0; text-align: center; }
 .sheet-scroll {
   flex: 1;
+  min-height: 0;
   overflow: auto;
   background: white;
-  cursor: zoom-in;
-  container-type: inline-size;
 }
-.sheet-scroll table {
+.sheet-scroll img {
+  display: block;
   width: 100%;
-  min-width: 710px;
-  table-layout: fixed;
-  border-collapse: collapse;
-  font: 12px/1.35 Arial, sans-serif;
-  font-size: clamp(11px, 1.5cqw, 16px);
-  font-variant-numeric: tabular-nums;
+  min-width: 940px;
+  height: auto;
+  cursor: zoom-in;
 }
-.sheet-scroll :is(td, th) {
-  border-bottom: 1px solid #e3e7eb;
-  padding: .46em .36em;
-  overflow-wrap: anywhere;
-}
-.sheet-scroll tr:first-child th { padding: .75em .5em; }
 .sheet-open { overflow: hidden; }
 dialog.model-viewer {
   position: fixed;
@@ -78,74 +70,20 @@ dialog.model-viewer {
   height: 100%;
   max-width: none;
   max-height: none;
+  border: 0;
 }
-dialog .sheet-scroll { cursor: auto; overscroll-behavior: contain; }
+dialog .sheet-scroll { background: var(--navy); overscroll-behavior: contain; }
+dialog .sheet-scroll img { min-width: 0; margin: auto; cursor: auto; }
+dialog .sheet-tools { flex-wrap: wrap; }
+dialog .sheet-toggle { background: var(--navy); color: white; }
+@media (max-width: 850px) {
+  dialog .sheet-actions { order: 1; width: 100%; justify-content: center; }
+  dialog .sheet-tools select { max-width: calc(100% - 165px); }
+}
 @media (max-width: 600px) {
-  .sheet-tools { padding: 4px; }
-  .model-viewer button { padding: 12px 6px; font-size: 11px; }
-  .sheet-actions { margin-left: auto; }
-}
-.sheet-scroll th[colspan="1"] {
-  position: sticky;
-  left: 0;
-  background-color: white;
-  box-shadow: 1px 0 #e3e7eb;
-}
-@media (max-width: 720px) {
-
-  .project-aside dd { overflow-wrap: anywhere; }
-}
-dialog .sheet-scroll th[colspan="1"] { position: static; }
-.project-feature .model-viewer { height: clamp(400px, 55vh, 640px); }
-.model-viewer .sheet-toggle {
-  padding: 9px 14px;
-  border: 1px solid var(--line);
-}
-.sheet-scroll table[aria-label="Model"] {
-  min-width: 1080px;
-  font-size: 13px;
-}
-.sheet-scroll table[aria-label="Model"] th[colspan="8"] {
-  background: var(--navy);
-  color: white;
-  padding: .8em;
-}
-@media (max-width: 540px) {
-  .sheet-scroll table[aria-label="Model"] th { position: static; }
-}
-
-dialog.model-viewer .sheet-scroll {
-  container-type: normal;
-  background: var(--navy);
-  padding: 12px;
-  min-height: 0;
-}
-.sheet-frame {
-  margin: auto;
-  overflow: hidden;
-}
-.sheet-pages {
-  transform-origin: top left;
-  width: max-content;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-}
-.sheet-pages.compare { flex-direction: row; }
-dialog .sheet-pages table {
-  font-size: 16px;
-  width: 1160px;
-  flex: none;
-  background: white;
-}
-dialog .sheet-pages :is(th, td) { padding: .32em .5em; }
-dialog .sheet-pages table[aria-label="Model"] { font-size: 15px; }
-dialog .sheet-actions output { min-width: 5ch; text-align: center; }
-dialog .sheet-tools { padding: 8px 16px; }
-dialog .sheet-actions .sheet-toggle { background: var(--navy); color: white; }
-@media (max-width: 620px) {
-  dialog .sheet-tools { padding: 4px; }
-  dialog .sheet-actions { margin: 0; justify-content: space-between; width: 100%; }
-  dialog .sheet-actions :is(button, output) { padding: 8px 4px; }
+  .project-feature .model-viewer { height: 340px; }
+  .sheet-tools { padding: 6px; gap: 4px; }
+  .sheet-tools :is(button, select, a) { padding: 10px 5px; font-size: 12px; }
+  .sheet-scroll img { min-width: 840px; }
+  dialog .sheet-scroll img { min-width: 0; }
 }
