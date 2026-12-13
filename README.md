@@ -40,34 +40,32 @@ page. The homepage and detail pages share `projects/viewer.js` and
 
 ### Replace a workbook and refresh the previews
 
-1. Recalculate and save the workbook in Excel so formula results are cached.
-   Replace the matching file in `projects/` using the same name and case.
-2. From the repository root, run the following with Python 3 in a virtual
-   environment. Only preview generation requires openpyxl.
+1. Recalculate and save the model in Excel. Replace the matching file in
+   `projects/` with the same filename and case.
+2. Install LibreOffice Calc with the `soffice` command available. Use the
+   original fonts where licensed, or Carlito and Liberation Sans as substitutes.
+   In a Python virtual environment run these commands from the repository root.
 
    ```sh
-   python3 -m pip install 'openpyxl>=3.1,<4'
+   python3 -m pip install openpyxl pymupdf Pillow lxml
    python3 tools/previews.py
    ```
 
-3. Compare the generated tables with Excel, especially after changing sheet
-   names, layouts or formats. Update the selected sheets in `MODELS` and the
-   Persistent Systems unit rules in `formatted()` if the relevant rows moved.
-   Check that the project text still matches the model. Commit the workbook
-   and its regenerated `projects/previews/*.json` together.
-
-The generator reads saved values without recalculating or saving workbooks.
-It exports selected rows, horizontal merges, column proportions, basic cell
-styles and number formats. It skips empty rows and embedded charts. Some
-Persistent Systems cells use Excel General format, so the preview displays
-their units using worksheet headers and rounds to two decimal places.
-Download Excel for formulas, charts, sources and full precision.
+3. Inspect the lossless WebP renders under `projects/previews/` against Excel.
+   Check labels, cached figures, charts, heatmaps and number formats. Calc may
+   recalculate formulas, display General numbers differently or substitute fonts.
+   The generator exports one page per sheet at 216 dpi. It uses temporary
+   copies to accommodate overflowing labels in Model, Overview and Funding.
+   Check those cell addresses if the layouts change. Every worksheet is public.
+4. Commit the workbook, JSON manifest and rendered images together. Update
+   the viewer script query version in the homepage and detail pages to refresh
+   browser caches. Remove obsolete images if sheets were removed.
 
 ### Add a project
 
-Add the workbook to `projects/` and map its filename without the extension to
-an ordered list of worksheet names in `tools/previews.py`. The first sheet
-opens by default. Run the generator above. Copy a featured article in
+Add the workbook to `projects/` and run the generator above. The first
+sheet opens by default unless the workbook has a Sensitivity sheet, which
+takes priority. Copy a featured article in
 `index.html` and a corresponding detail page in `projects/`. Update the text,
 page metadata, accessible labels, links and both `data-model` attributes
 to match the new workbook stem. Keep paths relative for GitHub Pages.

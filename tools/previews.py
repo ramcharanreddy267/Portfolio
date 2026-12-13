@@ -1,119 +1,114 @@
-"""Export selected worksheet cells using Excel's cached results. Never save the workbook."""
+"""Export each Excel sheet via LibreOffice Calc without saving the originals."""
 import json
-from datetime import datetime
+import subprocess
+from copy import deepcopy
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
+import fitz
+from lxml import etree as xml
 from openpyxl import load_workbook
-from openpyxl.cell.cell import MergedCell
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1] / "projects"
-MODELS = {
-    "UltraTech_Kesoram_WSP": ["Model", "Summary", "Earnings", "Funding"],
-    "Persistent_Systems_Project_2_Expanded": ["Summary", "DCF", "Capital", "Sensitivity"],
-    "Asian_Paints_Revised": ["Overview", "Income", "Balance", "Cash"],
-}
+OUT = ROOT / "previews"
+NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
-def display(value, fmt):
-    if value is None:
-        return ""
-    if isinstance(value, datetime):
-        return value.strftime("%d %b %Y")
-    if fmt == "0.0000000":
-        return f"{value:.7f}"
-    if not isinstance(value, (int, float)) or fmt == "General":
-        return str(value)
-    if value == 0 and fmt.endswith(';"-"'):
-        return "-"
-    spec = fmt.split(";")[0]
-    if spec == "0.00%":
-        result = f"{abs(value):.2%}"
-    elif spec == '0.00"x"':
-        result = f"{abs(value):.2f}x"
-    elif spec == "#,##0.00":
-        result = f"{abs(value):,.2f}"
-    else:
-        raise ValueError(f"Unsupported Excel format {fmt}")
-    if value < 0:
-        return f"({result})" if ";" in fmt else "-" + result
-    return result
+def render_copy(path, temp):
+    # Preserve charts, formula caches and conditional rules in the OOXML package.
+    with ZipFile(path) as src, ZipFile(temp / path.name, "w") as dest:
+        styles = xml.fromstring(src.read("xl/styles.xml"))
+        fonts = styles.find(NS + "fonts")
+        formats = styles.find(NS + "cellXfs")
+        changes = {}
+        for index, sheet in enumerate(load_workbook(path, read_only=True).sheetnames, 1):
+            key = f"xl/worksheets/sheet{index}.xml"
+            tree = xml.fromstring(src.read(key))
+            if path.stem == "UltraTech_Kesoram_WSP" and sheet == "Model":
+                # Extend the export area to include the notes spilling beyond I.
+                last = tree.find(f'.//{NS}row[@r="97"]')
+                if last is not None and last.find(f'.//{NS}c[@r="M97"]') is None:
+                    cell = xml.SubElement(last, NS + "c", r="M97", t="inlineStr")
+                    xml.SubElement(xml.SubElement(cell, NS + "is"), NS + "t").text = " "
+            if (path.stem, sheet) in {("Asian_Paints_Revised", "Overview"),
+                                      ("UltraTech_Kesoram_WSP", "Funding")}:
+                # Substitute fonts otherwise clip one label or omit the rupee glyph.
+                address = "A16" if sheet == "Overview" else "A2"
+                cell = tree.find(f'.//{NS}c[@r="{address}"]')
+                style = deepcopy(formats[int(cell.get("s"))])
+                if sheet == "Overview":
+                    style.find(NS + "alignment").set("shrinkToFit", "1")
+                else:
+                    font = deepcopy(fonts[int(style.get("fontId"))])
+                    font.find(NS + "name").set("val", "Carlito")
+                    style.set("fontId", str(len(fonts)))
+                    fonts.append(font)
+                    fonts.set("count", str(len(fonts)))
+                cell.set("s", str(len(formats)))
+                formats.append(style)
+                formats.set("count", str(len(formats)))
+            changes[key] = xml.tostring(tree)
+        changes["xl/styles.xml"] = xml.tostring(styles)
+        for item in src.infolist():
+            dest.writestr(item, changes.get(item.filename, src.read(item)))
 
 
-def rgb(color):
-    if color and color.type == "rgb":
-        return "#" + color.rgb[-6:]
+def render(path, temp):
+    render_copy(path, temp)
+    subprocess.run([
+        "soffice", "-env:UserInstallation=" + (temp / "profile").as_uri(),
+        "--headless", "--convert-to",
+        'pdf:calc_pdf_Export:{"SinglePageSheets":{"type":"boolean","value":"true"}}',
+        "--outdir", str(temp), str(temp / path.name)
+    ], check=True)
+    export(path, temp)
 
 
-def formatted(cell, model):
-    # These General cells have units defined by the Persistent worksheet headers.
-    fmt = cell.number_format
-    if model.startswith("Persistent_Systems") and fmt == "General":
-        row, col = cell.row, cell.column
-        if cell.parent.title == "Sensitivity" and 4 <= row <= 8 and col == 2:
-            fmt = "0.00%"
-        elif cell.parent.title == "Summary":
-            if 3 <= row <= 8:
-                fmt = {2: '0.00"x"', 6: '0.00%'}.get(col, "#,##0.00")
-            elif 32 <= row <= 43:
-                fmt = '0.00"x"' if col <= 4 else "#,##0.00"
-            elif 47 <= row <= 56:
-                fmt = '0.00"x"' if col == 4 else "#,##0.00"
-    return display(cell.value, fmt)
+def verify_sensitivity(sheet, page, image):
+    """Compare rendered cells with the workbook's min/base/max colour scales."""
+    for region in sheet.conditional_formatting:
+        rule = sheet.conditional_formatting[region][0].colorScale
+        colors = [bytes.fromhex(color.rgb[-6:]) for color in rule.color]
+        cells = [c for row in sheet[str(region.sqref)] for c in row]
+        values = [c.value for c in cells]
+        base = sheet[rule.cfvo[1].val.replace("$", "")].value
+        for cell in cells:
+            value = cell.value
+            if value <= base:
+                low, high, start, end = min(values), base, colors[0], colors[1]
+            else:
+                low, high, start, end = base, max(values), colors[1], colors[2]
+            fraction = (value - low) / (high - low)
+            expected = [round(a + (b - a) * fraction) for a, b in zip(start, end)]
+            # The two grids repeat the base case. Sample next to the printed value.
+            matches = page.search_for(f"{value:,.2f}")
+            rect = matches[-1 if cell.row == 12 else 0]
+            pixel = image.getpixel((round((rect.x0 - 4) * 3), round((rect.y0 + rect.y1) * 1.5)))
+            if any(abs(a - b) > 1 for a, b in zip(pixel, expected)):
+                raise ValueError(f"Check conditional formatting at {cell.coordinate}")
 
 
-def export(sheet, formulas, model):
-    spans = {r.start_cell.coordinate: r.size["columns"] for r in sheet.merged_cells.ranges}
-    widths = [13] * sheet.max_column
-    for col in sheet.column_dimensions.values():
-        for i in range(col.min, min(col.max, len(widths)) + 1):
-            widths[i - 1] = round(col.width, 2)
-
-    # The merger model uses B:I for content. Notes in I extend into blank columns.
-    merger = sheet.title == "Model" and model == "UltraTech_Kesoram_WSP"
-    if merger:
-        widths = widths[1:9]
-        widths[-1] = 24
-
-    styles = []
-    rows = []
-    for row in sheet.rows:
-        if not any(c.value is not None for c in formulas[sheet.title][row[0].row]):
-            continue
-        if merger:
-            row = row[1:9]
-            # Excel lets long headings spill over adjacent empty cells.
-            if row[0].value and not any(c.value is not None for c in row[1:]):
-                spans[row[0].coordinate] = len(row)
-                row = row[:1]
-        cells = []
-        for c in row:
-            if isinstance(c, MergedCell):
-                continue
-            if c.data_type == "e" or (c.value is None and formulas[sheet.title][c.coordinate].data_type == "f"):
-                raise ValueError(f"Check saved result in {sheet.title}!{c.coordinate}")
-            style = {
-                "backgroundColor": rgb(c.fill.fgColor) if c.fill.patternType == "solid" else None,
-                "color": rgb(c.font.color),
-                "fontWeight": "bold" if c.font.bold else "normal",
-                "fontStyle": "italic" if c.font.italic else "normal",
-                "fontSize": f"{(c.font.sz or 10)/10}em",
-                "textAlign": c.alignment.horizontal or ("right" if c.data_type == "n" else "left"),
-            }
-            style = {k: v for k, v in style.items() if v}
-            if style not in styles:
-                styles.append(style)
-            cells.append([formatted(c, model), spans.get(c.coordinate, 1), styles.index(style)])
-        rows.append(cells)
-    return dict(widths=widths, styles=styles, rows=rows)
+def export(path, temp):
+    workbook = load_workbook(path, data_only=True)
+    with fitz.open(temp / (path.stem + ".pdf")) as pdf:
+        if len(pdf) != len(workbook.sheetnames):
+            raise ValueError(f"Unexpected page count in {path}")
+        manifest = {}
+        for page, sheet in zip(pdf, workbook):
+            pixels = page.get_pixmap(matrix=fitz.Matrix(3, 3))
+            image = Image.frombytes("RGB", (pixels.width, pixels.height), pixels.samples)
+            if path.stem == "Persistent_Systems_Project_2_Expanded" and sheet.title == "Sensitivity":
+                verify_sensitivity(sheet, page, image)
+            name = f"{path.stem}-{page.number + 1}.webp"
+            image.save(OUT / name, lossless=True, method=4)
+            manifest[sheet.title] = name
+        (OUT / (path.stem + ".json")).write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    (ROOT / "previews").mkdir(exist_ok=True)
-    for name, sheets in MODELS.items():
-        path = ROOT / (name + ".xlsx")
-        values = load_workbook(path, data_only=True)
-        formulas = load_workbook(path)
-        data = {title: export(values[title], formulas, name) for title in sheets}
-        (ROOT / "previews" / (name + ".json")).write_text(
-            json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
-        )
+    OUT.mkdir(exist_ok=True)
+    with TemporaryDirectory() as directory:
+        for path in sorted(ROOT.glob("*.xlsx")):
+            render(path, Path(directory))
