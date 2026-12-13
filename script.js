@@ -47,7 +47,7 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 
 const revealElements = document.querySelectorAll(
-  ".section-heading, .profile-intro, .profile-detail, .project-row, .focus-item, .contact-copy, .contact-links a"
+  ".section-heading, .profile-intro, .profile-detail, .project-card, .focus-item, .contact-copy, .contact-links a"
 );
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -92,7 +92,7 @@ const projectFields = {
   deliverable: document.querySelector("#dialog-deliverable")
 };
 
-document.querySelectorAll(".project-row").forEach((button) => {
+document.querySelectorAll(".project-open").forEach((button) => {
   button.addEventListener("click", () => {
     if (!(projectDialog instanceof HTMLDialogElement)) return;
     projectFields.title.textContent = button.dataset.title || "Project";
