@@ -80,11 +80,6 @@ dialog.model-viewer {
   max-height: none;
 }
 dialog .sheet-scroll { cursor: auto; overscroll-behavior: contain; }
-dialog .sheet-scroll table {
-  width: calc(100% * var(--zoom));
-  min-width: calc(960px * var(--zoom));
-  font-size: calc(16px * var(--zoom));
-}
 @media (max-width: 600px) {
   .sheet-tools { padding: 4px; }
   .model-viewer button { padding: 12px 6px; font-size: 11px; }
@@ -107,8 +102,8 @@ dialog .sheet-scroll th[colspan="1"] { position: static; }
   border: 1px solid var(--line);
 }
 .sheet-scroll table[aria-label="Model"] {
-  min-width: calc(1080px * var(--zoom, 1));
-  font-size: calc(13px * var(--zoom, 1));
+  min-width: 1080px;
+  font-size: 13px;
 }
 .sheet-scroll table[aria-label="Model"] th[colspan="8"] {
   background: var(--navy);
@@ -117,4 +112,40 @@ dialog .sheet-scroll th[colspan="1"] { position: static; }
 }
 @media (max-width: 540px) {
   .sheet-scroll table[aria-label="Model"] th { position: static; }
+}
+
+dialog.model-viewer .sheet-scroll {
+  container-type: normal;
+  background: var(--navy);
+  padding: 12px;
+  min-height: 0;
+}
+.sheet-frame {
+  margin: auto;
+  overflow: hidden;
+}
+.sheet-pages {
+  transform-origin: top left;
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.sheet-pages.compare { flex-direction: row; }
+dialog .sheet-pages table {
+  font-size: 16px;
+  width: 1160px;
+  flex: none;
+  background: white;
+}
+dialog .sheet-pages :is(th, td) { padding: .32em .5em; }
+dialog .sheet-pages table[aria-label="Model"] { font-size: 15px; }
+dialog .sheet-actions output { min-width: 5ch; text-align: center; }
+dialog .sheet-tools { padding: 8px 16px; }
+dialog .sheet-actions .sheet-toggle { background: var(--navy); color: white; }
+@media (max-width: 620px) {
+  dialog .sheet-tools { padding: 4px; }
+  dialog .sheet-actions { margin: 0; justify-content: space-between; width: 100%; }
+  dialog .sheet-actions :is(button, output) { padding: 8px 4px; }
 }
