@@ -82,33 +82,6 @@ document.querySelectorAll("#profile, #projects, #focus, #contact").forEach((sect
   sectionObserver?.observe(section);
 });
 
-const projectDialog = document.querySelector(".project-dialog");
-const projectFields = {
-  title: document.querySelector("#dialog-title"),
-  objective: document.querySelector("#dialog-objective"),
-  method: document.querySelector("#dialog-method"),
-  analysis: document.querySelector("#dialog-analysis"),
-  findings: document.querySelector("#dialog-findings"),
-  deliverable: document.querySelector("#dialog-deliverable")
-};
-
-document.querySelectorAll(".project-open").forEach((button) => {
-  button.addEventListener("click", () => {
-    if (!(projectDialog instanceof HTMLDialogElement)) return;
-    projectFields.title.textContent = button.dataset.title || "Project";
-    projectFields.objective.textContent = button.dataset.objective || "To be defined.";
-    projectFields.method.textContent = button.dataset.method || "To be defined.";
-    projectFields.analysis.textContent = button.dataset.analysis || "To be completed.";
-    projectFields.findings.textContent = button.dataset.findings || "To be added after completion.";
-    projectFields.deliverable.textContent = button.dataset.deliverable || "To be added.";
-    projectDialog.showModal();
-  });
-});
-
-projectDialog?.addEventListener("click", (event) => {
-  if (event.target === projectDialog) projectDialog.close();
-});
-
 const analysisVisual = document.querySelector(".analysis-visual");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (analysisVisual && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {

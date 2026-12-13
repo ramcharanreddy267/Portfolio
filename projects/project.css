@@ -74,6 +74,25 @@ a:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
   letter-spacing: -.07em;
   line-height: .96;
 }
+.project-hero-note { max-width: 660px; margin: 20px 0 0; color: #c2cbc7; font-size: 12px; line-height: 1.75; }
+.project-cta {
+  min-height: 43px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--navy);
+  color: #f8f7f1;
+  background: var(--navy);
+  font-size: 10px;
+  font-weight: 650;
+  text-align: center;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+.project-cta:hover { border-color: #24455f; background: #24455f; }
+.project-cta-light { border-color: #f5f4ef; color: var(--navy); background: #f5f4ef; }
+.project-cta-light:hover { border-color: #c1ceb9; background: #c1ceb9; }
 .status-label {
   display: inline-flex;
   align-items: center;
@@ -103,6 +122,14 @@ a:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
 .project-section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
 .project-section h2 { margin: 0 0 15px; color: var(--navy); font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); font-weight: 400; letter-spacing: -.04em; }
 .project-section p { max-width: 820px; margin: 0; color: #5d696f; font-size: 13px; line-height: 1.85; }
+.table-scroll { max-width: 100%; margin-top: 22px; overflow-x: auto; border-top: 1px solid rgba(23, 36, 48, .3); border-bottom: 1px solid var(--line); }
+.workbook-table { width: 100%; min-width: 680px; border-collapse: collapse; color: #39484f; font-size: 10px; }
+.workbook-table th, .workbook-table td { padding: 13px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; text-align: right; }
+.workbook-table thead th { color: #75807e; font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.workbook-table th:first-child, .workbook-table td:first-child { padding-left: 0; text-align: left; }
+.workbook-table tbody th { color: var(--ink); font-weight: 600; }
+.workbook-table tbody tr:last-child th, .workbook-table tbody tr:last-child td { border-bottom: 0; }
+.workbook-note { margin-top: 15px !important; color: #78817e !important; font-size: 10px !important; line-height: 1.75 !important; }
 .placeholder-box {
   margin-top: 17px;
   padding: 17px 19px;

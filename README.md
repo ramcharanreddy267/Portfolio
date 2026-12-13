@@ -1,11 +1,13 @@
 # Patlola Ramcharan Reddy — Finance Portfolio
 
 A responsive personal portfolio for a B.Com (Hons.) Banking & Finance student,
-focused on investment banking, M&A, valuation and corporate development.
+interested in financial markets, business analysis, valuation and corporate
+transactions.
 
 The site uses a single-page editorial layout with responsive navigation,
-interactive project scope dialogs, profile details and reduced-motion support.
-Project work is clearly marked as in progress; no results are fabricated.
+project detail pages, read-only workbook previews, direct Excel downloads,
+profile details and reduced-motion support. Model outputs and forecasts reflect
+the assumptions in their workbooks and are not investment recommendations.
 
 ## Local preview
 
@@ -23,8 +25,8 @@ https://ramcharanreddy267.github.io/Portfolio/
 
 GitHub Pages should use the `main` branch and `/ (root)` folder.
 
-## Project placeholders
+## Finance projects
 
-The five finance project detail pages are in `projects/`. The homepage also
-opens each project's planned scope in an accessible dialog. Replace placeholder
-content and add reports or Excel models only when the work is actually finished.
+The three featured project pages and read-only workbook previews are in
+`projects/`. The preview pages show selected summary-sheet data; use their
+download buttons to access the complete Excel workbooks and source notes.
