@@ -7,6 +7,8 @@
   <title>Persistent Systems Valuation | Patlola Ramcharan Reddy</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="project.css?v=project-pages">
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="viewer.js"></script>
 </head>
 <body>
   <header class="project-header">
@@ -17,15 +19,15 @@
   </header>
   <main>
     <section class="project-hero">
-      <div class="project-hero-inner">
-        <div class="project-index">02</div>
+      <div class="project-hero-inner model-title">
         <div>
-          <p class="project-category">Company Valuation</p>
+          <p class="project-category">Company valuation</p>
           <h1>Persistent Systems</h1>
-          <span class="status-label">Excel workbook available</span>
+          <a class="project-cta project-cta-light" href="Persistent_Systems_Project_2_Expanded.xlsx" download>Download Excel</a>
         </div>
       </div>
     </section>
+    <div id="worksheets"><div class="model-viewer" data-model="Persistent_Systems_Project_2_Expanded" aria-label="Persistent Systems worksheets" role="group"></div></div>
     <section class="project-body">
       <aside class="project-aside">
         <dl>
@@ -41,17 +43,16 @@
           <p>A company valuation workbook that brings together discounted cash flow, comparable-company and precedent-transaction approaches for Persistent Systems.</p>
         </section>
         <section class="project-section">
-          <h2>Valuation methods</h2>
+          <h2>Methodology</h2>
+          <p>Discount forecast cash flows using the weighted average cost of capital. Compare the implied share value with estimates derived from peer and transaction multiples.</p>
+        </section>
+        <section class="project-section">
+          <h2>Model components</h2>
           <p>The workbook contains a cost-of-capital and capital structure analysis, a DCF forecast, selected trading multiples, precedent transactions and a WACC / terminal-growth sensitivity table.</p>
         </section>
         <section class="project-section">
           <h2>Reference and assumptions</h2>
           <p>The workbook’s market reference is implied from March market capitalisation, not a quoted closing price. It also notes that the analysis uses FY26 results published after year-end. Valuation outputs depend on the assumptions documented in the model.</p>
-        </section>
-        <section class="project-section">
-          <h2>Workbook</h2>
-          <p>Open the read-only valuation summary preview or download the complete Excel workbook, including its supporting analyses and sources.</p>
-          <a class="project-cta" href="dcf-valuation-workbook.html">View workbook preview</a>
         </section>
       </article>
     </section>

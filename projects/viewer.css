@@ -1,0 +1,103 @@
+.model-title { display: block; min-height: 0; }
+#worksheets {
+  padding: 0 var(--gutter) 4vw;
+  background: var(--navy);
+  scroll-margin-top: 76px;
+}
+.model-viewer {
+  min-width: 0;
+  color: var(--ink);
+  background: var(--paper);
+  height: clamp(370px, 32vw, 550px);
+  border: 1px solid var(--line);
+}
+.model-viewer:not(dialog), dialog.model-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+#worksheets .model-viewer { height: 65vh; min-height: 360px; }
+.sheet-tools, .sheet-options, .sheet-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sheet-tools {
+  justify-content: space-between;
+  padding: 5px 12px;
+  gap: 4px;
+  background: var(--paper);
+}
+.model-viewer button, .sheet-actions output {
+  font: 600 12px/1.2 var(--sans);
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  padding: 12px 10px;
+}
+.model-viewer button { cursor: pointer; }
+.model-viewer button:focus-visible, .sheet-scroll:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: -2px;
+}
+.model-viewer button:hover, .model-viewer button[aria-pressed=true] {
+  color: var(--navy);
+  box-shadow: inset 0 -2px var(--copper);
+}
+.sheet-actions button { color: var(--navy); }
+.sheet-actions button[aria-label] { font-size: 18px; }
+.sheet-actions button:disabled { opacity: .4; }
+.sheet-scroll {
+  flex: 1;
+  overflow: auto;
+  background: white;
+  cursor: zoom-in;
+  container-type: inline-size;
+}
+.sheet-scroll table {
+  width: 100%;
+  min-width: 710px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font: 12px/1.35 Arial, sans-serif;
+  font-size: clamp(11px, 1.5cqw, 16px);
+  font-variant-numeric: tabular-nums;
+}
+.sheet-scroll :is(td, th) {
+  border-bottom: 1px solid #e3e7eb;
+  padding: .46em .36em;
+  overflow-wrap: anywhere;
+}
+.sheet-scroll tr:first-child th { padding: .75em .5em; }
+.sheet-open { overflow: hidden; }
+dialog.model-viewer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+dialog .sheet-scroll { cursor: auto; overscroll-behavior: contain; }
+dialog .sheet-scroll table {
+  width: calc(100% * var(--zoom));
+  min-width: calc(960px * var(--zoom));
+  font-size: calc(16px * var(--zoom));
+}
+@media (max-width: 600px) {
+  .sheet-tools { padding: 4px; }
+  .model-viewer button { padding: 12px 6px; font-size: 11px; }
+  .sheet-actions { margin-left: auto; }
+}
+.sheet-scroll th[colspan="1"] {
+  position: sticky;
+  left: 0;
+  background-color: white;
+  box-shadow: 1px 0 #e3e7eb;
+}
+@media (max-width: 720px) {
+
+  .project-aside dd { overflow-wrap: anywhere; }
+}
+dialog .sheet-scroll th[colspan="1"] { position: static; }
