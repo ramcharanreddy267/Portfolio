@@ -99,3 +99,33 @@ if (analysisVisual && !reducedMotion && window.matchMedia("(pointer: fine)").mat
 
 const year = document.querySelector("#year");
 if (year) year.textContent = String(new Date().getFullYear());
+
+// GitHub Pages returns a 404 until the résumé has been uploaded.
+const resumeNotice = document.createElement("div");
+resumeNotice.setAttribute("role", "status");
+document.body.append(resumeNotice);
+let noticeTimeout;
+document.querySelectorAll('a[href="assets/resume.pdf"]').forEach(link => {
+  link.addEventListener("click", async event => {
+    event.preventDefault();
+    try {
+      const response = await fetch(link.href, { cache: "no-store" });
+      if (!response.ok || !response.headers.get("content-type")?.includes("application/pdf")) {
+        throw new Error("PDF unavailable");
+      }
+      const download = document.createElement("a");
+      download.href = URL.createObjectURL(await response.blob());
+      download.download = "resume.pdf";
+      download.click();
+      setTimeout(() => URL.revokeObjectURL(download.href), 60000);
+    } catch {
+      resumeNotice.className = "resume-note";
+      resumeNotice.textContent = "The résumé is currently unavailable.";
+      clearTimeout(noticeTimeout);
+      noticeTimeout = setTimeout(() => {
+        resumeNotice.className = "";
+        resumeNotice.textContent = "";
+      }, 3500);
+    }
+  });
+});

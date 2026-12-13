@@ -7,6 +7,8 @@
   <title>Asian Paints Financial Model | Patlola Ramcharan Reddy</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="project.css?v=project-pages">
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="viewer.js"></script>
 </head>
 <body>
   <header class="project-header">
@@ -17,15 +19,15 @@
   </header>
   <main>
     <section class="project-hero">
-      <div class="project-hero-inner">
-        <div class="project-index">03</div>
+      <div class="project-hero-inner model-title">
         <div>
-          <p class="project-category">Integrated Financial Modelling</p>
+          <p class="project-category">Three-statement financial model</p>
           <h1>Asian Paints</h1>
-          <span class="status-label">Excel workbook available</span>
+          <a class="project-cta project-cta-light" href="Asian_Paints_Revised.xlsx" download>Download Excel</a>
         </div>
       </div>
     </section>
+    <div id="worksheets"><div class="model-viewer" data-model="Asian_Paints_Revised" aria-label="Asian Paints worksheets" role="group"></div></div>
     <section class="project-body">
       <aside class="project-aside">
         <dl>
@@ -41,17 +43,16 @@
           <p>An integrated financial model for Asian Paints, linking the income statement, balance sheet and cash flow statement to a five-year operating forecast.</p>
         </section>
         <section class="project-section">
-          <h2>Model structure</h2>
+          <h2>Methodology</h2>
+          <p>Use FY25 and FY26 actuals as the starting point for the operating forecast. Link the supporting schedules to the three statements and check that assets balance against liabilities and equity.</p>
+        </section>
+        <section class="project-section">
+          <h2>Model components</h2>
           <p>The workbook includes FY25A and FY26A historical figures, FY27E–FY31E estimates, operating assumptions, detailed schedules and source notes. Forecast assumptions are documented in the model.</p>
         </section>
         <section class="project-section">
           <h2>Forecast context</h2>
           <p>FY27E through FY31E are model estimates, not reported results. The workbook preview separates those estimates from the historical actual periods.</p>
-        </section>
-        <section class="project-section">
-          <h2>Workbook</h2>
-          <p>View a read-only extract of the overview sheet or download the complete Excel model to inspect all statements, assumptions and sources.</p>
-          <a class="project-cta" href="financial-modelling-workbook.html">View workbook preview</a>
         </section>
       </article>
     </section>
