@@ -806,11 +806,12 @@ footer a:hover {
 .about,
 .work .row h2 {
   background-color: rgba(var(--paper-rgb), 0.32);
+}
+.work .row h2 {
   box-shadow: 0 0 18px 12px rgba(var(--paper-rgb), 0.32);
 }
 .case main > .wrap {
   background-color: rgba(var(--paper-rgb), 0.18);
-  box-shadow: 0 0 18px 12px rgba(var(--paper-rgb), 0.18);
 }
 .case :is(.comparison, .notes, .process, .finding, .sensitivity) {
   background-color: rgba(var(--paper-rgb), 0.19);
