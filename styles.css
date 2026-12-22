@@ -282,8 +282,25 @@ h1 {
   color: #394d60;
   line-height: 1.55;
 }
-.bio span {
-  margin: 0 3px;
+.bio .cohort {
+  white-space: nowrap;
+}
+.bio .cohort::before {
+  content: "·";
+  margin: 0 0.45em 0 0.15em;
+}
+.bio .university {
+  display: block;
+  max-width: 42ch;
+  text-wrap: balance;
+}
+@media (max-width: 360px), (min-width: 741px) and (max-width: 815px) {
+  .bio .cohort {
+    display: block;
+  }
+  .bio .cohort::before {
+    content: none;
+  }
 }
 .hero .actions {
   margin-top: 24px;
@@ -665,6 +682,9 @@ footer a:hover {
   .compact .read {
     justify-content: space-between;
     width: 100%;
+  }
+  .about .institution {
+    display: inline-block;
   }
   .about p {
     font-size: 16px;
