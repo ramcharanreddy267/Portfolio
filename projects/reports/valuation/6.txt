@@ -1,0 +1,48 @@
+Comparable companies
+ FY26 trading multiples | 11 listed IT services peers
+
+ Company                            EV/sales     EV/EBITDA     P/E         Sales INR/sh     EBITDA INR/sh    P/E INR/sh
+
+  Coforge                                     2.43           14.12       24.06            2,390             2,542            2,868
+
+ Mphasis                                     2.43           14.10       21.04            2,390             2,538            2,508
+
+ LTM (LTIMindtree)                           2.54           15.26       23.71            2,494             2,739            2,827
+
+  Birlasoft                                     1.40             9.00       17.93            1,419             1,656            2,138
+
+  Happiest Minds Technologies                 1.83           11.54       25.48            1,824             2,095            3,038
+
+ Zensar Technologies                         1.72           11.24       15.11            1,721             2,044            1,801
+
+  Infosys                                      2.59           11.77       16.29            2,541             2,135            1,942
+
+  Tata Consultancy Services                    3.03           11.48       17.34            2,955             2,085            2,067
+
+ HCLTech                                    2.46           12.91       20.62            2,418             2,332            2,458
+
+ Wipro                                       1.72             9.30       14.89            1,721             1,708            1,775
+
+ Tech Mahindra                               2.07           13.93       25.48            2,050             2,509            3,038
+
+ Peer median                                 2.43           11.77       20.62            2,390             2,135            2,458
+
+
+
+
+
+  Exhibit 7. Peer valuation positioning.  Persistent source multiple is 27.14x; model market EV / FY26 EBITDA is 26.32x.
+ The source trading multiple and the model-calculated market multiple use different underlying inputs or definitions;
+ the workbook does not reconcile the difference. Peer medians are applied to Persistent FY26 revenue, EBITDA and
+ net profit.
+
+
+Premium to peer median
+Source multiples imply premiums of 98.4% on EV/sales, 130.6% on EV/EBITDA and 89.3% on P/E. These are observed
+multiple differences, not evidence of mispricing.
+
+
+
+
+
+PERSISTENT SYSTEMS                                                                                               06

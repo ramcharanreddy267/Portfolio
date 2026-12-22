@@ -1,0 +1,59 @@
+    ASIAN PAINTS / 09 / VALIDATION
+ Model checks and methodology
+    Reconciliation checks and source disclosures from the original workbook.
+
+    INR crore unless noted                         FY25A      FY26A      FY27E      FY28E      FY29E      FY30E      FY31E
+
+    Assets less liabilities and equity                              0.0           0.0           0.0           0.0           0.0           0.0           0.0
+
+    Closing cash less reconciled cash                         0.0           0.0           0.0           0.0           0.0           0.0           0.0
+
+    Funding shortfall or negative debt                            0.0           0.0           0.0           0.0           0.0           0.0           0.0
+
+     Equity movement less retained profit            —     —           0.0           0.0           0.0           0.0           0.0
+
+   Source disclosures
+   FY26 audited results / Consolidated statements and cash reconciliation, pages 16–19
+     https://www.asianpaints.com/content/dam/asianpaints/website/secondary-navigation/investors/financial-results-2/2025-2026/Q4/APL%20Q4
+    %20and%2012M%20FY26%20Results.pdf
+   The audited filing supplies both historical years. Small related accounts are combined. Cash row 12 groups the
+    remaining adjustments to reported operating profit before working capital.
+
+  H1 FY27 results / Consolidated performance, page 2
+     https://static.asianpaints.com/content/dam/asianpaints/website/secondary-navigation/press-releases/2026-2027/Asian-Paints-Press-Release
+     -Q2-and-H1-FY27.pdf
+    Drivers rows 31–32 use reported half-year sales and PBDIT rounded to INR 0.1 crore. Annual forecasts are
+     illustrative analyst assumptions. Asian Paints did not issue these estimates.
+
+   Modelling methodology
+     Sales grew 17.4% in H1 FY27. The model assumes growth slows to 10% in H2 and tapers thereafter. The Q2 operating margin of 15.6%
+     supports a more cautious full-year margin than H1’s 18.2%.
+     Direct costs include materials, stock purchases and inventory changes. The model assumes modest cost recovery after FY27. Materials
+     absorb the residual direct cost. Changes in stock are included in this aggregate.
+     Operating EBITDA excludes other income, associates and exceptional items. EPS uses owners’ earnings and a fixed 95.92 crore shares
+    based on INR 1 face value. Historical EPS is reported.
+     Inventory and payable days use direct costs. Receivable days use operating revenue. All use 365 days. Historical cash movements reflect
+      filed adjustments and may differ from simple balance changes.
+    Capex goes into PPE. Lease renewals equal principal paid and right-of-use depreciation. Remaining depreciation reduces PPE. Work in
+     progress, intangibles and other unscheduled balances stay flat.
+      Interest uses opening debt including leases. Investment yield applies to opening current investments, cash and other bank balances. Other
+    income beyond this yield is assumed to be operating cash income.
+    Cash taxes equal tax expense. No exceptional items, deferred tax changes, FX movements, OCI or share issues are projected. Associates
+      retain their undistributed income. NCI earnings are retained.
+      Historical dividends include minority payouts. Forecast dividends are paid to owners in the same year. Other equity increases by owners’
+      profit less dividends. New debt and repayments use signed inputs.
+     Closing cash includes liquid funds less overdrafts. Funds absorb cash above the target bank balance. Non-fund investments and overdrafts
+     stay fixed. A funding gap appears on Overview if available cash runs out.
+     Free cash flow equals operating cash flow less purchases of fixed and intangible assets, before lease principal and financing costs. Red
+     checks flag differences above INR 0.005 crore or a funding issue.
+     Scope: this report reproduces cached workbook outputs and derived visualisations. Company filings have not been independently checked;
+      this is an independent student project, not investment advice.
+
+
+Interpretation of model checks
+Zero reconciliation differences indicate internal consistency, not external verification.
+Forecast outputs remain sensitive to sales growth, margins and working capital assumptions.
+
+
+
+   ASIAN PAINTS  / INDEPENDENT FINANCIAL MODEL                                                                    09

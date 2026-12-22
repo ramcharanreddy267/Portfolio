@@ -1,0 +1,65 @@
+ ASIAN PAINTS / 03 / ASSETS
+Balance sheet: assets
+ Working capital, investment balances and fixed assets.
+
+ INR crore unless noted                         FY25A      FY26A      FY27E      FY28E      FY29E      FY30E      FY31E
+
+ Non-Current Assets
+
+ Property, plant and equipment                          6,787.6       7,146.2       7,993.4       8,828.8       9,644.4     10,431.3     11,235.4
+
+ Right-of-use assets                                    1,843.7       2,018.8       2,018.8       2,018.8       2,018.8       2,018.8       2,018.8
+
+ Capital work in progress                                1,254.5       1,848.7       1,848.7       1,848.7       1,848.7       1,848.7       1,848.7
+
+ Goodwill                                              219.6        219.1        219.1        219.1        219.1        219.1        219.1
+
+ Other intangible assets                                 369.2        256.2        256.2        256.2        256.2        256.2        256.2
+
+ Investments in associates                              608.0        656.1        710.7        770.2        834.8        904.5        979.5
+
+ Other investments                                     871.8        119.8        119.8        119.8        119.8        119.8        119.8
+
+ Trade receivables                                           8.7           5.4           5.4           5.4           5.4           5.4           5.4
+
+ Loans                                                      0.0           1.6           1.6           1.6           1.6           1.6           1.6
+
+ Other financial assets                                  877.8       1,537.8       1,537.8       1,537.8       1,537.8       1,537.8       1,537.8
+
+ Deferred and current tax assets                         237.7        264.4        264.4        264.4        264.4        264.4        264.4
+
+ Other non-current assets                               301.0        275.9        275.9        275.9        275.9        275.9        275.9
+
+ Total non-current assets                            13,379.7     14,349.9     15,251.7     16,146.5     17,026.7     17,883.3     18,762.4
+
+ Current Assets
+
+ Inventories                                            6,719.3       5,743.7       6,741.5       7,297.0       7,889.5       8,505.7       9,143.6
+
+ Current investments, including liquid funds               3,245.0       6,285.8       6,482.3       7,163.5       8,066.4       9,204.4     10,527.8
+
+ Trade receivables                                      4,313.6       4,461.8       5,096.8       5,555.5       6,027.7       6,510.0       6,998.2
+
+ Cash and cash equivalents                             445.3        672.8        768.4        837.6        908.7        981.4       1,055.1
+
+ Other bank balances                                   336.7        400.9        400.9        400.9        400.9        400.9        400.9
+
+ Loans and other financial assets                        1,158.1       1,823.1       1,823.1       1,823.1       1,823.1       1,823.1       1,823.1
+
+ Other current assets                                   773.7        796.5        889.7        969.8       1,052.2       1,136.4       1,221.6
+
+ Total current assets                                16,991.7     20,184.6     22,202.8     24,047.4     26,168.6     28,561.9     31,170.3
+
+ Total Assets                                        30,371.4     34,534.5     37,454.4     40,193.9     43,195.3     46,445.2     49,932.7
+
+
+
+
+
+  Exhibit 3. Asset composition across the model horizon.
+ Total assets rise to INR 49,933 crore by FY31E. Current investments include liquid funds that absorb surplus
+ cash.
+
+
+
+ASIAN PAINTS  / INDEPENDENT FINANCIAL MODEL                                                                    03

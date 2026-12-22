@@ -1,0 +1,47 @@
+ 3. Pro forma earnings and dilution drivers
+ Constant FY24 operations; INR crore except EPS and share count.
+
+  Income bridge                                    Year 1             Year 2           Run rate
+
+  Combined revenue                                             74,700.99           74,753.35           74,798.24
+
+   Cost savings                                                      78.55              157.10              224.43
+
+   Profit on incremental sales                                          15.71               31.42               44.89
+
+  Cement EBIT after synergies                                      382.53              476.79              557.58
+
+   Incremental D&A                                                212.02              212.02              212.02
+
+   Interest on assumed debt                                         163.01              163.01              163.01
+
+   Preference finance cost                                               1.16                 0.00                 0.00
+
+   Transaction expenses                                            134.50                 0.00                 0.00
+
+   Incremental pre-tax profit                                           -128.16              101.76              182.55
+
+   Incremental tax / (benefit)                                             -32.04               25.44               45.64
+
+   Incremental earnings                                                 -96.12               76.32              136.92
+
+  Combined attributable profit                                       6,908.88             7,081.32             7,141.92
+
+   Pro forma shares, crore                                            29.42               29.42               29.42
+
+   Pro forma EPS, INR                                              234.85              240.71              242.77
+
+
+
+
+
+ Figure 3. Year-one incremental pre-tax earnings bridge; positive and negative contributions reconcile to the model.
+
+ The first-year earnings drag reflects INR 134.50 crore of transaction expenses, INR 212.02 crore of incremental
+ D&A; and INR 163.01 crore of interest on assumed debt. The latter two persist in the run-rate case.
+
+
+
+
+
+ULTRATECH CEMENT / KESORAM                                                                                    03

@@ -1,0 +1,70 @@
+ ASIAN PAINTS / 06 / CASH FLOW
+ Investing and financing
+ Capital expenditure, funding movements and closing liquidity.
+
+ INR crore unless noted                         FY25A      FY26A      FY27E      FY28E      FY29E      FY30E      FY31E
+
+ Cash from Investing (CFI)
+
+ Capital expenditure                                     -1,805.3      -1,467.0      -1,698.6      -1,763.3      -1,817.5      -1,859.6      -1,943.5
+
+ Asset sales less right-of-use payments                     -14.7         -17.1           0.0           0.0           0.0           0.0           0.0
+
+ Net investments and term deposits                      616.5        -118.7           0.0           0.0           0.0           0.0           0.0
+
+ Subsidiary disposals and advances                        38.3           -2.0           0.0           0.0           0.0           0.0           0.0
+
+ Interest and other dividends received                    175.5        155.3        368.0        382.6        420.1        468.8        529.3
+
+ Dividends from associates                              115.5        115.5        127.4        138.9        150.7        162.7        174.9
+
+ Net Cash from Investing (CFI)                          -874.1      -1,334.1      -1,203.2      -1,241.8      -1,246.7      -1,228.1      -1,239.3
+
+ Cash from Financing (CFF)
+
+ Long-term debt raised less repayments                  198.7        961.0        -100.0        -150.0        -150.0        -150.0        -150.0
+
+ Short-term debt movement                               -406.4        285.4           0.0           0.0           0.0           0.0           0.0
+
+ Acceptances, net                                      194.7        -419.9           0.0           0.0           0.0           0.0           0.0
+
+ NCI transactions and treasury shares                       -71.6        -209.6           0.0           0.0           0.0           0.0           0.0
+
+ Lease principal paid                                     -324.6        -339.8        -364.0        -396.7        -430.5        -464.9        -499.8
+
+ Finance costs paid                                      -203.2        -228.3        -239.7        -233.6        -224.4        -215.3        -206.1
+
+ Dividends paid                                         -3,140.2      -2,425.4      -2,846.2      -3,182.6      -3,511.4      -3,836.9      -4,152.6
+
+ Net Cash from Financing (CFF)                       -3,752.6      -2,376.5      -3,549.8      -3,962.9      -4,316.2      -4,667.1      -5,008.5
+
+ Change in Cash and Cash Equivalents
+
+ Net Change in Cash (CFO + CFI + CFF)                  -202.7       3,377.6        292.1        750.3        974.1       1,210.7       1,397.0
+
+ Opening cash including liquid funds                     3,626.9       3,357.4       6,740.9       7,032.9       7,783.2       8,757.4       9,968.1
+
+ Exchange rate impact                                      -66.8           5.8           0.0           0.0           0.0           0.0           0.0
+
+ Closing Cash and Cash Equivalents                  3,357.4       6,740.9       7,032.9       7,783.2       8,757.4       9,968.1     11,365.1
+
+ Reconciliation to Balance Sheet
+
+ Included liquid mutual funds                            3,030.3       6,273.6       6,470.2       7,151.3       8,054.2       9,192.3     10,515.6
+
+ Overdraft deducted from cash                           118.2        205.6        205.6        205.6        205.6        205.6        205.6
+
+ Cash reconciliation difference                                0.0           0.0           0.0           0.0           0.0           0.0           0.0
+
+ Supplementary Cash Flow Measure
+
+ Free cash flow before lease payments                2,618.6       5,621.2       3,346.5       4,191.8       4,719.6       5,246.3       5,701.2
+
+
+
+
+
+  Exhibit 6. Free cash flow before lease principal and financing costs.
+
+
+ASIAN PAINTS  / INDEPENDENT FINANCIAL MODEL                                                                    06

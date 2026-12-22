@@ -1,0 +1,6 @@
+exclude:
+  - _reports
+  - tools
+  - README.md
+  - "*.xlsx"
+  - "projects/*.xlsx"

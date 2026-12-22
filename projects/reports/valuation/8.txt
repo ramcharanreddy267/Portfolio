@@ -1,0 +1,23 @@
+ Sensitivity analysis
+ DCF value per share | WACC, perpetual growth and final-year EBIT margin
+
+
+
+
+
+  Exhibit 9. Two-way sensitivity (INR/share). Darker cells indicate higher values; outlined centre is the base case.
+
+
+
+
+
+  Exhibit 10. Final-year margin sensitivity; earlier years are unchanged and the revised margin carries into perpetuity.
+ The WACC/growth grid spans INR 1,401–2,461 per share. At a fixed 5% growth rate, a one-percentage-point
+ decrease in WACC raises value to INR 1,980; an increase lowers it to INR 1,576. Even the highest grid value
+ remains below the model market reference.
+
+
+
+
+
+PERSISTENT SYSTEMS                                                                                               08

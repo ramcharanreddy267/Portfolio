@@ -1,0 +1,68 @@
+Model validation & sources
+  Reconciliation checks | Research basis and limitations
+
+ Check                                                                                               Difference / spread
+
+  Enterprise value = explicit PV + terminal PV                                                                             0.000000
+
+  Equity = EV + cash − debt                                                                                                -0.000000
+
+ DCF price = equity / shares                                                                                           0.000000
+
+  Sensitivity centre − base DCF                                                                                         0.000000
+
+ Minimum WACC less maximum growth                                                                             5.51%
+
+ Scope and limitations
+ The report reproduces the workbook’s cached financial results and recalculates the displayed reconciliation checks.
+ Forecasts, beta, equity risk premium, debt cost and terminal ROIC are model assumptions, not company guidance.
+ The valuation is retrospective and does not use a current market quote. Underlying disclosures, transaction
+ multiples and source links have not been independently verified. No investment recommendation is made.
+ Workbook research references
+  [1] Persistent Systems / FY26 consolidated results, revenue, EBIT, PBT and PAT
+
+  [1] Investor presentation / FY26 EBITDA, depreciation and amortisation, page 43
+
+  [2] Stock Analysis / PERSISTENT • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / COFORGE • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / MPHASIS • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / LTM • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / BSOFT • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / HAPPSTMNDS • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / ZENSARTECH • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / INFY • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / TCS • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / HCLTECH • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / WIPRO • FY26 column, market value and trading ratios
+
+  [2] Stock Analysis / TECHM • FY26 column, market value and trading ratios
+
+  [3] Persistent Systems / FY26 balance sheet, cash, debt and period-end shares
+
+  [4] India / 10-year government yield, 31 March 2026
+
+  [5] SEC filing / Project Tempest, precedent transactions table, trailing adjusted EBITDA
+
+  Units: INR crore unless otherwise specified. Amounts and shares in millions are divided by ten to express them in crore. Display values are
+  rounded; calculations use unrounded model inputs. A = actual; E = estimate.
+
+
+Chart verification
+All exhibits use workbook cached values or direct arithmetic on those values. The sensitivity centre, DCF equity bridge and
+explicit/terminal present values reconcile. No external source audit was performed.
+
+
+
+
+
+PERSISTENT SYSTEMS                                                                                               09

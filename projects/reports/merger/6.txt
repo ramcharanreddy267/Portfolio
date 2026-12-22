@@ -1,0 +1,48 @@
+ 6. Validation and source notes
+ Independent student analysis. Amounts are rounded for presentation; the original workbook is unchanged.
+
+   Reconciliation                                             Difference (INR crore unless EPS)
+
+   Enterprise value                                                                                               0.00
+
+   Purchase consideration                                                                                        0.00
+
+   Goodwill                                                                                                      0.00
+
+   Sources and uses                                                                                              0.00
+
+  Scheme EPS (INR)                                                                                            0.00
+
+   Debt sensitivity centre                                                                                          0.00
+
+   Asset life sensitivity centre                                                                                      0.00
+
+   Balance sheet at acquisition                                                                                    0.00
+
+ Reported outcome versus simulation. The workbook separately records FY25 acquired-business revenue of
+ INR 2,890.03 crore and a pre-tax loss of INR 514.89 crore. These are not interchangeable with the FY24
+ constant-earnings simulation or segment EBIT.
+
+ Source register
+  [1] UltraTech Cement FY24 audited consolidated results, page 1: revenue, attributable net income and basic
+ EPS.
+
+  [2] Kesoram Industries FY24 annual report, consolidated segment reporting: cement revenue, EBIT and D&A;
+ group finance costs excluded.
+
+  [3] UltraTech Cement FY25 integrated report, consolidated Note 40, pages 470–472: consideration, provisional
+  fair values, fees, preference terms and reported contribution.
+
+  [4] UltraTech Cement FY25 audited results, Note 4: effective date, allotments, exchange ratio and preference
+ issues.
+
+ Methodology and limitations
+ The source register is reproduced from the workbook. External filings have not been independently retrieved or
+ audited. The model assumes a 25% marginal tax rate with full tax relief on incremental losses and illustrative
+ blended asset lives. Results are scenario estimates, not reported post-deal earnings.
+
+
+
+
+
+ULTRATECH CEMENT / KESORAM                                                                                    06

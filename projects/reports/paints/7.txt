@@ -1,0 +1,76 @@
+ ASIAN PAINTS / 07 / ASSUMPTIONS
+Forecast drivers
+ Operating and funding assumptions are explicit inputs, not independently verified estimates.
+
+ INR crore unless noted                         FY25A      FY26A      FY27E      FY28E      FY29E      FY30E      FY31E
+
+ Sales growth / FY27 input covers H2 only          —       5.1%      10.0%       9.0%       8.5%       8.0%       7.5%
+
+ Other operating revenue / sales                       0.3%       0.2%       0.2%       0.2%       0.2%       0.2%       0.2%
+
+ Other income excl. interest & dividends / ops            1.1%       1.5%       0.9%       0.9%       0.9%       0.9%       0.9%
+
+ Direct costs / operating revenue                     57.6%      56.2%      57.4%      57.0%      56.8%      56.7%      56.7%
+
+ Stock purchases / operating revenue                  11.6%      11.3%      11.3%      11.3%      11.3%      11.3%      11.3%
+
+ Employee costs / operating revenue                   7.7%       7.9%       7.6%       7.6%       7.6%       7.6%       7.6%
+
+ Other expenses / operating revenue                  17.1%      17.1%      17.4%      17.4%      17.4%      17.4%      17.4%
+
+ Associate income / operating revenue                  0.4%       0.5%       0.4%       0.4%       0.4%       0.4%       0.4%
+
+ Effective tax rate                                 27.3%      26.8%      26.7%      26.7%      26.7%      26.7%      26.7%
+
+ NCI share of consolidated profit                       1.1%       1.6%       1.6%       1.6%       1.6%       1.6%       1.6%
+
+ Cash dividends / owners’ earnings                   85.6%      56.1%      60.0%      60.0%      60.0%      60.0%      60.0%
+
+ Inventory days / closing basis                           125.7        104.8        106.0        106.0        106.0        106.0        106.0
+
+ Receivables days / closing basis                          46.4         45.8         46.0         46.0         46.0         46.0         46.0
+
+ Payables days / closing basis                             72.0         70.5         71.0         71.0         71.0         71.0         71.0
+
+ Capex / operating revenue                           5.3%       4.1%       4.2%       4.0%       3.8%       3.6%       3.5%
+
+ D&A / opening depreciable assets             —      13.7%      12.9%      12.9%      12.9%      12.9%      12.9%
+
+ Net long-term borrowing                                198.7        961.0        -100.0        -150.0        -150.0        -150.0        -150.0
+
+ Net short-term borrowing                                -406.4        285.4           0.0           0.0           0.0           0.0           0.0
+
+ Cost of opening debt including leases           —       8.5%       6.1%       6.1%       6.1%       6.1%       6.1%
+
+ Yield on opening investments¹ and bank cash        —       4.5%       5.0%       5.0%       5.0%       5.0%       5.0%
+
+ Associate dividend payout                          82.1%      69.8%      70.0%      70.0%      70.0%      70.0%      70.0%
+
+ Lease principal / operating revenue                    1.0%       1.0%       0.9%       0.9%       0.9%       0.9%       0.9%
+
+ Other current assets / operating revenue                2.3%       2.2%       2.2%       2.2%       2.2%       2.2%       2.2%
+
+ Other current financial liabilities / revenue               8.1%       8.6%       8.5%       8.5%       8.5%       8.5%       8.5%
+
+ 02 Half-year bridge / C and D contain reported H1 figures
+
+ First-half sales                      —     17,438.2     20,475.3     —     —     —     —
+
+ First-half operating EBITDA                —       3,128.3       3,725.8     —     —     —     —
+
+ Second-half sales                    —     18,078.2     19,886.0     —     —     —     —
+
+ Second-half operating EBITDA margin           —      19.7%      17.1%     —     —     —     —
+
+ 03 Liquidity policy / ¹ Current investments only
+
+ Target balance sheet cash / revenue                   1.3%       1.9%       1.9%       1.9%       1.9%       1.9%       1.9%
+
+ FY27 sales growth input applies to H2 only. H1 figures are reported in the workbook; annual FY27 results are estimates. Inventory and
+ payable days use direct costs; receivable days use operating revenue.
+
+
+
+
+
+ASIAN PAINTS  / INDEPENDENT FINANCIAL MODEL                                                                    07

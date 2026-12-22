@@ -1,0 +1,67 @@
+Operating forecast
+ FY26 actual base and FY27–FY31 estimates | INR crore unless noted
+
+
+              Revenue / EBIT (dark)                                                                    28.4
+     cr
+        000 20
+        INR
+
+        0
+
+                                                                                          17.0%
+   % 17                                                  16.6%         16.8%
+                                              16.3%
+                                16.0%
+       16       15.6%           EBIT
+       15
+                FY26A        FY27E        FY28E        FY29E        FY30E        FY31E
+
+
+  Exhibit 2. Revenue, EBIT and margin. Dotted divider separates actual and forecast.
+
+  Operating forecast                 FY26A        FY27E        FY28E        FY29E        FY30E        FY31E
+
+ Revenue growth                          23.5%         18.0%         16.0%         14.0%         12.0%         10.0%
+
+ Revenue                                   14,748.5        17,403.2        20,187.7        23,014.0        25,775.6        28,353.2
+
+ EBIT margin                              15.6%         16.0%         16.3%         16.6%         16.8%         17.0%
+
+  Operating income                             2,303.5         2,784.5         3,290.6         3,820.3         4,330.3         4,820.0
+
+ D&A / revenue                             2.7%          2.7%          2.6%          2.5%          2.4%          2.3%
+
+  Depreciation and amortisation                   402.9          469.9          524.9          575.3          618.6          652.1
+
+ EBITDA                                      2,706.4         3,254.4         3,815.5         4,395.7         4,948.9         5,472.2
+
+ Tax on EBIT                   —          668.3          789.7          916.9         1,039.3         1,156.8
+
+  After-tax operating profit             —         2,116.2         2,500.8         2,903.4         3,291.0         3,663.2
+
+ Capex / revenue                 —          3.2%          3.1%          3.0%          2.9%          2.8%
+
+  Capital expenditure                —          556.9          625.8          690.4          747.5          793.9
+
+ NWC / incremental revenue            —         15.0%         15.0%         15.0%         15.0%         15.0%
+
+  Incremental working capital            —          398.2          417.7          423.9          414.3          386.6
+
+  Unlevered free cash flow             —         1,631.0         1,982.2         2,364.4         2,747.9         3,134.8
+
+ Forecast implications
+ Revenue grows at 14.0% CAGR, while EBIT margin expands from 15.6% to 17.0%. Annual revenue growth
+ decelerates from 18% in FY27E to 10% in FY31E. Incremental working capital is fixed at 15% of incremental
+ revenue; capex intensity declines to 2.8%.
+
+
+Operating leverage
+FY31E revenue is 1.92x the FY26 base, while operating income is 2.09x. The forecast assumes margin expansion
+alongside slowing revenue growth.
+
+
+
+
+
+PERSISTENT SYSTEMS                                                                                               02

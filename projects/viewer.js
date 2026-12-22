@@ -1,118 +1,88 @@
+// Each page is rendered from the original PDF at build time. Only the current
+// page is loaded. The text alternative uses the same page index as the image.
 (() => {
-  const script = new URL(document.currentScript.src);
-  const asset = path => new URL("previews/" + path + script.search, script);
-
-  function display(root, sheets, initial, modal = false) {
-    root.innerHTML = `
-      <div class="sheet-tools">
-        <select aria-label="Worksheet"></select>
-        ${modal ? `<div class="sheet-actions">
-          <button data-fit="width">Fit width</button>
-          <button data-fit="screen">Fit screen</button>
-          <button aria-label="Zoom out">−</button><output></output>
-          <button aria-label="Zoom in">+</button>
-        </div><a download>Download Excel</a>` : ""}
-        <button class="sheet-toggle">${modal ? "Close" : "View Full Model"}</button>
-      </div>
-      <div class="sheet-scroll" tabindex="0" role="region"><img alt=""></div>`;
-    const select = root.querySelector("select");
-    const toggle = root.querySelector(".sheet-toggle");
-    const area = root.querySelector(".sheet-scroll");
-    const image = area.querySelector("img");
-    const label = root.getAttribute("aria-label");
-    let mode = "read";
-    let scale = 1;
-
-    function resize() {
-      if (!modal || !image.naturalWidth || !area.clientWidth) return;
-      const width = area.clientWidth / image.naturalWidth;
-      if (mode === "read") scale = Math.max(width, 0.45);
-      if (mode === "width") scale = width;
-      if (mode === "screen") scale = Math.min(width, area.clientHeight / image.naturalHeight);
-      image.style.width = Math.floor(image.naturalWidth * scale) + "px";
-      root.querySelector("output").textContent = Math.round(scale * 100) + "%";
-      root.querySelectorAll("[data-fit]").forEach(button =>
-        button.setAttribute("aria-pressed", button.dataset.fit === mode));
+  const section = document.querySelector("#report");
+  const reader = section.querySelector(".reader");
+  const dialog = section.querySelector("dialog");
+  const paper = reader.querySelector(".paper");
+  const page = reader.querySelector("select");
+  const details = reader.querySelector("details");
+  const transcript = reader.querySelector(".transcript");
+  const status = reader.querySelector(".reader-status");
+  const image = paper.querySelector("img");
+  const controls = Object.fromEntries(
+    [...reader.querySelectorAll("button")].map((b) => [b.dataset.action, b]),
+  );
+  const url = () => "reports/" + section.dataset.report + "/" + page.value;
+  const total = page.options.length;
+  let zoom = 1;
+  function resize(factor) {
+    const oldWidth = image.clientWidth;
+    const x = paper.scrollLeft + paper.clientWidth / 2;
+    const y = paper.scrollTop + paper.clientHeight / 2;
+    zoom = Math.max(1, Math.min(4, factor));
+    image.style.width = Math.round(Math.min(900, paper.clientWidth) * zoom) + "px";
+    controls.fit.textContent = Math.round(zoom * 100) + "%";
+    controls.fit.setAttribute("aria-label", controls.fit.textContent + " · Fit width");
+    controls.out.disabled = zoom === 1;
+    controls.in.disabled = zoom === 4;
+    if (oldWidth) {
+      const ratio = image.clientWidth / oldWidth;
+      paper.scrollTo(zoom === 1 ? 0 : x * ratio - paper.clientWidth / 2, y * ratio - paper.clientHeight / 2);
     }
-
-    function choose(name) {
-      select.value = name;
-      area.setAttribute("aria-label", name + " preview");
-      image.alt = label + " — " + name;
-      image.src = asset(sheets[name]);
-      area.scrollTo(0, 0);
+  }
+  new ResizeObserver(() => resize(zoom)).observe(paper);
+  controls.in.onclick = () => resize(zoom + 0.25);
+  controls.out.onclick = () => resize(zoom - 0.25);
+  controls.fit.onclick = () => resize(1);
+  async function loadText() {
+    if (!details.open) return;
+    const source = url();
+    transcript.textContent = "Loading page text…";
+    try {
+      const response = await fetch(source + ".txt");
+      if (!response.ok) throw new Error();
+      const content = await response.text();
+      if (source === url()) transcript.textContent = content;
+    } catch {
+      if (source === url()) transcript.textContent = "Page text is unavailable.";
     }
-    for (const name of Object.keys(sheets)) select.add(new Option(name, name));
-    select.onchange = () => choose(select.value);
-    image.onload = resize;
-    image.onerror = () => { image.alt = "Preview unavailable. Download Excel to review this worksheet."; };
-    choose(initial);
-
-    if (modal) {
-      root.querySelector("a").href = new URL(root.dataset.model + ".xlsx", script);
-      toggle.onclick = () => root.close();
-      const [width, screen, minus, plus] = root.querySelectorAll(".sheet-actions button");
-      function fit(value) {
-        mode = value;
-        resize();
-        area.scrollTo(0, 0);
-      }
-      width.onclick = () => fit("width");
-      screen.onclick = () => fit("screen");
-      function zoom(factor) {
-        const previous = scale;
-        scale = Math.min(3, Math.max(0.025, scale * factor));
-        mode = "manual";
-        resize();
-        area.scrollTo(area.scrollLeft * scale / previous, area.scrollTop * scale / previous);
-      }
-      minus.onclick = () => zoom(0.8);
-      plus.onclick = () => zoom(1.25);
-      const observer = new ResizeObserver(resize);
-      observer.observe(area);
-      root.addEventListener("close", () => observer.disconnect());
+  }
+  details.ontoggle = loadText;
+  image.onload = () => (status.textContent = "");
+  image.onerror = () => (status.textContent = "This page could not load. Please refresh the page.");
+  function show(index) {
+    if (index < 1 || index > total) return;
+    page.value = index;
+    controls.prev.disabled = index === 1;
+    controls.next.disabled = index === total;
+    status.textContent = "Loading page " + index + "…";
+    image.alt = "Report page " + index + " of " + total;
+    image.src = url() + ".webp";
+    paper.scrollTo(0, 0);
+    loadText();
+  }
+  controls.prev.onclick = () => show(Number(page.value) - 1);
+  controls.next.onclick = () => show(Number(page.value) + 1);
+  page.onchange = () => show(Number(page.value));
+  paper.onkeydown = (e) => {
+    if (zoom !== 1) return;
+    if (e.key === "ArrowRight") controls.next.click();
+    if (e.key === "ArrowLeft") controls.prev.click();
+  };
+  controls.expand.onclick = () => {
+    if (dialog.open) {
+      dialog.close();
       return;
     }
-
-    function enlarge() {
-      const dialog = document.createElement("dialog");
-      dialog.className = "model-viewer";
-      dialog.dataset.model = root.dataset.model;
-      dialog.setAttribute("aria-label", label);
-      document.body.append(dialog);
-      display(dialog, sheets, select.value, true);
-      dialog.onclose = () => {
-        const name = dialog.querySelector("select").value;
-        if (name !== select.value) choose(name);
-        dialog.remove();
-        document.documentElement.classList.remove("sheet-open");
-        toggle.focus({ preventScroll: true });
-      };
-      dialog.showModal();
-      document.documentElement.classList.add("sheet-open");
-    }
-    toggle.setAttribute("aria-haspopup", "dialog");
-    toggle.onclick = enlarge;
-    image.onclick = enlarge;
-  }
-
-  async function load(root) {
-    try {
-      const response = await fetch(asset(root.dataset.model + ".json"));
-      if (!response.ok) throw new Error(response.status);
-      const sheets = await response.json();
-      display(root, sheets, sheets.Sensitivity ? "Sensitivity" : Object.keys(sheets)[0]);
-    } catch {
-      root.textContent = "Preview unavailable. Download Excel to view the model.";
-    }
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      observer.unobserve(entry.target);
-      load(entry.target);
-    }
-  }, { rootMargin: "500px" });
-  document.querySelectorAll("[data-model]").forEach(root => observer.observe(root));
+    dialog.append(reader);
+    controls.expand.textContent = "Close";
+    dialog.showModal();
+    controls.expand.focus({ preventScroll: true });
+  };
+  dialog.onclose = () => {
+    section.insertBefore(reader, dialog);
+    controls.expand.textContent = "Expand";
+    controls.expand.focus({ preventScroll: true });
+  };
 })();

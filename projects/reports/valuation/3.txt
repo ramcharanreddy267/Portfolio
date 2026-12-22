@@ -1,0 +1,68 @@
+Cost of capital
+ Nominal INR discount rate | Capital structure and CAPM assumptions
+
+  Capital structure / assumptions                                                             Value
+
+  Equity market value                                                                                                      72,792.20
+
+  Interest-bearing debt                                                                                                     477.40
+
+ Cash and short-term investments                                                                                             2,027.90
+
+ Shares outstanding, crore                                                                                                 15.645
+
+  Market enterprise value                                                                                                   71,241.70
+
+ Reference price, ReferenceR        price, INR                                                                                        4,652.75
+
+  Risk-free rate                                                                                                 6.96%
+
+  Equity risk premium                                                                                            6.00%
+
+ Levered beta                                                                                                                   1.10
+
+ Cost of equity                                                                                                13.56%
+
+  Pre-tax debt cost                                                                                              8.50%
+
+  Normalised tax rate                                                                                            24.00%
+
+  After-tax cost of debt                                                                                           6.46%
+
+  Equity weight                                                                                                99.35%
+
+ Debt weight                                                                                                  0.65%
+
+ WACC                                                                                                      13.51%
+
+  Perpetual growth                                                                                              5.00%
+
+ FY26 profit before tax                                                                                                        2,411.21
+
+  Effective tax rate                                                                                              22.65%
+
+  Terminal return on invested capital                                                                                20.00%
+
+ Methodology
+ Cost of equity = risk-free rate + levered beta × equity risk premium. After-tax cost of debt = pre-tax debt cost × (1 −
+ tax rate). WACC weights these costs by market equity and gross debt; book debt including leases is used as a
+ market proxy.
+
+
+
+        Cost of equity                Risk-free 6.96%                       Beta × ERP 6.60%        13.56%
+
+                                                                                           Debt 0.04 pp
+
+           WACC                           Weighted equity 13.47%                    13.51%
+
+
+                  0        2        4        6        8       10       12       14
+                                                            Percent
+  Exhibit 3. Discount rate components. Equity accounts for 99.35% of model capital, so WACC is close to cost of equity.
+
+
+
+
+
+PERSISTENT SYSTEMS                                                                                               03

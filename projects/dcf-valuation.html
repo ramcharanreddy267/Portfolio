@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="viewer.css" />
     <script defer src="models.js"></script>
     <script defer src="scenario.js"></script>
+    <script defer src="analysis.js"></script>
     <script defer src="viewer.js"></script>
   </head>
   <body id="top" class="case">
@@ -47,27 +48,24 @@
             </div>
             <h1>Persistent Systems</h1>
             <p>How does my discounted cash flow valuation compare with the March 2026 market reference?</p>
+
             <div class="actions">
-              <a
-                class="button primary"
-                href="Persistent_Systems_Valuation_Report_Clean.pdf"
-                target="_blank"
-                rel="noopener"
-                ><svg class="i book" aria-hidden="true" viewBox="0 0 20 20">
+              <a class="button primary" href="#report"
+                ><svg class="i" aria-hidden="true" viewBox="0 0 20 20">
                   <path d="M3 2h9l5 5v11H3zM11 2v6h6m-10 3h6m-6 3h5" />
                 </svg>
                 Read report</a
               >
-              <a class="button" href="Persistent_Systems_Project_2_Expanded.xlsx" download
-                ><svg class="i download" aria-hidden="true" viewBox="0 0 20 20">
-                  <path d="M10 2v11m-5-5 5 5 5-5M2 13v4h16v-4" />
-                </svg>
-                Download Excel</a
-              >
-              <a class="preview" href="#worksheets">Worksheets ↓</a>
+              <a class="button" href="#scenario">Test assumptions</a>
+              <a class="preview" href="#worksheets">Model tables ↓</a>
             </div>
           </div>
           <div class="plate"></div>
+        </section>
+        <section class="highlights" aria-label="Key results">
+          <div><strong>₹1,753.85</strong><span>DCF value per share</span></div>
+          <div><strong>₹4,652.75</strong><span>March 2026 reference</span></div>
+          <div><strong>62.3%</strong><span>Below reference</span></div>
         </section>
         <section class="finding">
           <h2>My conclusion</h2>
@@ -77,7 +75,61 @@
             benchmarks point in the same direction.
           </p>
         </section>
-        <section class="simulation" data-case="1" aria-label="Interactive scenario" hidden>
+
+        <div class="study reveal">
+          <section>
+            <h2>Company overview</h2>
+            <p>
+              Persistent Systems generated ₹14,748.45 crore of consolidated revenue and ₹2,303.47 crore of
+              operating profit in FY26. I compared its estimated value with the March 2026 market reference,
+              listed IT services peers and acquisitions.
+            </p>
+          </section>
+          <section class="comparison">
+            <h2>Valuation benchmarks</h2>
+            <p class="unit">Base case · ₹ per share</p>
+            <div class="series"></div>
+            <p class="point" aria-live="polite"></p>
+          </section>
+        </div>
+        <div class="study process reveal">
+          <section>
+            <h2>Method</h2>
+            <ol>
+              <li>
+                Forecast revenue and operating margins through FY31. Deduct taxes, capital expenditure and
+                incremental working capital, then add back depreciation to find free cash flow.
+              </li>
+              <li>
+                Discount annual cash flows and terminal value to March 2026. Add cash, subtract debt and
+                divide equity value by 15.645 crore shares.
+              </li>
+              <li>
+                Check the DCF against median multiples from 11 listed IT services peers and nine acquisitions
+                announced between 2014 and 2021.
+              </li>
+            </ol>
+          </section>
+          <section>
+            <h2>Key assumptions</h2>
+            <ul>
+              <li>
+                Revenue growth slows from 18% to 10% while EBIT margin rises from 16% to 17%. Operating profit
+                therefore grows faster than sales over the forecast.
+              </li>
+              <li>
+                Market equity supplies 99.35% of capital. That weighting puts the weighted average cost of
+                capital (WACC) at 13.51%, close to the 13.56% cost of equity.
+              </li>
+              <li>
+                For an asset-light services business, the model assumes a 20% return on invested capital at
+                maturity. Combined with 5% perpetual growth, that sets the reinvestment required to sustain
+                growth.
+              </li>
+            </ul>
+          </section>
+        </div>
+        <section id="scenario" class="simulation" data-case="1" aria-label="Interactive scenario" hidden>
           <div class="controls">
             <div class="row">
               <h2>Test assumptions</h2>
@@ -101,21 +153,24 @@
             <p class="inspect">Hover, tap or focus a bar for details.</p>
           </div>
         </section>
+
+        <section class="sensitivity">
+          <p class="eyebrow">Sensitivity analysis</p>
+          <h2>DCF value per share</h2>
+          <p>WACC by terminal growth · ₹ per share. Select a cell to apply its assumptions.</p>
+          <div
+            class="matrix scrollbox"
+            role="region"
+            tabindex="0"
+            aria-label="Interactive sensitivity table"
+          ></div>
+        </section>
         <section class="notes reveal">
           <div>
-            <h2>Approach</h2>
+            <h2>Risks</h2>
             <p>
-              I forecast free cash flow to the firm through FY31, discounted it and added the present value of
-              subsequent cash flows. I then added cash, deducted debt and divided by shares outstanding. I
-              checked the result against listed peers and precedent deals.
-            </p>
-          </div>
-          <div>
-            <h2>Key assumptions</h2>
-            <p>
-              Revenue growth slows from 18% to 10% as EBIT margin rises from 16% to 17%. I used a 13.51%
-              weighted average cost of capital (WACC), 5% perpetual growth and 20% terminal return on invested
-              capital.
+              A higher discount rate or a lower sustainable return reduces estimated value. The transaction
+              sample spans different dates and deal terms, which limits comparisons.
             </p>
           </div>
           <div>
@@ -126,16 +181,71 @@
               remain unreconciled.
             </p>
           </div>
+          <div>
+            <h2>Key takeaway</h2>
+            <p>
+              Even the highest DCF scenario reaches only ₹2,461 per share. Closing the gap would require
+              assumptions beyond the tested range, such as stronger cash generation or a lower discount rate.
+            </p>
+          </div>
         </section>
         <section id="worksheets" class="reveal">
-          <h2>Workbook preview</h2>
-          <p>These sheets show the saved Excel results. Download the workbook to inspect formulas.</p>
-          <div
-            class="model-viewer"
-            data-model="Persistent_Systems_Project_2_Expanded"
-            aria-label="Persistent Systems worksheets"
-            role="group"
-          ></div>
+          <div class="row">
+            <h2>Model tables</h2>
+            <select aria-label="Choose a worksheet"></select>
+          </div>
+          <p>Base case · ₹ crore unless indicated. Select a calculated value to see its formula.</p>
+          <div class="formula" aria-live="polite"></div>
+          <div class="tablebox scrollbox" role="region" tabindex="0" aria-label="Worksheet data"></div>
+        </section>
+        <section id="report" data-report="valuation">
+          <div class="row">
+            <h2>Research report</h2>
+            <span>9 pages</span>
+          </div>
+          <div class="reader">
+            <div class="reader-tools">
+              <div>
+                <button data-action="prev" aria-label="Previous page" disabled>←</button>
+                <label
+                  >Page
+                  <select aria-label="Report page">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                  </select>
+                  of 9</label
+                >
+                <button data-action="next" aria-label="Next page">→</button>
+              </div>
+              <div>
+                <button data-action="out" aria-label="Zoom out" disabled>−</button>
+                <button data-action="fit" aria-label="Fit width" title="Fit width">100%</button>
+                <button data-action="in" aria-label="Zoom in">+</button>
+                <button data-action="expand">Expand</button>
+              </div>
+            </div>
+            <div
+              class="paper"
+              tabindex="0"
+              role="region"
+              aria-label="Report page. Use left and right arrows to change pages."
+            >
+              <img loading="lazy" alt="Report page 1 of 9" src="reports/valuation/1.webp" />
+            </div>
+            <p class="reader-status" role="status"></p>
+            <details>
+              <summary>Page text</summary>
+              <div class="transcript"></div>
+            </details>
+          </div>
+          <dialog aria-label="Expanded report"></dialog>
         </section>
         <div class="next">
           <a href="../index.html#projects">← All projects</a>

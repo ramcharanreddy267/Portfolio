@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="viewer.css" />
     <script defer src="models.js"></script>
     <script defer src="scenario.js"></script>
+    <script defer src="analysis.js"></script>
     <script defer src="viewer.js"></script>
   </head>
   <body id="top" class="case">
@@ -47,27 +48,24 @@
             </div>
             <h1>UltraTech Cement × Kesoram Industries</h1>
             <p>Can the cement acquisition lift UltraTech’s earnings per share?</p>
+
             <div class="actions">
-              <a
-                class="button primary"
-                href="UltraTech_Kesoram_MA_Final_Report.pdf"
-                target="_blank"
-                rel="noopener"
-                ><svg class="i book" aria-hidden="true" viewBox="0 0 20 20">
+              <a class="button primary" href="#report"
+                ><svg class="i" aria-hidden="true" viewBox="0 0 20 20">
                   <path d="M3 2h9l5 5v11H3zM11 2v6h6m-10 3h6m-6 3h5" />
                 </svg>
                 Read report</a
               >
-              <a class="button" href="UltraTech_Kesoram_WSP.xlsx" download
-                ><svg class="i download" aria-hidden="true" viewBox="0 0 20 20">
-                  <path d="M10 2v11m-5-5 5 5 5-5M2 13v4h16v-4" />
-                </svg>
-                Download Excel</a
-              >
-              <a class="preview" href="#worksheets">Worksheets ↓</a>
+              <a class="button" href="#scenario">Test assumptions</a>
+              <a class="preview" href="#worksheets">Model tables ↓</a>
             </div>
           </div>
           <div class="plate"></div>
+        </section>
+        <section class="highlights" aria-label="Key results">
+          <div><strong>₹7,765.05 cr</strong><span>Enterprise value</span></div>
+          <div><strong>3.38%</strong><span>Year 1 EPS dilution</span></div>
+          <div><strong>0.12%</strong><span>Run-rate EPS dilution</span></div>
         </section>
         <section class="finding">
           <h2>My conclusion</h2>
@@ -77,7 +75,63 @@
             reach ₹269.31 crore, just short of the ₹280.37 crore needed for EPS neutrality.
           </p>
         </section>
-        <section class="simulation" data-case="0" aria-label="Interactive scenario" hidden>
+
+        <div class="study reveal">
+          <section>
+            <h2>Company overview</h2>
+            <p>
+              UltraTech earned ₹7,005 crore for shareholders in FY24. Kesoram’s cement business generated
+              ₹3,740.48 crore in revenue and ₹288.27 crore in operating profit. I isolated that segment to
+              measure what UltraTech acquired.
+            </p>
+            <h3>Deal rationale</h3>
+            <p>
+              The economic case rests on lower logistics, procurement and energy costs, plus extra sales
+              through wider distribution. I tested whether those gains cover the costs of the deal and the
+              additional shares.
+            </p>
+          </section>
+          <section class="comparison">
+            <h2>Annual synergies vs break-even</h2>
+            <p class="unit">Base case · ₹ crore</p>
+            <div class="series"></div>
+            <p class="point" aria-live="polite"></p>
+          </section>
+        </div>
+        <div class="study process reveal">
+          <section>
+            <h2>Method</h2>
+            <ol>
+              <li>
+                Start with one UltraTech share for every 52 Kesoram shares. Include preference shares, assumed
+                debt and cash to calculate enterprise value.
+              </li>
+              <li>
+                Allocate ₹5,887.95 crore of consideration to ₹5,132.19 crore of identifiable net assets and
+                ₹755.76 crore of goodwill.
+              </li>
+              <li>
+                Add cement earnings and synergies. Subtract incremental depreciation, interest, first-year
+                costs and tax. Divide by the combined share count and compare with standalone EPS of ₹243.05.
+              </li>
+            </ol>
+          </section>
+          <section>
+            <h2>Key assumptions</h2>
+            <ul>
+              <li>Holding FY24 operations constant isolates the deal’s effect on earnings per share.</li>
+              <li>
+                Savings equal 6% of cement revenue. A 30% contribution on 4% incremental sales captures profit
+                from wider distribution.
+              </li>
+              <li>
+                The model phases in 35%, 70% and 100% of benefits to separate first-year earnings from the
+                full run rate.
+              </li>
+            </ul>
+          </section>
+        </div>
+        <section id="scenario" class="simulation" data-case="0" aria-label="Interactive scenario" hidden>
           <div class="controls">
             <div class="row">
               <h2>Test assumptions</h2>
@@ -101,20 +155,24 @@
             <p class="inspect">Hover, tap or focus a bar for details.</p>
           </div>
         </section>
+
+        <section class="sensitivity">
+          <p class="eyebrow">Sensitivity analysis</p>
+          <h2>Run-rate EPS impact</h2>
+          <p>Annual synergies (₹ crore) by stock funding share. Select a cell to apply its assumptions.</p>
+          <div
+            class="matrix scrollbox"
+            role="region"
+            tabindex="0"
+            aria-label="Interactive sensitivity table"
+          ></div>
+        </section>
         <section class="notes reveal">
           <div>
-            <h2>Approach</h2>
+            <h2>Risks</h2>
             <p>
-              I isolated Kesoram’s cement business, allocated the purchase price and compared combined
-              earnings per share with UltraTech’s standalone ₹243.05. I included added depreciation, interest
-              and first-year deal costs.
-            </p>
-          </div>
-          <div>
-            <h2>Key assumptions</h2>
-            <p>
-              I held FY24 earnings constant. Cost savings equal 6% of cement revenue, plus a 30% contribution
-              on 4% incremental sales. The model realises 35%, 70% and then 100% of these benefits.
+              Delays in realising savings widen the earnings gap. Substituting debt for shares adds interest.
+              The all-debt case needs ₹581.84 crore in annual synergies to break even.
             </p>
           </div>
           <div>
@@ -124,16 +182,68 @@
               asset lives. Actual post-deal earnings also reflect changes in operations.
             </p>
           </div>
+          <div>
+            <h2>Key takeaway</h2>
+            <p>
+              EPS recovers partly because the one-time expenses fall away. Even at full realisation, recurring
+              financing and purchase accounting costs leave an ₹11.05 crore synergy shortfall.
+            </p>
+          </div>
         </section>
         <section id="worksheets" class="reveal">
-          <h2>Workbook preview</h2>
-          <p>These sheets show the saved Excel results. Download the workbook to inspect formulas.</p>
-          <div
-            class="model-viewer"
-            data-model="UltraTech_Kesoram_WSP"
-            aria-label="UltraTech Cement × Kesoram Industries worksheets"
-            role="group"
-          ></div>
+          <div class="row">
+            <h2>Model tables</h2>
+            <select aria-label="Choose a worksheet"></select>
+          </div>
+          <p>Base case · ₹ crore unless indicated. Select a calculated value to see its formula.</p>
+          <div class="formula" aria-live="polite"></div>
+          <div class="tablebox scrollbox" role="region" tabindex="0" aria-label="Worksheet data"></div>
+        </section>
+        <section id="report" data-report="merger">
+          <div class="row">
+            <h2>Research report</h2>
+            <span>6 pages</span>
+          </div>
+          <div class="reader">
+            <div class="reader-tools">
+              <div>
+                <button data-action="prev" aria-label="Previous page" disabled>←</button>
+                <label
+                  >Page
+                  <select aria-label="Report page">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                  </select>
+                  of 6</label
+                >
+                <button data-action="next" aria-label="Next page">→</button>
+              </div>
+              <div>
+                <button data-action="out" aria-label="Zoom out" disabled>−</button>
+                <button data-action="fit" aria-label="Fit width" title="Fit width">100%</button>
+                <button data-action="in" aria-label="Zoom in">+</button>
+                <button data-action="expand">Expand</button>
+              </div>
+            </div>
+            <div
+              class="paper"
+              tabindex="0"
+              role="region"
+              aria-label="Report page. Use left and right arrows to change pages."
+            >
+              <img loading="lazy" alt="Report page 1 of 6" src="reports/merger/1.webp" />
+            </div>
+            <p class="reader-status" role="status"></p>
+            <details>
+              <summary>Page text</summary>
+              <div class="transcript"></div>
+            </details>
+          </div>
+          <dialog aria-label="Expanded report"></dialog>
         </section>
         <div class="next">
           <a href="../index.html#projects">← All projects</a>

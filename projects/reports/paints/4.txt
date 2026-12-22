@@ -1,0 +1,70 @@
+ ASIAN PAINTS / 04 / CAPITAL
+Balance sheet: funding
+ Equity, debt, lease obligations and other liabilities.
+
+ INR crore unless noted                         FY25A      FY26A      FY27E      FY28E      FY29E      FY30E      FY31E
+
+ Shareholders’ Equity
+
+ Equity share capital                                      95.9         95.9         95.9         95.9         95.9         95.9         95.9
+
+ Other equity                                         19,303.9     21,275.7     23,173.1     25,294.9     27,635.8     30,193.7     32,962.2
+
+ Equity attributable to owners                          19,399.8     21,371.6     23,269.0     25,390.8     27,731.7     30,289.7     33,058.1
+
+ Non-controlling interests                                659.2        643.4        720.5        806.8        901.9       1,005.9       1,118.5
+
+ Total equity                                         20,059.0     22,015.0     23,989.6     26,197.6     28,633.6     31,295.6     34,176.5
+
+ LIABILITIES
+
+ Non-Current Liabilities
+
+ Long-term borrowings                                  259.6       1,247.2       1,147.2        997.2        847.2        697.2        547.2
+
+ Non-current lease liabilities                             1,123.3       1,306.9       1,306.9       1,306.9       1,306.9       1,306.9       1,306.9
+
+ Other financial liabilities                                  79.9        113.7        113.7        113.7        113.7        113.7        113.7
+
+ Long-term provisions                                   257.8        273.8        273.8        273.8        273.8        273.8        273.8
+
+ Deferred tax liabilities                                  404.9        403.3        403.3        403.3        403.3        403.3        403.3
+
+ Other non-current liabilities                               45.5         37.6         37.6         37.6         37.6         37.6         37.6
+
+ Total non-current liabilities                           2,171.1       3,382.5       3,282.5       3,132.5       2,982.5       2,832.5       2,682.5
+
+ Current Liabilities
+
+ Short-term borrowings                                  604.1       1,046.1       1,046.1       1,046.1       1,046.1       1,046.1       1,046.1
+
+ Current lease liabilities                                 303.2        328.7        328.7        328.7        328.7        328.7        328.7
+
+ Trade payables including MSMEs                       3,848.0       3,863.0       4,515.5       4,887.6       5,284.5       5,697.2       6,124.5
+
+ Other financial liabilities                                2,742.0       3,044.7       3,437.6       3,747.0       4,065.4       4,390.7       4,720.0
+
+ Other current liabilities                                 450.6        457.9        457.9        457.9        457.9        457.9        457.9
+
+ Short-term provisions                                    67.2        216.6        216.6        216.6        216.6        216.6        216.6
+
+ Income tax payable                                    126.1        180.0        180.0        180.0        180.0        180.0        180.0
+
+ Total current liabilities                                8,141.2       9,137.0     10,182.4     10,863.9     11,579.2     12,317.1     13,073.7
+
+ Total Liabilities                                     10,312.3     12,519.5     13,464.9     13,996.3     14,561.7     15,149.6     15,756.2
+
+ Total Equity and Liabilities                          30,371.4     34,534.5     37,454.4     40,193.9     43,195.3     46,445.2     49,932.7
+
+ Balance sheet difference                                    0.0           0.0           0.0           0.0           0.0           0.0           0.0
+
+
+
+
+
+  Exhibit 4. Funding composition; absolute balances, not percentages.
+
+
+
+
+ASIAN PAINTS  / INDEPENDENT FINANCIAL MODEL                                                                    04

@@ -1,0 +1,48 @@
+UltraTech Cement × Kesoram
+ M&A accretion / dilution analysis | Cement business only | Constant FY24 earnings simulation
+
+ 1. Executive assessment
+ The all-stock scheme produces year-one EPS dilution of 3.38%, narrowing to 0.12% at full synergy realisation.
+ The simulation holds FY24 earnings constant and is not a forecast of reported post-deal earnings.
+
+  Key metric                                                     Model result
+
+   Enterprise value (INR crore)                                                                              7,765.05
+
+  EV / FY24 cement EBITDA                                                                              19.24x
+
+   Ordinary shares issued                                                                                5,974,301
+
+   Standalone EPS (INR)                                                                                 243.05
+
+   Year-one / run-rate EPS (INR)                                                                  234.85 / 242.77
+
+
+
+
+
+ Figure 1. Pro forma EPS recovery and dilution relative to constant FY24 standalone earnings.
+
+ Interpretation. The model approaches EPS neutrality but does not reach it. The improvement reflects synergy
+ realisation and removal of one-time transaction expenses, not assumed growth in standalone earnings.
+ Path to EPS neutrality
+
+  INR crore unless stated                          Year 1             Year 2           Run rate
+
+   Realised pre-tax synergies                                        94.26              188.52              269.31
+
+   EPS-neutral synergy hurdle                                     416.03              280.37              280.37
+
+   Remaining shortfall                                            321.77               91.85               11.05
+
+ Run-rate hurdle. The remaining INR 11.05 crore shortfall represents approximately 4.1% of modelled full annual
+ synergies. Even after full synergy realisation, recurring financing and purchase accounting costs remain.
+
+ Transaction timing. Appointed date: 1 April 2024; ordinary share allotment: 13 March 2025. Exchange ratio: one
+ UltraTech share for every 52 Kesoram ordinary shares.
+
+
+
+
+
+ULTRATECH CEMENT / KESORAM                                                                                    01

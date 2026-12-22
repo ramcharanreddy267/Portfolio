@@ -1,0 +1,47 @@
+Precedent transactions
+ Nine historical IT services acquisitions | 2014–2021
+
+  Target / buyer                    Announced     EV (m)       EV/EBITDA       Implied EV        Equity           INR/sh
+
+ Sykes / Sitel Group                     Jun 2021         2,160               9.4           25,440          26,991          1,725
+
+  Virtusa / Baring PE                   Sep 2020         1,993             16.4           44,385          45,936          2,936
+
+ DXC HHS / Veritas Capital              Mar 2020         5,000             12.5           33,830          35,381          2,261
+
+  Altran / Capgemini (EUR)                Jun 2019         5,078             11.2           30,312          31,862          2,037
+
+  Luxoft / DXC                           Jan 2019         1,989             15.3           41,408          42,959          2,746
+
+  Syntel / Atos                                   Jul 2018         3,586             13.3           35,995          37,546          2,400
+
+  Aricent / Altran                      Nov 2017         2,000             10.6           28,688          30,239          1,933
+
+  iGate / Capgemini                       Apr 2015         4,603             17.0           46,009          47,560          3,040
+
+  Sapient / Publicis                     Nov 2014         3,402             16.1           43,573          45,124          2,884
+
+ Deal median                  —      —             13.3           35,995          37,546          2,400
+
+  Transaction EV is in USD millions except Altran (EUR millions). Implied EV and equity are in INR crore. Multiples use trailing adjusted EBITDA as
+  identified in the workbook source.
+
+
+
+
+
+  Exhibit 8. Historical acquisition multiples versus the FY26 peer trading median.
+ The deal median is 13.0% above the peer median. This spread is not a clean control premium: transaction dates,
+ business mix, market conditions and EBITDA adjustments differ. The historical sample is illustrative rather than a
+ current transaction market benchmark.
+
+
+Sample dispersion
+Acquisition multiples range from 9.4x to 17.0x, implying INR 1,725?3,040 per share. The sample spans different transaction
+dates and is not a current-market benchmark.
+
+
+
+
+
+PERSISTENT SYSTEMS                                                                                               07

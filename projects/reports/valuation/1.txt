@@ -1,0 +1,62 @@
+ Persistent Systems
+  Consolidated financials | Retrospective as at 31 March 2026
+ Executive assessment
+ The base discounted cash flow (DCF) implies INR 1,754 per share, 62.3% below the model’s March market
+ reference of INR 4,653. All four relative valuation benchmarks also fall below that reference. This is a retrospective
+ model using FY26 results published after year-end, not a contemporaneous investment recommendation.
+
+ DCF / share                      Market reference / share       WACC                           Terminal value / EV
+
+  1,754                                                    4,653                       13.51%                        69.4%
+
+
+
+                                                                      Market 4,653
+                               1,401                  2,461
+       DCF scenarios
+                                   1,754
+
+                                     1,656                   2,739
+       Peer EV/EBITDA
+                                          2,135
+
+                                      1,725                        3,040
+       Deal EV/EBITDA
+                                                2,400
+
+                    1,000     1,500     2,000     2,500     3,000     3,500     4,000     4,500
+                                                     INR per share
+
+
+
+ Method                                        Multiple      EV                  Equity              INR/share          vs ref.
+
+  Market reference                                26.32x             71,242             72,792              4,653           0.0%
+
+  Discounted cash flow                             9.57x             25,889             27,439              1,754           -62.3%
+
+  Trading • EV / revenue                            2.43x             35,839             37,389              2,390           -48.6%
+
+  Trading • EV / EBITDA                           11.77x             31,855             33,405              2,135           -54.1%
+
+  Trading • P/E                                   20.62x             36,908             38,459              2,458           -47.2%
+
+  Transactions • EV / EBITDA                      13.30x             35,995             37,546              2,400           -48.4%
+
+ Amounts in INR crore unless noted. The market and DCF multiples use FY26 EBITDA. The reference is implied from market capitalisation and
+  period-end shares, not a quoted closing price.
+ Interpretation
+ The valuation gap indicates that the market reference embeds assumptions beyond the model’s base case, such as
+ stronger cash generation or a lower discount rate. The range is conditional on the selected inputs and comparable
+ samples.
+
+
+Valuation dispersion
+Relative valuation medians span INR 2,135-2,458   per share; the DCF base is lower at INR 1,754. None of the selected
+scenario ranges reaches the market reference.
+
+
+
+
+
+PERSISTENT SYSTEMS                                                                                               01

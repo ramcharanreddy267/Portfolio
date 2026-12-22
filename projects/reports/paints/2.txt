@@ -1,0 +1,61 @@
+    ASIAN PAINTS / 02 / EARNINGS
+ Income statement
+    Operating profitability and earnings attributable to shareholders.
+
+    INR crore unless noted                         FY25A      FY26A      FY27E      FY28E      FY29E      FY30E      FY31E
+
+    Revenue                                            33,905.6     35,583.5     40,442.0     44,081.8     47,828.7     51,655.0     55,529.2
+
+     Less: Cost of Revenue¹                               19,515.8     20,001.8     23,213.7     25,126.6     27,166.7     29,288.4     31,485.0
+
+    Gross Profit                                        14,389.8     15,581.8     17,228.3     18,955.2     20,662.0     22,366.6     24,044.1
+
+     Less: Research & DevelopmentIncluded(R&D)²in the operating costs below     —     —     —     —     —     —
+
+     Less: SG&A and Other Operating Costs²                9,410.0     10,114.7     11,325.8     12,345.1     13,389.6     14,451.4     15,521.4
+
+    Operating Income (EBIT)                              4,979.9       5,467.1       5,902.5       6,610.1       7,272.4       7,915.3       8,522.7
+
+     Plus: Interest Income                                   179.8        180.9        368.0        382.6        420.1        468.8        529.3
+
+     Less: Interest Expense                                 227.0        195.4        239.7        233.6        224.4        215.3        206.1
+
+     Less: Other Expense, Net³                               -170.4        -550.8        -546.0        -595.1        -645.7        -697.3        -749.6
+
+    Pre-Tax Income (EBT)                                 5,103.1       6,003.4       6,576.7       7,354.2       8,113.8       8,866.2       9,595.6
+
+     Less: Income Taxes                                    1,393.4       1,608.8       1,756.0       1,963.6       2,166.4       2,367.3       2,562.0
+
+    Net Income                                           3,709.7       4,394.7       4,820.7       5,390.6       5,947.4       6,498.9       7,033.6
+
+     Less: Non-Controlling Interests                            42.5         69.3         77.1         86.3         95.2        104.0        112.5
+
+    Net Income Attributable to Owners                    3,667.2       4,325.4       4,743.6       5,304.4       5,852.3       6,394.9       6,921.0
+
+    Basic Earnings per Share (INR )                           38.2         45.1         49.5         55.3         61.0         66.7         72.2
+
+     Profitability
+
+    EBITDA                                               6,006.2       6,695.9       7,117.8       7,934.7       8,704.8       9,452.9     10,161.8
+
+    Gross Margin                                    42.4%      43.8%      42.6%      43.0%      43.2%      43.3%      43.3%
+
+    Operating Margin                                 14.7%      15.4%      14.6%      15.0%      15.2%      15.3%      15.3%
+
+    Net Margin                                      10.9%      12.4%      11.9%      12.2%      12.4%      12.6%      12.7%
+
+
+
+
+
+      Exhibit 2. FY26A operating profit bridge. Costs are shown as deductions.
+   FY27E operating margin falls to 14.6% before recovering to 15.3% by FY31E. R&D is included in operating costs
+    rather than separately forecast.
+
+
+Earnings trajectory
+Owners’ profit rises from INR 4,325 crore in FY26A to INR 6,921 crore in FY31E.
+The forecast implies EPS growth of approximately 60% over the same period.
+
+
+   ASIAN PAINTS  / INDEPENDENT FINANCIAL MODEL                                                                    02

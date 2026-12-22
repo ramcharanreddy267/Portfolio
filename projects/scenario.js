@@ -121,6 +121,74 @@
   document.addEventListener("pointerdown", (e) => {
     if (!chart.contains(e.target)) inspect(null);
   });
+  // Add the currently selected inputs to the comparison points from the
+  // source reports. Every value uses the very same function as the chart.
+  const matrix = document.querySelector(".matrix");
+  const grids = [
+    {
+      rows: [0, 269.31, 280.37, 416.03],
+      cols: [0, 50, 100],
+      axis: "₹ cr / stock",
+      row: (x) => format(x),
+      col: (x) => x + "%",
+      value: (x, y) => merger(x === 269.31 ? annualSynergies : x, y / 100)[2].impact,
+      display: pct,
+    },
+    {
+      rows: [11.51, 12.51, 13.51, 14.51, 15.51],
+      cols: [4, 4.5, 5, 5.5, 6],
+      axis: "WACC / g",
+      row: (x) => format(x) + "%",
+      col: (x) => format(x, 1) + "%",
+      value: (x, y) => dcf(baseWacc + (Math.round(x * 100) - 1351) / 10000, y / 100),
+      display: money,
+    },
+    {
+      rows: [5.1, 10, 17.4],
+      cols: [15.6, 17.64, 18.2, 18.85],
+      axis: "Growth / margin",
+      row: (x) => format(x, 1) + "%",
+      col: (x) => format(x) + "%",
+      value: (x, y) => paints(x / 100, y === 17.64 ? baseMargin : y / 100)[0].ebitda,
+      display: money,
+    },
+  ];
+  const grid = grids[root.dataset.case];
+  const withCurrent = (list, value) => [...new Set([...list, value])].sort((a, b) => a - b);
+  function renderGrid([x, y]) {
+    const rows = withCurrent(grid.rows, x);
+    const cols = withCurrent(grid.cols, y);
+    const numbers = rows.map((a) => cols.map((b) => grid.value(a, b)));
+    const low = Math.min(...numbers.flat());
+    const span = Math.max(...numbers.flat()) - low;
+    const focused = matrix.contains(document.activeElement);
+    matrix.innerHTML = `<table><thead><tr><th scope="col">${grid.axis}</th>${cols.map((b) => '<th scope="col">' + grid.col(b) + "</th>").join("")}</tr></thead>
+    <tbody>${rows
+      .map(
+        (a, i) =>
+          `<tr><th scope="row">${grid.row(a)}</th>${cols
+            .map((b, j) => {
+              const v = numbers[i][j];
+              return `<td><button data-a="${a}" data-b="${b}" aria-pressed="${x === a && y === b}" style="--shade:${0.03 + (0.2 * (v - low)) / span}">${grid.display(v)}</button></td>`;
+            })
+            .join("")}</tr>`,
+      )
+      .join("")}</tbody></table>`;
+    const current = matrix.querySelector('[aria-pressed="true"]');
+    if (focused) current.focus({ preventScroll: true });
+    if (matrix.clientWidth < matrix.scrollWidth)
+      matrix.scrollLeft =
+        current.parentNode.offsetLeft -
+        (matrix.clientWidth + matrix.querySelector("th").offsetWidth - current.offsetWidth) / 2;
+  }
+  matrix.onclick = (e) => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    inputs[0].value = button.dataset.a;
+    inputs[1].value = button.dataset.b;
+    update();
+  };
+
   function update() {
     const values = inputs.map((input, i) => {
       const x = input.valueAsNumber;
@@ -130,6 +198,7 @@
       input.style.setProperty("--fill", (100 * (x - input.min)) / (input.max - input.min) + "%");
       return x;
     });
+    renderGrid(values);
     const { metrics, bars } = calculate(...values);
     root.querySelector(".numbers").innerHTML = metrics
       .map(([label, value]) => `<div>${label}<strong>${value}</strong></div>`)

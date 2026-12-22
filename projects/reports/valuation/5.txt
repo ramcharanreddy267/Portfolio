@@ -1,0 +1,40 @@
+ Enterprise to equity value
+ DCF value bridge | Terminal value concentration
+
+
+
+
+
+  Exhibit 5. DCF equity bridge. Positive cash and negative debt reconcile enterprise value to equity value.
+
+  Bridge component                                                              INR crore
+
+ PV of explicit FCFF                                                                                                          7,910.06
+
+ PV of terminal value                                                                                                      17,978.46
+
+  Enterprise value                                                                                                          25,888.52
+
+ Cash and short-term investments                                                                                             2,027.90
+
+  Less: interest-bearing debt                                                                                                    -477.40
+
+  Equity value                                                                                                             27,439.02
+
+ Shares outstanding (crore)                                                                                                15.645
+
+  Implied INR per share                                                                                                       1,753.85
+
+
+
+
+
+  Exhibit 6. Terminal value accounts for 69.4% of DCF enterprise value.
+ A high terminal contribution makes the valuation particularly sensitive to the discount rate, sustainable growth and
+ reinvestment assumptions.
+
+
+
+
+
+PERSISTENT SYSTEMS                                                                                               05

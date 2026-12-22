@@ -1,0 +1,2396 @@
+[
+ {
+  "title": "Valuation summary",
+  "sheet": "Summary",
+  "rows": [
+   [
+    {
+     "cell": "A2",
+     "value": "Valuation method"
+    },
+    {
+     "cell": "B2",
+     "value": "Multiple"
+    },
+    {
+     "cell": "C2",
+     "value": "EV"
+    },
+    {
+     "cell": "D2",
+     "value": "Equity"
+    },
+    {
+     "cell": "E2",
+     "value": "₹ / share"
+    },
+    {
+     "cell": "F2",
+     "value": "vs reference"
+    }
+   ],
+   [
+    {
+     "cell": "A3",
+     "value": "Market reference"
+    },
+    {
+     "cell": "B3",
+     "value": 26.32322403765861,
+     "formula": "=Capital!B7/DCF!B9"
+    },
+    {
+     "cell": "C3",
+     "value": 71241.7,
+     "formula": "=Capital!B7"
+    },
+    {
+     "cell": "D3",
+     "value": 72792.2,
+     "formula": "=C3+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "E3",
+     "value": 4652.745286033876,
+     "formula": "=D3/Capital!B6"
+    },
+    {
+     "cell": "F3",
+     "value": 0,
+     "unit": "%",
+     "formula": "=E3/Capital!B8-1"
+    }
+   ],
+   [
+    {
+     "cell": "A4",
+     "value": "Discounted cash flow"
+    },
+    {
+     "cell": "B4",
+     "value": 9.565595181378017,
+     "formula": "=DCF!B28/DCF!B9"
+    },
+    {
+     "cell": "C4",
+     "value": 25888.518110785088,
+     "formula": "=DCF!B28"
+    },
+    {
+     "cell": "D4",
+     "value": 27439.018110785088,
+     "formula": "=C4+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "E4",
+     "value": 1753.852228238101,
+     "formula": "=D4/Capital!B6"
+    },
+    {
+     "cell": "F4",
+     "value": -0.6230500230686105,
+     "unit": "%",
+     "formula": "=E4/Capital!B8-1"
+    }
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "Trading • EV / revenue"
+    },
+    {
+     "cell": "B5",
+     "value": 2.43,
+     "formula": "='Comparable Companies'!B14"
+    },
+    {
+     "cell": "C5",
+     "value": 35838.7335,
+     "formula": "=B5*DCF!B4"
+    },
+    {
+     "cell": "D5",
+     "value": 37389.2335,
+     "formula": "=C5+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "E5",
+     "value": 2389.851933525088,
+     "formula": "=D5/Capital!B6"
+    },
+    {
+     "cell": "F5",
+     "value": -0.4863565945252375,
+     "unit": "%",
+     "formula": "=E5/Capital!B8-1"
+    }
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Trading • EV / EBITDA"
+    },
+    {
+     "cell": "B6",
+     "value": 11.77,
+     "formula": "='Comparable Companies'!C14"
+    },
+    {
+     "cell": "C6",
+     "value": 31854.563399999995,
+     "formula": "=B6*DCF!B9"
+    },
+    {
+     "cell": "D6",
+     "value": 33405.06339999999,
+     "formula": "=C6+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "E6",
+     "value": 2135.1910131032273,
+     "formula": "=D6/Capital!B6"
+    },
+    {
+     "cell": "F6",
+     "value": -0.5410900700899273,
+     "unit": "%",
+     "formula": "=E6/Capital!B8-1"
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "Trading • P/E"
+    },
+    {
+     "cell": "B7",
+     "value": 20.62,
+     "formula": "='Comparable Companies'!D14"
+    },
+    {
+     "cell": "C7",
+     "value": 36908.2744,
+     "formula": "=DCF!B22*B7-Capital!B5+Capital!B4"
+    },
+    {
+     "cell": "D7",
+     "value": 38458.7744,
+     "formula": "=C7+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "E7",
+     "value": 2458.2150463406842,
+     "formula": "=D7/Capital!B6"
+    },
+    {
+     "cell": "F7",
+     "value": -0.47166352438860193,
+     "unit": "%",
+     "formula": "=E7/Capital!B8-1"
+    }
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Transactions • EV / EBITDA"
+    },
+    {
+     "cell": "B8",
+     "value": 13.3,
+     "formula": "='Precedent Transactions'!D12"
+    },
+    {
+     "cell": "C8",
+     "value": 35995.386,
+     "formula": "=B8*DCF!B9"
+    },
+    {
+     "cell": "D8",
+     "value": 37545.886,
+     "formula": "=C8+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "E8",
+     "value": 2399.8648769574943,
+     "formula": "=D8/Capital!B6"
+    },
+    {
+     "cell": "F8",
+     "value": -0.48420454389343914,
+     "unit": "%",
+     "formula": "=E8/Capital!B8-1"
+    }
+   ]
+  ]
+ },
+ {
+  "title": "Cost of capital",
+  "sheet": "Capital",
+  "rows": [
+   [
+    {
+     "cell": "A2",
+     "value": "Capital structure"
+    },
+    {
+     "cell": "B2",
+     "value": "Value"
+    },
+    {
+     "cell": "C2",
+     "value": "Basis"
+    }
+   ],
+   [
+    {
+     "cell": "A3",
+     "value": "Equity market value"
+    },
+    {
+     "cell": "B3",
+     "value": 72792.2
+    },
+    {
+     "cell": "C3",
+     "value": "FY26 market capitalisation [2]."
+    }
+   ],
+   [
+    {
+     "cell": "A4",
+     "value": "Interest-bearing debt"
+    },
+    {
+     "cell": "B4",
+     "value": 477.4
+    },
+    {
+     "cell": "C4",
+     "value": "Book value as a market proxy, including leases [3]."
+    }
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "Cash and short-term investments"
+    },
+    {
+     "cell": "B5",
+     "value": 2027.9
+    },
+    {
+     "cell": "C5",
+     "value": "Long-term investments excluded [3]."
+    }
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Shares outstanding, crore"
+    },
+    {
+     "cell": "B6",
+     "value": 15.645
+    },
+    {
+     "cell": "C6",
+     "value": "Period-end common shares [3]."
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "Market enterprise value"
+    },
+    {
+     "cell": "B7",
+     "value": 71241.7,
+     "formula": "=B3+B4-B5"
+    },
+    {
+     "cell": "C7",
+     "value": "Equity plus debt less cash and short-term investments."
+    }
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Reference price, ₹"
+    },
+    {
+     "cell": "B8",
+     "value": 4652.745286033876,
+     "formula": "=B3/B6"
+    },
+    {
+     "cell": "C8",
+     "value": "Implied from capitalisation and shares, not a quoted close."
+    }
+   ],
+   [
+    {
+     "cell": "A9",
+     "value": "Risk-free rate"
+    },
+    {
+     "cell": "B9",
+     "value": 0.0696,
+     "unit": "%"
+    },
+    {
+     "cell": "C9",
+     "value": "Indian 10-year government bond yield [4]."
+    }
+   ],
+   [
+    {
+     "cell": "A10",
+     "value": "Equity risk premium"
+    },
+    {
+     "cell": "B10",
+     "value": 0.06,
+     "unit": "%"
+    },
+    {
+     "cell": "C10",
+     "value": "Assumed excess return for Indian equities."
+    }
+   ],
+   [
+    {
+     "cell": "A11",
+     "value": "Levered beta"
+    },
+    {
+     "cell": "B11",
+     "value": 1.1
+    },
+    {
+     "cell": "C11",
+     "value": "Assumed modestly above market risk for discretionary IT spending."
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Cost of equity"
+    },
+    {
+     "cell": "B12",
+     "value": 0.1356,
+     "unit": "%",
+     "formula": "=B9+B10*B11"
+    },
+    {
+     "cell": "C12",
+     "value": "CAPM using nominal INR inputs."
+    }
+   ],
+   [
+    {
+     "cell": "A13",
+     "value": "Pre-tax debt cost"
+    },
+    {
+     "cell": "B13",
+     "value": 0.085,
+     "unit": "%"
+    },
+    {
+     "cell": "C13",
+     "value": "Assumed refinancing rate above the sovereign yield."
+    }
+   ],
+   [
+    {
+     "cell": "A14",
+     "value": "Normalised tax rate"
+    },
+    {
+     "cell": "B14",
+     "value": 0.24,
+     "unit": "%"
+    },
+    {
+     "cell": "C14",
+     "value": "Rounded above the FY26 effective rate in row 23."
+    }
+   ],
+   [
+    {
+     "cell": "A15",
+     "value": "After-tax cost of debt"
+    },
+    {
+     "cell": "B15",
+     "value": 0.0646,
+     "unit": "%",
+     "formula": "=B13*(1-B14)"
+    },
+    {
+     "cell": "C15",
+     "value": "Interest tax shield assumed available."
+    }
+   ],
+   [
+    {
+     "cell": "A16",
+     "value": "Equity weight"
+    },
+    {
+     "cell": "B16",
+     "value": 0.993484337296778,
+     "unit": "%",
+     "formula": "=B3/(B3+B4)"
+    },
+    {
+     "cell": "C16",
+     "value": "Market capitalisation divided by total capital."
+    }
+   ],
+   [
+    {
+     "cell": "A17",
+     "value": "Debt weight"
+    },
+    {
+     "cell": "B17",
+     "value": 0.006515662703222074,
+     "unit": "%",
+     "formula": "=B4/(B3+B4)"
+    },
+    {
+     "cell": "C17",
+     "value": "Gross debt divided by total capital."
+    }
+   ],
+   [
+    {
+     "cell": "A18",
+     "value": "WACC"
+    },
+    {
+     "cell": "B18",
+     "value": 0.13513738794807123,
+     "unit": "%",
+     "formula": "=B12*B16+B15*B17"
+    },
+    {
+     "cell": "C18",
+     "value": "Discount rate for unlevered free cash flow."
+    }
+   ],
+   [
+    {
+     "cell": "A19",
+     "value": "Perpetual growth"
+    },
+    {
+     "cell": "B19",
+     "value": 0.05,
+     "unit": "%"
+    },
+    {
+     "cell": "C19",
+     "value": "Long-run nominal INR growth below the final explicit year."
+    }
+   ],
+   [
+    {
+     "cell": "A20",
+     "value": "FY26 profit before tax"
+    },
+    {
+     "cell": "B20",
+     "value": 2411.21
+    },
+    {
+     "cell": "C20",
+     "value": "Reported earnings before taxes [1]."
+    }
+   ],
+   [
+    {
+     "cell": "A21",
+     "value": "Effective tax rate"
+    },
+    {
+     "cell": "B21",
+     "value": 0.2264796512954077,
+     "unit": "%",
+     "formula": "=1-DCF!B22/B20"
+    },
+    {
+     "cell": "C21",
+     "value": "Calculated from FY26 reported profit."
+    }
+   ],
+   [
+    {
+     "cell": "A22",
+     "value": "Terminal return on invested capital"
+    },
+    {
+     "cell": "B22",
+     "value": 0.2,
+     "unit": "%"
+    },
+    {
+     "cell": "C22",
+     "value": "Assumed mature return for an asset-light services business."
+    }
+   ]
+  ]
+ },
+ {
+  "title": "Discounted cash flows",
+  "sheet": "DCF",
+  "rows": [
+   [
+    {
+     "cell": "A2",
+     "value": "March year-end"
+    },
+    {
+     "cell": "B2",
+     "value": "FY26A"
+    },
+    {
+     "cell": "C2",
+     "value": "FY27E"
+    },
+    {
+     "cell": "D2",
+     "value": "FY28E"
+    },
+    {
+     "cell": "E2",
+     "value": "FY29E"
+    },
+    {
+     "cell": "F2",
+     "value": "FY30E"
+    },
+    {
+     "cell": "G2",
+     "value": "FY31E"
+    }
+   ],
+   [
+    {
+     "cell": "A3",
+     "value": "Revenue growth"
+    },
+    {
+     "cell": "B3",
+     "value": 0.23534600024123198,
+     "unit": "%",
+     "formula": "=B4/B23-1"
+    },
+    {
+     "cell": "C3",
+     "value": 0.18,
+     "unit": "%"
+    },
+    {
+     "cell": "D3",
+     "value": 0.16,
+     "unit": "%"
+    },
+    {
+     "cell": "E3",
+     "value": 0.14,
+     "unit": "%"
+    },
+    {
+     "cell": "F3",
+     "value": 0.12,
+     "unit": "%"
+    },
+    {
+     "cell": "G3",
+     "value": 0.1,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A4",
+     "value": "Revenue"
+    },
+    {
+     "cell": "B4",
+     "value": 14748.45
+    },
+    {
+     "cell": "C4",
+     "value": 17403.171,
+     "formula": "=B4*(1+C3)"
+    },
+    {
+     "cell": "D4",
+     "value": 20187.678359999998,
+     "formula": "=C4*(1+D3)"
+    },
+    {
+     "cell": "E4",
+     "value": 23013.9533304,
+     "formula": "=D4*(1+E3)"
+    },
+    {
+     "cell": "F4",
+     "value": 25775.627730048003,
+     "formula": "=E4*(1+F3)"
+    },
+    {
+     "cell": "G4",
+     "value": 28353.190503052807,
+     "formula": "=F4*(1+G3)"
+    }
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "EBIT margin"
+    },
+    {
+     "cell": "B5",
+     "value": 0.1561838701694076,
+     "unit": "%",
+     "formula": "=B6/B4"
+    },
+    {
+     "cell": "C5",
+     "value": 0.16,
+     "unit": "%"
+    },
+    {
+     "cell": "D5",
+     "value": 0.163,
+     "unit": "%"
+    },
+    {
+     "cell": "E5",
+     "value": 0.166,
+     "unit": "%"
+    },
+    {
+     "cell": "F5",
+     "value": 0.168,
+     "unit": "%"
+    },
+    {
+     "cell": "G5",
+     "value": 0.17,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Operating income"
+    },
+    {
+     "cell": "B6",
+     "value": 2303.47
+    },
+    {
+     "cell": "C6",
+     "value": 2784.5073599999996,
+     "formula": "=C4*C5"
+    },
+    {
+     "cell": "D6",
+     "value": 3290.59157268,
+     "formula": "=D4*D5"
+    },
+    {
+     "cell": "E6",
+     "value": 3820.3162528464,
+     "formula": "=E4*E5"
+    },
+    {
+     "cell": "F6",
+     "value": 4330.305458648065,
+     "formula": "=F4*F5"
+    },
+    {
+     "cell": "G6",
+     "value": 4820.042385518977,
+     "formula": "=G4*G5"
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "D&A / revenue"
+    },
+    {
+     "cell": "B7",
+     "value": 0.027321515142269187,
+     "unit": "%",
+     "formula": "=B8/B4"
+    },
+    {
+     "cell": "C7",
+     "value": 0.027,
+     "unit": "%"
+    },
+    {
+     "cell": "D7",
+     "value": 0.026,
+     "unit": "%"
+    },
+    {
+     "cell": "E7",
+     "value": 0.025,
+     "unit": "%"
+    },
+    {
+     "cell": "F7",
+     "value": 0.024,
+     "unit": "%"
+    },
+    {
+     "cell": "G7",
+     "value": 0.023,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Depreciation and amortisation"
+    },
+    {
+     "cell": "B8",
+     "value": 402.95
+    },
+    {
+     "cell": "C8",
+     "value": 469.88561699999997,
+     "formula": "=C4*C7"
+    },
+    {
+     "cell": "D8",
+     "value": 524.87963736,
+     "formula": "=D4*D7"
+    },
+    {
+     "cell": "E8",
+     "value": 575.34883326,
+     "formula": "=E4*E7"
+    },
+    {
+     "cell": "F8",
+     "value": 618.6150655211521,
+     "formula": "=F4*F7"
+    },
+    {
+     "cell": "G8",
+     "value": 652.1233815702145,
+     "formula": "=G4*G7"
+    }
+   ],
+   [
+    {
+     "cell": "A9",
+     "value": "EBITDA"
+    },
+    {
+     "cell": "B9",
+     "value": 2706.4199999999996,
+     "formula": "=B6+B8"
+    },
+    {
+     "cell": "C9",
+     "value": 3254.3929769999995,
+     "formula": "=C6+C8"
+    },
+    {
+     "cell": "D9",
+     "value": 3815.4712100399997,
+     "formula": "=D6+D8"
+    },
+    {
+     "cell": "E9",
+     "value": 4395.6650861064,
+     "formula": "=E6+E8"
+    },
+    {
+     "cell": "F9",
+     "value": 4948.920524169217,
+     "formula": "=F6+F8"
+    },
+    {
+     "cell": "G9",
+     "value": 5472.165767089192,
+     "formula": "=G6+G8"
+    }
+   ],
+   [
+    {
+     "cell": "A10",
+     "value": "Tax on EBIT"
+    },
+    null,
+    {
+     "cell": "C10",
+     "value": 668.2817663999999,
+     "formula": "=C6*Capital!B14"
+    },
+    {
+     "cell": "D10",
+     "value": 789.7419774432,
+     "formula": "=D6*Capital!B14"
+    },
+    {
+     "cell": "E10",
+     "value": 916.8759006831359,
+     "formula": "=E6*Capital!B14"
+    },
+    {
+     "cell": "F10",
+     "value": 1039.2733100755356,
+     "formula": "=F6*Capital!B14"
+    },
+    {
+     "cell": "G10",
+     "value": 1156.8101725245544,
+     "formula": "=G6*Capital!B14"
+    }
+   ],
+   [
+    {
+     "cell": "A11",
+     "value": "After-tax operating profit"
+    },
+    null,
+    {
+     "cell": "C11",
+     "value": 2116.2255935999997,
+     "formula": "=C6-C10"
+    },
+    {
+     "cell": "D11",
+     "value": 2500.8495952368,
+     "formula": "=D6-D10"
+    },
+    {
+     "cell": "E11",
+     "value": 2903.440352163264,
+     "formula": "=E6-E10"
+    },
+    {
+     "cell": "F11",
+     "value": 3291.032148572529,
+     "formula": "=F6-F10"
+    },
+    {
+     "cell": "G11",
+     "value": 3663.232212994423,
+     "formula": "=G6-G10"
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Capex / revenue"
+    },
+    null,
+    {
+     "cell": "C12",
+     "value": 0.032,
+     "unit": "%"
+    },
+    {
+     "cell": "D12",
+     "value": 0.031,
+     "unit": "%"
+    },
+    {
+     "cell": "E12",
+     "value": 0.03,
+     "unit": "%"
+    },
+    {
+     "cell": "F12",
+     "value": 0.029,
+     "unit": "%"
+    },
+    {
+     "cell": "G12",
+     "value": 0.028,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A13",
+     "value": "Capital expenditure"
+    },
+    null,
+    {
+     "cell": "C13",
+     "value": 556.901472,
+     "formula": "=C12*C4"
+    },
+    {
+     "cell": "D13",
+     "value": 625.8180291599999,
+     "formula": "=D12*D4"
+    },
+    {
+     "cell": "E13",
+     "value": 690.418599912,
+     "formula": "=E12*E4"
+    },
+    {
+     "cell": "F13",
+     "value": 747.4932041713921,
+     "formula": "=F12*F4"
+    },
+    {
+     "cell": "G13",
+     "value": 793.8893340854786,
+     "formula": "=G12*G4"
+    }
+   ],
+   [
+    {
+     "cell": "A14",
+     "value": "NWC / incremental revenue"
+    },
+    null,
+    {
+     "cell": "C14",
+     "value": 0.15,
+     "unit": "%"
+    },
+    {
+     "cell": "D14",
+     "value": 0.15,
+     "unit": "%"
+    },
+    {
+     "cell": "E14",
+     "value": 0.15,
+     "unit": "%"
+    },
+    {
+     "cell": "F14",
+     "value": 0.15,
+     "unit": "%"
+    },
+    {
+     "cell": "G14",
+     "value": 0.15,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A15",
+     "value": "Incremental working capital"
+    },
+    null,
+    {
+     "cell": "C15",
+     "value": 398.20814999999965,
+     "formula": "=C14*(C4-B4)"
+    },
+    {
+     "cell": "D15",
+     "value": 417.67610399999995,
+     "formula": "=D14*(D4-C4)"
+    },
+    {
+     "cell": "E15",
+     "value": 423.94124556000025,
+     "formula": "=E14*(E4-D4)"
+    },
+    {
+     "cell": "F15",
+     "value": 414.2511599472005,
+     "formula": "=F14*(F4-E4)"
+    },
+    {
+     "cell": "G15",
+     "value": 386.63441595072055,
+     "formula": "=G14*(G4-F4)"
+    }
+   ],
+   [
+    {
+     "cell": "A16",
+     "value": "Unlevered free cash flow"
+    },
+    null,
+    {
+     "cell": "C16",
+     "value": 1631.0015885999999,
+     "formula": "=C11+C8-C13-C15"
+    },
+    {
+     "cell": "D16",
+     "value": 1982.2350994368,
+     "formula": "=D11+D8-D13-D15"
+    },
+    {
+     "cell": "E16",
+     "value": 2364.4293399512635,
+     "formula": "=E11+E8-E13-E15"
+    },
+    {
+     "cell": "F16",
+     "value": 2747.902849975089,
+     "formula": "=F11+F8-F13-F15"
+    },
+    {
+     "cell": "G16",
+     "value": 3134.8318445284385,
+     "formula": "=G11+G8-G13-G15"
+    }
+   ],
+   [
+    {
+     "cell": "A17",
+     "value": "Year from valuation date"
+    },
+    {
+     "cell": "B17",
+     "value": 0
+    },
+    {
+     "cell": "C17",
+     "value": 1,
+     "formula": "=B17+1"
+    },
+    {
+     "cell": "D17",
+     "value": 2,
+     "formula": "=C17+1"
+    },
+    {
+     "cell": "E17",
+     "value": 3,
+     "formula": "=D17+1"
+    },
+    {
+     "cell": "F17",
+     "value": 4,
+     "formula": "=E17+1"
+    },
+    {
+     "cell": "G17",
+     "value": 5,
+     "formula": "=F17+1"
+    }
+   ],
+   [
+    {
+     "cell": "A18",
+     "value": "Discount factor"
+    },
+    null,
+    {
+     "cell": "C18",
+     "value": 0.880950632599326,
+     "formula": "=1/(1+Capital!B18)^C17"
+    },
+    {
+     "cell": "D18",
+     "value": 0.7760740170771527,
+     "formula": "=1/(1+Capital!B18)^D17"
+    },
+    {
+     "cell": "E18",
+     "value": 0.6836828962880179,
+     "formula": "=1/(1+Capital!B18)^E17"
+    },
+    {
+     "cell": "F18",
+     "value": 0.6022908799822687,
+     "formula": "=1/(1+Capital!B18)^F17"
+    },
+    {
+     "cell": "G18",
+     "value": 0.5305885317291844,
+     "formula": "=1/(1+Capital!B18)^G17"
+    }
+   ],
+   [
+    {
+     "cell": "A19",
+     "value": "Present value of FCFF"
+    },
+    null,
+    {
+     "cell": "C19",
+     "value": 1436.8318812476757,
+     "formula": "=C16*C18"
+    },
+    {
+     "cell": "D19",
+     "value": 1538.3611564112466,
+     "formula": "=D16*D18"
+    },
+    {
+     "cell": "E19",
+     "value": 1616.5198992062465,
+     "formula": "=E16*E18"
+    },
+    {
+     "cell": "F19",
+     "value": 1655.0368256172803,
+     "formula": "=F16*F18"
+    },
+    {
+     "cell": "G19",
+     "value": 1663.3058256062352,
+     "formula": "=G16*G18"
+    }
+   ]
+  ]
+ },
+ {
+  "title": "Equity bridge",
+  "sheet": "DCF",
+  "rows": [
+   [
+    {
+     "cell": "A21",
+     "value": "Terminal value and equity bridge"
+    },
+    {
+     "cell": "B21",
+     "value": "Value"
+    }
+   ],
+   [
+    {
+     "cell": "A22",
+     "value": "FY26 net profit"
+    },
+    {
+     "cell": "B22",
+     "value": 1865.12
+    }
+   ],
+   [
+    {
+     "cell": "A23",
+     "value": "FY25 revenue"
+    },
+    {
+     "cell": "B23",
+     "value": 11938.72
+    }
+   ],
+   [
+    {
+     "cell": "A24",
+     "value": "FY32 normalised FCFF"
+    },
+    {
+     "cell": "B24",
+     "value": 2884.7953677331084,
+     "formula": "=G11*(1+Capital!B19)*(1-Capital!B19/Capital!B22)"
+    }
+   ],
+   [
+    {
+     "cell": "A25",
+     "value": "Terminal value"
+    },
+    {
+     "cell": "B25",
+     "value": 33884.00134489284,
+     "formula": "=B24/(Capital!B18-Capital!B19)"
+    }
+   ],
+   [
+    {
+     "cell": "A26",
+     "value": "PV of terminal value"
+    },
+    {
+     "cell": "B26",
+     "value": 17978.4625226964,
+     "formula": "=B25*G18"
+    }
+   ],
+   [
+    {
+     "cell": "A27",
+     "value": "PV of explicit cash flows"
+    },
+    {
+     "cell": "B27",
+     "value": 7910.055588088685,
+     "formula": "=C19+D19+E19+F19+G19"
+    }
+   ],
+   [
+    {
+     "cell": "A28",
+     "value": "Enterprise value"
+    },
+    {
+     "cell": "B28",
+     "value": 25888.518110785088,
+     "formula": "=B26+B27"
+    }
+   ],
+   [
+    {
+     "cell": "A29",
+     "value": "Equity value"
+    },
+    {
+     "cell": "B29",
+     "value": 27439.018110785088,
+     "formula": "=B28+Capital!B5-Capital!B4"
+    }
+   ],
+   [
+    {
+     "cell": "A30",
+     "value": "Value per share, ₹"
+    },
+    {
+     "cell": "B30",
+     "value": 1753.852228238101,
+     "formula": "=B29/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A31",
+     "value": "Terminal share of EV"
+    },
+    {
+     "cell": "B31",
+     "value": 0.6944569961772599,
+     "unit": "%",
+     "formula": "=B26/B28"
+    }
+   ]
+  ]
+ },
+ {
+  "title": "Listed peers",
+  "sheet": "Comparable Companies",
+  "rows": [
+   [
+    {
+     "cell": "A2",
+     "value": "FY26   /   [2]"
+    },
+    {
+     "cell": "B2",
+     "value": "EV / sales"
+    },
+    {
+     "cell": "C2",
+     "value": "EV / EBITDA"
+    },
+    {
+     "cell": "D2",
+     "value": "P/E"
+    },
+    {
+     "cell": "E2",
+     "value": "Sales ₹/sh"
+    },
+    {
+     "cell": "F2",
+     "value": "EBITDA ₹/sh"
+    },
+    {
+     "cell": "G2",
+     "value": "P/E ₹/sh"
+    }
+   ],
+   [
+    {
+     "cell": "A3",
+     "value": "Coforge"
+    },
+    {
+     "cell": "B3",
+     "value": 2.43
+    },
+    {
+     "cell": "C3",
+     "value": 14.12
+    },
+    {
+     "cell": "D3",
+     "value": 24.06
+    },
+    {
+     "cell": "E3",
+     "value": 2389.851933525088,
+     "formula": "=(B3*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F3",
+     "value": 2541.7162288271006,
+     "formula": "=(C3*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G3",
+     "value": 2868.3149376797696,
+     "formula": "=D3*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A4",
+     "value": "Mphasis"
+    },
+    {
+     "cell": "B4",
+     "value": 2.43
+    },
+    {
+     "cell": "C4",
+     "value": 14.1
+    },
+    {
+     "cell": "D4",
+     "value": 21.04
+    },
+    {
+     "cell": "E4",
+     "value": 2389.851933525088,
+     "formula": "=(B4*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F4",
+     "value": 2538.256439757111,
+     "formula": "=(C4*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G4",
+     "value": 2508.2853819111538,
+     "formula": "=D4*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "LTM (LTIMindtree)"
+    },
+    {
+     "cell": "B5",
+     "value": 2.54
+    },
+    {
+     "cell": "C5",
+     "value": 15.26
+    },
+    {
+     "cell": "D5",
+     "value": 23.71
+    },
+    {
+     "cell": "E5",
+     "value": 2493.548290188559,
+     "formula": "=(B5*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F5",
+     "value": 2738.9242058165546,
+     "formula": "=(C5*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G5",
+     "value": 2826.5896580377116,
+     "formula": "=D5*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Birlasoft"
+    },
+    {
+     "cell": "B6",
+     "value": 1.4
+    },
+    {
+     "cell": "C6",
+     "value": 9
+    },
+    {
+     "cell": "D6",
+     "value": 17.93
+    },
+    {
+     "cell": "E6",
+     "value": 1418.8769574944072,
+     "formula": "=(B6*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F6",
+     "value": 1656.0102269095555,
+     "formula": "=(C6*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G6",
+     "value": 2137.5264685202937,
+     "formula": "=D6*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "Happiest Minds Technologies"
+    },
+    {
+     "cell": "B7",
+     "value": 1.83
+    },
+    {
+     "cell": "C7",
+     "value": 11.54
+    },
+    {
+     "cell": "D7",
+     "value": 25.48
+    },
+    {
+     "cell": "E7",
+     "value": 1824.2354426334293,
+     "formula": "=(B7*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F7",
+     "value": 2095.4034387983374,
+     "formula": "=(C7*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G7",
+     "value": 3037.6003579418343,
+     "formula": "=D7*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Zensar Technologies"
+    },
+    {
+     "cell": "B8",
+     "value": 1.72
+    },
+    {
+     "cell": "C8",
+     "value": 11.24
+    },
+    {
+     "cell": "D8",
+     "value": 15.11
+    },
+    {
+     "cell": "E8",
+     "value": 1720.5390859699587,
+     "formula": "=(B8*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F8",
+     "value": 2043.5066027484818,
+     "formula": "=(C8*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G8",
+     "value": 1801.3399296899968,
+     "formula": "=D8*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A9",
+     "value": "Infosys"
+    },
+    {
+     "cell": "B9",
+     "value": 2.59
+    },
+    {
+     "cell": "C9",
+     "value": 11.77
+    },
+    {
+     "cell": "D9",
+     "value": 16.29
+    },
+    {
+     "cell": "E9",
+     "value": 2540.6829977628636,
+     "formula": "=(B9*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F9",
+     "value": 2135.1910131032273,
+     "formula": "=(C9*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G9",
+     "value": 1942.0137296260787,
+     "formula": "=D9*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A10",
+     "value": "Tata Consultancy Services"
+    },
+    {
+     "cell": "B10",
+     "value": 3.03
+    },
+    {
+     "cell": "C10",
+     "value": 11.48
+    },
+    {
+     "cell": "D10",
+     "value": 17.34
+    },
+    {
+     "cell": "E10",
+     "value": 2955.468424416747,
+     "formula": "=(B10*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F10",
+     "value": 2085.0240715883665,
+     "formula": "=(C10*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G10",
+     "value": 2067.189568552253,
+     "formula": "=D10*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A11",
+     "value": "HCLTech"
+    },
+    {
+     "cell": "B11",
+     "value": 2.46
+    },
+    {
+     "cell": "C11",
+     "value": 12.91
+    },
+    {
+     "cell": "D11",
+     "value": 20.62
+    },
+    {
+     "cell": "E11",
+     "value": 2418.1327580696707,
+     "formula": "=(B11*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F11",
+     "value": 2332.398990092681,
+     "formula": "=(C11*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G11",
+     "value": 2458.2150463406842,
+     "formula": "=D11*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Wipro"
+    },
+    {
+     "cell": "B12",
+     "value": 1.72
+    },
+    {
+     "cell": "C12",
+     "value": 9.3
+    },
+    {
+     "cell": "D12",
+     "value": 14.89
+    },
+    {
+     "cell": "E12",
+     "value": 1720.5390859699587,
+     "formula": "=(B12*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F12",
+     "value": 1707.9070629594119,
+     "formula": "=(C12*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G12",
+     "value": 1775.112611057846,
+     "formula": "=D12*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A13",
+     "value": "Tech Mahindra"
+    },
+    {
+     "cell": "B13",
+     "value": 2.07
+    },
+    {
+     "cell": "C13",
+     "value": 13.93
+    },
+    {
+     "cell": "D13",
+     "value": 25.48
+    },
+    {
+     "cell": "E13",
+     "value": 2050.482038990093,
+     "formula": "=(B13*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F13",
+     "value": 2508.848232662192,
+     "formula": "=(C13*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G13",
+     "value": 3037.6003579418343,
+     "formula": "=D13*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A14",
+     "value": "Peer median"
+    },
+    {
+     "cell": "B14",
+     "value": 2.43,
+     "formula": "=MEDIAN(B3,B4,B5,B6,B7,B8,B9,B10,B11,B12,B13)"
+    },
+    {
+     "cell": "C14",
+     "value": 11.77,
+     "formula": "=MEDIAN(C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13)"
+    },
+    {
+     "cell": "D14",
+     "value": 20.62,
+     "formula": "=MEDIAN(D3,D4,D5,D6,D7,D8,D9,D10,D11,D12,D13)"
+    },
+    {
+     "cell": "E14",
+     "value": 2389.851933525088,
+     "formula": "=(B14*DCF!B4+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F14",
+     "value": 2135.1910131032273,
+     "formula": "=(C14*DCF!B9+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G14",
+     "value": 2458.2150463406842,
+     "formula": "=D14*DCF!B22/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A15",
+     "value": "Persistent Systems"
+    },
+    {
+     "cell": "B15",
+     "value": 4.82
+    },
+    {
+     "cell": "C15",
+     "value": 27.14
+    },
+    {
+     "cell": "D15",
+     "value": 39.03
+    },
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A16",
+     "value": "Persistent premium to median"
+    },
+    {
+     "cell": "B16",
+     "value": 0.9835390946502058,
+     "unit": "%",
+     "formula": "=B15/B14-1"
+    },
+    {
+     "cell": "C16",
+     "value": 1.3058623619371286,
+     "unit": "%",
+     "formula": "=C15/C14-1"
+    },
+    {
+     "cell": "D16",
+     "value": 0.8928225024248302,
+     "unit": "%",
+     "formula": "=D15/D14-1"
+    },
+    null,
+    null,
+    null
+   ]
+  ]
+ },
+ {
+  "title": "Precedent transactions",
+  "sheet": "Precedent Transactions",
+  "rows": [
+   [
+    {
+     "cell": "A2",
+     "value": "Target   /   buyer [5]"
+    },
+    {
+     "cell": "B2",
+     "value": "Announced"
+    },
+    {
+     "cell": "C2",
+     "value": "EV (m)"
+    },
+    {
+     "cell": "D2",
+     "value": "EV / EBITDA"
+    },
+    {
+     "cell": "E2",
+     "value": "Implied EV"
+    },
+    {
+     "cell": "F2",
+     "value": "Equity"
+    },
+    {
+     "cell": "G2",
+     "value": "₹ / share"
+    }
+   ],
+   [
+    {
+     "cell": "A3",
+     "value": "Sykes / Sitel Group"
+    },
+    {
+     "cell": "B3",
+     "value": "Jun 2021"
+    },
+    {
+     "cell": "C3",
+     "value": 2160
+    },
+    {
+     "cell": "D3",
+     "value": 9.4
+    },
+    {
+     "cell": "E3",
+     "value": 25440.347999999998,
+     "formula": "=D3*DCF!B9"
+    },
+    {
+     "cell": "F3",
+     "value": 26990.847999999998,
+     "formula": "=E3+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "G3",
+     "value": 1725.206008309364,
+     "formula": "=F3/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A4",
+     "value": "Virtusa / Baring PE"
+    },
+    {
+     "cell": "B4",
+     "value": "Sep 2020"
+    },
+    {
+     "cell": "C4",
+     "value": 1993
+    },
+    {
+     "cell": "D4",
+     "value": 16.4
+    },
+    {
+     "cell": "E4",
+     "value": 44385.28799999999,
+     "formula": "=D4*DCF!B9"
+    },
+    {
+     "cell": "F4",
+     "value": 45935.78799999999,
+     "formula": "=E4+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "G4",
+     "value": 2936.132182806008,
+     "formula": "=F4/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "DXC HHS / Veritas Capital"
+    },
+    {
+     "cell": "B5",
+     "value": "Mar 2020"
+    },
+    {
+     "cell": "C5",
+     "value": 5000
+    },
+    {
+     "cell": "D5",
+     "value": 12.5
+    },
+    {
+     "cell": "E5",
+     "value": 33830.24999999999,
+     "formula": "=D5*DCF!B9"
+    },
+    {
+     "cell": "F5",
+     "value": 35380.74999999999,
+     "formula": "=E5+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "G5",
+     "value": 2261.4733141578777,
+     "formula": "=F5/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Altran / Capgemini (EUR)"
+    },
+    {
+     "cell": "B6",
+     "value": "Jun 2019"
+    },
+    {
+     "cell": "C6",
+     "value": 5078
+    },
+    {
+     "cell": "D6",
+     "value": 11.2
+    },
+    {
+     "cell": "E6",
+     "value": 30311.903999999995,
+     "formula": "=D6*DCF!B9"
+    },
+    {
+     "cell": "F6",
+     "value": 31862.403999999995,
+     "formula": "=E6+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "G6",
+     "value": 2036.5870246085008,
+     "formula": "=F6/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "Luxoft / DXC"
+    },
+    {
+     "cell": "B7",
+     "value": "Jan 2019"
+    },
+    {
+     "cell": "C7",
+     "value": 1989
+    },
+    {
+     "cell": "D7",
+     "value": 15.3
+    },
+    {
+     "cell": "E7",
+     "value": 41408.225999999995,
+     "formula": "=D7*DCF!B9"
+    },
+    {
+     "cell": "F7",
+     "value": 42958.725999999995,
+     "formula": "=E7+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "G7",
+     "value": 2745.8437839565354,
+     "formula": "=F7/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Syntel / Atos"
+    },
+    {
+     "cell": "B8",
+     "value": "Jul 2018"
+    },
+    {
+     "cell": "C8",
+     "value": 3586
+    },
+    {
+     "cell": "D8",
+     "value": 13.3
+    },
+    {
+     "cell": "E8",
+     "value": 35995.386,
+     "formula": "=D8*DCF!B9"
+    },
+    {
+     "cell": "F8",
+     "value": 37545.886,
+     "formula": "=E8+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "G8",
+     "value": 2399.8648769574943,
+     "formula": "=F8/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A9",
+     "value": "Aricent / Altran"
+    },
+    {
+     "cell": "B9",
+     "value": "Nov 2017"
+    },
+    {
+     "cell": "C9",
+     "value": 2000
+    },
+    {
+     "cell": "D9",
+     "value": 10.6
+    },
+    {
+     "cell": "E9",
+     "value": 28688.051999999996,
+     "formula": "=D9*DCF!B9"
+    },
+    {
+     "cell": "F9",
+     "value": 30238.551999999996,
+     "formula": "=E9+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "G9",
+     "value": 1932.7933525087885,
+     "formula": "=F9/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A10",
+     "value": "iGate / Capgemini"
+    },
+    {
+     "cell": "B10",
+     "value": "Apr 2015"
+    },
+    {
+     "cell": "C10",
+     "value": 4603
+    },
+    {
+     "cell": "D10",
+     "value": 17
+    },
+    {
+     "cell": "E10",
+     "value": 46009.13999999999,
+     "formula": "=D10*DCF!B9"
+    },
+    {
+     "cell": "F10",
+     "value": 47559.63999999999,
+     "formula": "=E10+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "G10",
+     "value": 3039.9258549057204,
+     "formula": "=F10/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A11",
+     "value": "Sapient / Publicis"
+    },
+    {
+     "cell": "B11",
+     "value": "Nov 2014"
+    },
+    {
+     "cell": "C11",
+     "value": 3402
+    },
+    {
+     "cell": "D11",
+     "value": 16.1
+    },
+    {
+     "cell": "E11",
+     "value": 43573.362,
+     "formula": "=D11*DCF!B9"
+    },
+    {
+     "cell": "F11",
+     "value": 45123.862,
+     "formula": "=E11+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "G11",
+     "value": 2884.2353467561525,
+     "formula": "=F11/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Deal median"
+    },
+    null,
+    null,
+    {
+     "cell": "D12",
+     "value": 13.3,
+     "formula": "=MEDIAN(D3,D4,D5,D6,D7,D8,D9,D10,D11)"
+    },
+    {
+     "cell": "E12",
+     "value": 35995.386,
+     "formula": "=D12*DCF!B9"
+    },
+    {
+     "cell": "F12",
+     "value": 37545.886,
+     "formula": "=E12+Capital!B5-Capital!B4"
+    },
+    {
+     "cell": "G12",
+     "value": 2399.8648769574943,
+     "formula": "=F12/Capital!B6"
+    }
+   ]
+  ]
+ },
+ {
+  "title": "WACC vs growth",
+  "sheet": "Sensitivity",
+  "rows": [
+   [
+    {
+     "cell": "B3",
+     "value": "WACC / growth"
+    },
+    {
+     "cell": "C3",
+     "value": 0.04,
+     "unit": "%"
+    },
+    {
+     "cell": "D3",
+     "value": 0.045000000000000005,
+     "unit": "%"
+    },
+    {
+     "cell": "E3",
+     "value": 0.05,
+     "unit": "%"
+    },
+    {
+     "cell": "F3",
+     "value": 0.055,
+     "unit": "%"
+    },
+    {
+     "cell": "G3",
+     "value": 0.060000000000000005,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "B4",
+     "value": 0.11513738794807123,
+     "unit": "%",
+     "formula": "=Capital!B18+(-2*0.01)"
+    },
+    {
+     "cell": "C4",
+     "value": 2136.782272519476,
+     "formula": "=(DCF!C16/(1+B4)^1+DCF!D16/(1+B4)^2+DCF!E16/(1+B4)^3+DCF!F16/(1+B4)^4+DCF!G16/(1+B4)^5+DCF!G11*(1+C3)*(1-C3/Capital!B22)/(B4-C3)/(1+B4)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "D4",
+     "value": 2201.134212570112,
+     "formula": "=(DCF!C16/(1+B4)^1+DCF!D16/(1+B4)^2+DCF!E16/(1+B4)^3+DCF!F16/(1+B4)^4+DCF!G16/(1+B4)^5+DCF!G11*(1+D3)*(1-D3/Capital!B22)/(B4-D3)/(1+B4)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "E4",
+     "value": 2274.844426644864,
+     "formula": "=(DCF!C16/(1+B4)^1+DCF!D16/(1+B4)^2+DCF!E16/(1+B4)^3+DCF!F16/(1+B4)^4+DCF!G16/(1+B4)^5+DCF!G11*(1+E3)*(1-E3/Capital!B22)/(B4-E3)/(1+B4)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F4",
+     "value": 2360.2471383465736,
+     "formula": "=(DCF!C16/(1+B4)^1+DCF!D16/(1+B4)^2+DCF!E16/(1+B4)^3+DCF!F16/(1+B4)^4+DCF!G16/(1+B4)^5+DCF!G11*(1+F3)*(1-F3/Capital!B22)/(B4-F3)/(1+B4)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G4",
+     "value": 2460.5232648519773,
+     "formula": "=(DCF!C16/(1+B4)^1+DCF!D16/(1+B4)^2+DCF!E16/(1+B4)^3+DCF!F16/(1+B4)^4+DCF!G16/(1+B4)^5+DCF!G11*(1+G3)*(1-G3/Capital!B22)/(B4-G3)/(1+B4)^5+Capital!B5-Capital!B4)/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "B5",
+     "value": 0.12513738794807122,
+     "unit": "%",
+     "formula": "=Capital!B18+(-1*0.01)"
+    },
+    {
+     "cell": "C5",
+     "value": 1887.6808104318832,
+     "formula": "=(DCF!C16/(1+B5)^1+DCF!D16/(1+B5)^2+DCF!E16/(1+B5)^3+DCF!F16/(1+B5)^4+DCF!G16/(1+B5)^5+DCF!G11*(1+C3)*(1-C3/Capital!B22)/(B5-C3)/(1+B5)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "D5",
+     "value": 1931.0061352509158,
+     "formula": "=(DCF!C16/(1+B5)^1+DCF!D16/(1+B5)^2+DCF!E16/(1+B5)^3+DCF!F16/(1+B5)^4+DCF!G16/(1+B5)^5+DCF!G11*(1+D3)*(1-D3/Capital!B22)/(B5-D3)/(1+B5)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "E5",
+     "value": 1979.665546441243,
+     "formula": "=(DCF!C16/(1+B5)^1+DCF!D16/(1+B5)^2+DCF!E16/(1+B5)^3+DCF!F16/(1+B5)^4+DCF!G16/(1+B5)^5+DCF!G11*(1+E3)*(1-E3/Capital!B22)/(B5-E3)/(1+B5)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F5",
+     "value": 2034.7998235201824,
+     "formula": "=(DCF!C16/(1+B5)^1+DCF!D16/(1+B5)^2+DCF!E16/(1+B5)^3+DCF!F16/(1+B5)^4+DCF!G16/(1+B5)^5+DCF!G11*(1+F3)*(1-F3/Capital!B22)/(B5-F3)/(1+B5)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G5",
+     "value": 2097.900014738037,
+     "formula": "=(DCF!C16/(1+B5)^1+DCF!D16/(1+B5)^2+DCF!E16/(1+B5)^3+DCF!F16/(1+B5)^4+DCF!G16/(1+B5)^5+DCF!G11*(1+G3)*(1-G3/Capital!B22)/(B5-G3)/(1+B5)^5+Capital!B5-Capital!B4)/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "B6",
+     "value": 0.13513738794807123,
+     "unit": "%",
+     "formula": "=Capital!B18+(0*0.01)"
+    },
+    {
+     "cell": "C6",
+     "value": 1691.1743035070292,
+     "formula": "=(DCF!C16/(1+B6)^1+DCF!D16/(1+B6)^2+DCF!E16/(1+B6)^3+DCF!F16/(1+B6)^4+DCF!G16/(1+B6)^5+DCF!G11*(1+C3)*(1-C3/Capital!B22)/(B6-C3)/(1+B6)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "D6",
+     "value": 1720.9471528449067,
+     "formula": "=(DCF!C16/(1+B6)^1+DCF!D16/(1+B6)^2+DCF!E16/(1+B6)^3+DCF!F16/(1+B6)^4+DCF!G16/(1+B6)^5+DCF!G11*(1+D3)*(1-D3/Capital!B22)/(B6-D3)/(1+B6)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "E6",
+     "value": 1753.852228238101,
+     "formula": "=(DCF!C16/(1+B6)^1+DCF!D16/(1+B6)^2+DCF!E16/(1+B6)^3+DCF!F16/(1+B6)^4+DCF!G16/(1+B6)^5+DCF!G11*(1+E3)*(1-E3/Capital!B22)/(B6-E3)/(1+B6)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F6",
+     "value": 1790.4758152149109,
+     "formula": "=(DCF!C16/(1+B6)^1+DCF!D16/(1+B6)^2+DCF!E16/(1+B6)^3+DCF!F16/(1+B6)^4+DCF!G16/(1+B6)^5+DCF!G11*(1+F3)*(1-F3/Capital!B22)/(B6-F3)/(1+B6)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G6",
+     "value": 1831.5602562399556,
+     "formula": "=(DCF!C16/(1+B6)^1+DCF!D16/(1+B6)^2+DCF!E16/(1+B6)^3+DCF!F16/(1+B6)^4+DCF!G16/(1+B6)^5+DCF!G11*(1+G3)*(1-G3/Capital!B22)/(B6-G3)/(1+B6)^5+Capital!B5-Capital!B4)/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "B7",
+     "value": 0.14513738794807124,
+     "unit": "%",
+     "formula": "=Capital!B18+(1*0.01)"
+    },
+    {
+     "cell": "C7",
+     "value": 1532.248771488532,
+     "formula": "=(DCF!C16/(1+B7)^1+DCF!D16/(1+B7)^2+DCF!E16/(1+B7)^3+DCF!F16/(1+B7)^4+DCF!G16/(1+B7)^5+DCF!G11*(1+C3)*(1-C3/Capital!B22)/(B7-C3)/(1+B7)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "D7",
+     "value": 1552.9600922587103,
+     "formula": "=(DCF!C16/(1+B7)^1+DCF!D16/(1+B7)^2+DCF!E16/(1+B7)^3+DCF!F16/(1+B7)^4+DCF!G16/(1+B7)^5+DCF!G11*(1+D3)*(1-D3/Capital!B22)/(B7-D3)/(1+B7)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "E7",
+     "value": 1575.5359471225077,
+     "formula": "=(DCF!C16/(1+B7)^1+DCF!D16/(1+B7)^2+DCF!E16/(1+B7)^3+DCF!F16/(1+B7)^4+DCF!G16/(1+B7)^5+DCF!G11*(1+E3)*(1-E3/Capital!B22)/(B7-E3)/(1+B7)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F7",
+     "value": 1600.286618106516,
+     "formula": "=(DCF!C16/(1+B7)^1+DCF!D16/(1+B7)^2+DCF!E16/(1+B7)^3+DCF!F16/(1+B7)^4+DCF!G16/(1+B7)^5+DCF!G11*(1+F3)*(1-F3/Capital!B22)/(B7-F3)/(1+B7)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G7",
+     "value": 1627.5952769592407,
+     "formula": "=(DCF!C16/(1+B7)^1+DCF!D16/(1+B7)^2+DCF!E16/(1+B7)^3+DCF!F16/(1+B7)^4+DCF!G16/(1+B7)^5+DCF!G11*(1+G3)*(1-G3/Capital!B22)/(B7-G3)/(1+B7)^5+Capital!B5-Capital!B4)/Capital!B6"
+    }
+   ],
+   [
+    {
+     "cell": "B8",
+     "value": 0.15513738794807122,
+     "unit": "%",
+     "formula": "=Capital!B18+(2*0.01)"
+    },
+    {
+     "cell": "C8",
+     "value": 1401.1064443735097,
+     "formula": "=(DCF!C16/(1+B8)^1+DCF!D16/(1+B8)^2+DCF!E16/(1+B8)^3+DCF!F16/(1+B8)^4+DCF!G16/(1+B8)^5+DCF!G11*(1+C3)*(1-C3/Capital!B22)/(B8-C3)/(1+B8)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "D8",
+     "value": 1415.583899502235,
+     "formula": "=(DCF!C16/(1+B8)^1+DCF!D16/(1+B8)^2+DCF!E16/(1+B8)^3+DCF!F16/(1+B8)^4+DCF!G16/(1+B8)^5+DCF!G11*(1+D3)*(1-D3/Capital!B22)/(B8-D3)/(1+B8)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "E8",
+     "value": 1431.1676486274703,
+     "formula": "=(DCF!C16/(1+B8)^1+DCF!D16/(1+B8)^2+DCF!E16/(1+B8)^3+DCF!F16/(1+B8)^4+DCF!G16/(1+B8)^5+DCF!G11*(1+E3)*(1-E3/Capital!B22)/(B8-E3)/(1+B8)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "F8",
+     "value": 1448.023408174295,
+     "formula": "=(DCF!C16/(1+B8)^1+DCF!D16/(1+B8)^2+DCF!E16/(1+B8)^3+DCF!F16/(1+B8)^4+DCF!G16/(1+B8)^5+DCF!G11*(1+F3)*(1-F3/Capital!B22)/(B8-F3)/(1+B8)^5+Capital!B5-Capital!B4)/Capital!B6"
+    },
+    {
+     "cell": "G8",
+     "value": 1466.351731854929,
+     "formula": "=(DCF!C16/(1+B8)^1+DCF!D16/(1+B8)^2+DCF!E16/(1+B8)^3+DCF!F16/(1+B8)^4+DCF!G16/(1+B8)^5+DCF!G11*(1+G3)*(1-G3/Capital!B22)/(B8-G3)/(1+B8)^5+Capital!B5-Capital!B4)/Capital!B6"
+    }
+   ]
+  ]
+ },
+ {
+  "title": "FY31 EBIT margin",
+  "sheet": "Sensitivity",
+  "rows": [
+   [
+    {
+     "cell": "A11",
+     "value": "FY31 margin"
+    },
+    {
+     "cell": "C11",
+     "value": 0.15000000000000002,
+     "unit": "%"
+    },
+    {
+     "cell": "D11",
+     "value": 0.16,
+     "unit": "%"
+    },
+    {
+     "cell": "E11",
+     "value": 0.17,
+     "unit": "%"
+    },
+    {
+     "cell": "F11",
+     "value": 0.18000000000000002,
+     "unit": "%"
+    },
+    {
+     "cell": "G11",
+     "value": 0.19,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Implied price"
+    },
+    {
+     "cell": "C12",
+     "value": 1604.042053786785,
+     "formula": "=DCF!B30+(C11-DCF!G5)*DCF!G4*(1-Capital!B14)*DCF!G18*(1+(1+Capital!B19)*(1-Capital!B19/Capital!B22)/(Capital!B18-Capital!B19))/Capital!B6"
+    },
+    {
+     "cell": "D12",
+     "value": 1678.9471410124427,
+     "formula": "=DCF!B30+(D11-DCF!G5)*DCF!G4*(1-Capital!B14)*DCF!G18*(1+(1+Capital!B19)*(1-Capital!B19/Capital!B22)/(Capital!B18-Capital!B19))/Capital!B6"
+    },
+    {
+     "cell": "E12",
+     "value": 1753.852228238101,
+     "formula": "=DCF!B30+(E11-DCF!G5)*DCF!G4*(1-Capital!B14)*DCF!G18*(1+(1+Capital!B19)*(1-Capital!B19/Capital!B22)/(Capital!B18-Capital!B19))/Capital!B6"
+    },
+    {
+     "cell": "F12",
+     "value": 1828.7573154637591,
+     "formula": "=DCF!B30+(F11-DCF!G5)*DCF!G4*(1-Capital!B14)*DCF!G18*(1+(1+Capital!B19)*(1-Capital!B19/Capital!B22)/(Capital!B18-Capital!B19))/Capital!B6"
+    },
+    {
+     "cell": "G12",
+     "value": 1903.662402689417,
+     "formula": "=DCF!B30+(G11-DCF!G5)*DCF!G4*(1-Capital!B14)*DCF!G18*(1+(1+Capital!B19)*(1-Capital!B19/Capital!B22)/(Capital!B18-Capital!B19))/Capital!B6"
+    }
+   ]
+  ]
+ }
+]

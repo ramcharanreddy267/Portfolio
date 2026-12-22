@@ -1,0 +1,7507 @@
+[
+ {
+  "title": "Overview",
+  "sheet": "Overview",
+  "rows": [
+   [
+    {
+     "cell": "A4",
+     "value": "Year ended 31 March"
+    },
+    {
+     "cell": "B4",
+     "value": "FY25A"
+    },
+    {
+     "cell": "C4",
+     "value": "FY26A"
+    },
+    {
+     "cell": "D4",
+     "value": "FY27E"
+    },
+    {
+     "cell": "E4",
+     "value": "FY28E"
+    },
+    {
+     "cell": "F4",
+     "value": "FY29E"
+    },
+    {
+     "cell": "G4",
+     "value": "FY30E"
+    },
+    {
+     "cell": "H4",
+     "value": "FY31E"
+    }
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "01    Earnings and cash generation"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Net sales"
+    },
+    {
+     "cell": "B6",
+     "value": 33797.36,
+     "formula": "=Detail!B4"
+    },
+    {
+     "cell": "C6",
+     "value": 35516.37,
+     "formula": "=Detail!C4"
+    },
+    {
+     "cell": "D6",
+     "value": 40361.287000000004,
+     "formula": "=Detail!D4"
+    },
+    {
+     "cell": "E6",
+     "value": 43993.80283000001,
+     "formula": "=Detail!E4"
+    },
+    {
+     "cell": "F6",
+     "value": 47733.276070550004,
+     "formula": "=Detail!F4"
+    },
+    {
+     "cell": "G6",
+     "value": 51551.93815619401,
+     "formula": "=Detail!G4"
+    },
+    {
+     "cell": "H6",
+     "value": 55418.333517908555,
+     "formula": "=Detail!H4"
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "Annual growth"
+    },
+    null,
+    {
+     "cell": "C7",
+     "value": 0.05086225669697275,
+     "unit": "%",
+     "formula": "=C6/B6-1"
+    },
+    {
+     "cell": "D7",
+     "value": 0.1364136312353994,
+     "unit": "%",
+     "formula": "=D6/C6-1"
+    },
+    {
+     "cell": "E7",
+     "value": 0.09000000000000008,
+     "unit": "%",
+     "formula": "=E6/D6-1"
+    },
+    {
+     "cell": "F7",
+     "value": 0.08499999999999996,
+     "unit": "%",
+     "formula": "=F6/E6-1"
+    },
+    {
+     "cell": "G7",
+     "value": 0.08000000000000007,
+     "unit": "%",
+     "formula": "=G6/F6-1"
+    },
+    {
+     "cell": "H7",
+     "value": 0.07499999999999996,
+     "unit": "%",
+     "formula": "=H6/G6-1"
+    }
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Revenue from operations"
+    },
+    {
+     "cell": "B8",
+     "value": 33905.62,
+     "formula": "=Income!B4"
+    },
+    {
+     "cell": "C8",
+     "value": 35583.54,
+     "formula": "=Income!C4"
+    },
+    {
+     "cell": "D8",
+     "value": 40442.009574,
+     "formula": "=Income!D4"
+    },
+    {
+     "cell": "E8",
+     "value": 44081.790435660005,
+     "formula": "=Income!E4"
+    },
+    {
+     "cell": "F8",
+     "value": 47828.742622691105,
+     "formula": "=Income!F4"
+    },
+    {
+     "cell": "G8",
+     "value": 51655.0420325064,
+     "formula": "=Income!G4"
+    },
+    {
+     "cell": "H8",
+     "value": 55529.17018494437,
+     "formula": "=Income!H4"
+    }
+   ],
+   [
+    {
+     "cell": "A9",
+     "value": "Operating EBITDA"
+    },
+    {
+     "cell": "B9",
+     "value": 6006.210000000005,
+     "formula": "=Income!B20"
+    },
+    {
+     "cell": "C9",
+     "value": 6695.920000000002,
+     "formula": "=Income!C20"
+    },
+    {
+     "cell": "D9",
+     "value": 7117.793685024004,
+     "formula": "=Income!D20"
+    },
+    {
+     "cell": "E9",
+     "value": 7934.722278418802,
+     "formula": "=Income!E20"
+    },
+    {
+     "cell": "F9",
+     "value": 8704.831157329783,
+     "formula": "=Income!F20"
+    },
+    {
+     "cell": "G9",
+     "value": 9452.872691948676,
+     "formula": "=Income!G20"
+    },
+    {
+     "cell": "H9",
+     "value": 10161.838143844821,
+     "formula": "=Income!H20"
+    }
+   ],
+   [
+    {
+     "cell": "A10",
+     "value": "EBITDA margin on sales"
+    },
+    {
+     "cell": "B10",
+     "value": 0.17771240120530138,
+     "unit": "%",
+     "formula": "=Detail!B35"
+    },
+    {
+     "cell": "C10",
+     "value": 0.18853052831694234,
+     "unit": "%",
+     "formula": "=Detail!C35"
+    },
+    {
+     "cell": "D10",
+     "value": 0.17635200000000006,
+     "unit": "%",
+     "formula": "=Detail!D35"
+    },
+    {
+     "cell": "E10",
+     "value": 0.18036,
+     "unit": "%",
+     "formula": "=Detail!E35"
+    },
+    {
+     "cell": "F10",
+     "value": 0.182364,
+     "unit": "%",
+     "formula": "=Detail!F35"
+    },
+    {
+     "cell": "G10",
+     "value": 0.1833660000000001,
+     "unit": "%",
+     "formula": "=Detail!G35"
+    },
+    {
+     "cell": "H10",
+     "value": 0.183366,
+     "unit": "%",
+     "formula": "=Detail!H35"
+    }
+   ],
+   [
+    {
+     "cell": "A11",
+     "value": "Profit attributable to owners"
+    },
+    {
+     "cell": "B11",
+     "value": 3667.2300000000046,
+     "formula": "=Income!B17"
+    },
+    {
+     "cell": "C11",
+     "value": 4325.350000000002,
+     "formula": "=Income!C17"
+    },
+    {
+     "cell": "D11",
+     "value": 4743.61609386616,
+     "formula": "=Income!D17"
+    },
+    {
+     "cell": "E11",
+     "value": 5304.390783295473,
+     "formula": "=Income!E17"
+    },
+    {
+     "cell": "F11",
+     "value": 5852.2633622349795,
+     "formula": "=Income!F17"
+    },
+    {
+     "cell": "G11",
+     "value": 6394.909758452633,
+     "formula": "=Income!G17"
+    },
+    {
+     "cell": "H11",
+     "value": 6921.037758510576,
+     "formula": "=Income!H17"
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Basic EPS  /  ₹"
+    },
+    {
+     "cell": "B12",
+     "value": 38.25,
+     "formula": "=Income!B18"
+    },
+    {
+     "cell": "C12",
+     "value": 45.12,
+     "formula": "=Income!C18"
+    },
+    {
+     "cell": "D12",
+     "value": 49.453879210447866,
+     "formula": "=Income!D18"
+    },
+    {
+     "cell": "E12",
+     "value": 55.30015412109542,
+     "formula": "=Income!E18"
+    },
+    {
+     "cell": "F12",
+     "value": 61.01191995657818,
+     "formula": "=Income!F18"
+    },
+    {
+     "cell": "G12",
+     "value": 66.66920098470217,
+     "formula": "=Income!G18"
+    },
+    {
+     "cell": "H12",
+     "value": 72.1542718777166,
+     "formula": "=Income!H18"
+    }
+   ],
+   [
+    {
+     "cell": "A13",
+     "value": "Operating cash flow"
+    },
+    {
+     "cell": "B13",
+     "value": 4423.960000000006,
+     "formula": "=Cash!B18"
+    },
+    {
+     "cell": "C13",
+     "value": 7088.180000000002,
+     "formula": "=Cash!C18"
+    },
+    {
+     "cell": "D13",
+     "value": 5045.095919401359,
+     "formula": "=Cash!D18"
+    },
+    {
+     "cell": "E13",
+     "value": 5955.047103280835,
+     "formula": "=Cash!E18"
+    },
+    {
+     "cell": "F13",
+     "value": 6537.1156186350845,
+     "formula": "=Cash!F18"
+    },
+    {
+     "cell": "G13",
+     "value": 7105.893783815059,
+     "formula": "=Cash!G18"
+    },
+    {
+     "cell": "H13",
+     "value": 7644.763386970065,
+     "formula": "=Cash!H18"
+    }
+   ],
+   [
+    {
+     "cell": "A14",
+     "value": "Capital expenditure  /  outflow"
+    },
+    {
+     "cell": "B14",
+     "value": -1805.32,
+     "formula": "=Cash!B20"
+    },
+    {
+     "cell": "C14",
+     "value": -1467.02,
+     "formula": "=Cash!C20"
+    },
+    {
+     "cell": "D14",
+     "value": -1698.5644021080002,
+     "formula": "=Cash!D20"
+    },
+    {
+     "cell": "E14",
+     "value": -1763.2716174264003,
+     "formula": "=Cash!E20"
+    },
+    {
+     "cell": "F14",
+     "value": -1817.492219662262,
+     "formula": "=Cash!F20"
+    },
+    {
+     "cell": "G14",
+     "value": -1859.5815131702302,
+     "formula": "=Cash!G20"
+    },
+    {
+     "cell": "H14",
+     "value": -1943.520956473053,
+     "formula": "=Cash!H20"
+    }
+   ],
+   [
+    {
+     "cell": "A15",
+     "value": "Free cash flow"
+    },
+    {
+     "cell": "B15",
+     "value": 2618.6400000000067,
+     "formula": "=Cash!B46"
+    },
+    {
+     "cell": "C15",
+     "value": 5621.160000000002,
+     "formula": "=Cash!C46"
+    },
+    {
+     "cell": "D15",
+     "value": 3346.5315172933592,
+     "formula": "=Cash!D46"
+    },
+    {
+     "cell": "E15",
+     "value": 4191.775485854434,
+     "formula": "=Cash!E46"
+    },
+    {
+     "cell": "F15",
+     "value": 4719.6233989728225,
+     "formula": "=Cash!F46"
+    },
+    {
+     "cell": "G15",
+     "value": 5246.3122706448285,
+     "formula": "=Cash!G46"
+    },
+    {
+     "cell": "H15",
+     "value": 5701.242430497012,
+     "formula": "=Cash!H46"
+    }
+   ],
+   [
+    {
+     "cell": "A16",
+     "value": "Closing cash including funds, net of OD"
+    },
+    {
+     "cell": "B16",
+     "value": 3357.4200000000064,
+     "formula": "=Cash!B40"
+    },
+    {
+     "cell": "C16",
+     "value": 6740.860000000009,
+     "formula": "=Cash!C40"
+    },
+    {
+     "cell": "D16",
+     "value": 7032.946874965772,
+     "formula": "=Cash!D40"
+    },
+    {
+     "cell": "E16",
+     "value": 7783.2245305426,
+     "formula": "=Cash!E40"
+    },
+    {
+     "cell": "F16",
+     "value": 8757.370764358822,
+     "formula": "=Cash!F40"
+    },
+    {
+     "cell": "G16",
+     "value": 9968.09149225985,
+     "formula": "=Cash!G40"
+    },
+    {
+     "cell": "H16",
+     "value": 11365.087966681584,
+     "formula": "=Cash!H40"
+    }
+   ],
+   [
+    {
+     "cell": "A17",
+     "value": "Borrowings excluding leases"
+    },
+    {
+     "cell": "B17",
+     "value": 863.75,
+     "formula": "=Balance!B38+Balance!B46"
+    },
+    {
+     "cell": "C17",
+     "value": 2293.26,
+     "formula": "=Balance!C38+Balance!C46"
+    },
+    {
+     "cell": "D17",
+     "value": 2193.26,
+     "formula": "=Balance!D38+Balance!D46"
+    },
+    {
+     "cell": "E17",
+     "value": 2043.26,
+     "formula": "=Balance!E38+Balance!E46"
+    },
+    {
+     "cell": "F17",
+     "value": 1893.26,
+     "formula": "=Balance!F38+Balance!F46"
+    },
+    {
+     "cell": "G17",
+     "value": 1743.26,
+     "formula": "=Balance!G38+Balance!G46"
+    },
+    {
+     "cell": "H17",
+     "value": 1593.26,
+     "formula": "=Balance!H38+Balance!H46"
+    }
+   ],
+   [
+    {
+     "cell": "A18",
+     "value": "02    Checks    /    Zero indicates reconciliation"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A19",
+     "value": "Assets less liabilities and equity"
+    },
+    {
+     "cell": "B19",
+     "value": 0,
+     "formula": "=Balance!B56"
+    },
+    {
+     "cell": "C19",
+     "value": 0,
+     "formula": "=Balance!C56"
+    },
+    {
+     "cell": "D19",
+     "value": 0,
+     "formula": "=Balance!D56"
+    },
+    {
+     "cell": "E19",
+     "value": 0,
+     "formula": "=Balance!E56"
+    },
+    {
+     "cell": "F19",
+     "value": 0,
+     "formula": "=Balance!F56"
+    },
+    {
+     "cell": "G19",
+     "value": 0,
+     "formula": "=Balance!G56"
+    },
+    {
+     "cell": "H19",
+     "value": 0,
+     "formula": "=Balance!H56"
+    }
+   ],
+   [
+    {
+     "cell": "A20",
+     "value": "Closing cash less reconciled cash"
+    },
+    {
+     "cell": "B20",
+     "value": 6.30961949354969e-12,
+     "formula": "=Cash!B44"
+    },
+    {
+     "cell": "C20",
+     "value": 8.412825991399586e-12,
+     "formula": "=Cash!C44"
+    },
+    {
+     "cell": "D20",
+     "value": 0,
+     "formula": "=Cash!D44"
+    },
+    {
+     "cell": "E20",
+     "value": 0,
+     "formula": "=Cash!E44"
+    },
+    {
+     "cell": "F20",
+     "value": 0,
+     "formula": "=Cash!F44"
+    },
+    {
+     "cell": "G20",
+     "value": 0,
+     "formula": "=Cash!G44"
+    },
+    {
+     "cell": "H20",
+     "value": 0,
+     "formula": "=Cash!H44"
+    }
+   ],
+   [
+    {
+     "cell": "A21",
+     "value": "Funding shortfall or negative debt"
+    },
+    {
+     "cell": "B21",
+     "value": 0,
+     "formula": "=MAX(0,-Balance!B23,-Balance!B38,Cash!B43-Balance!B46)"
+    },
+    {
+     "cell": "C21",
+     "value": 0,
+     "formula": "=MAX(0,-Balance!C23,-Balance!C38,Cash!C43-Balance!C46)"
+    },
+    {
+     "cell": "D21",
+     "value": 0,
+     "formula": "=MAX(0,-Balance!D23,-Balance!D38,Cash!D43-Balance!D46)"
+    },
+    {
+     "cell": "E21",
+     "value": 0,
+     "formula": "=MAX(0,-Balance!E23,-Balance!E38,Cash!E43-Balance!E46)"
+    },
+    {
+     "cell": "F21",
+     "value": 0,
+     "formula": "=MAX(0,-Balance!F23,-Balance!F38,Cash!F43-Balance!F46)"
+    },
+    {
+     "cell": "G21",
+     "value": 0,
+     "formula": "=MAX(0,-Balance!G23,-Balance!G38,Cash!G43-Balance!G46)"
+    },
+    {
+     "cell": "H21",
+     "value": 0,
+     "formula": "=MAX(0,-Balance!H23,-Balance!H38,Cash!H43-Balance!H46)"
+    }
+   ],
+   [
+    {
+     "cell": "A22",
+     "value": "Equity movement less retained profit"
+    },
+    null,
+    null,
+    {
+     "cell": "D22",
+     "value": 0,
+     "formula": "=Balance!D35-Balance!C35-Detail!D26-Cash!D34"
+    },
+    {
+     "cell": "E22",
+     "value": 0,
+     "formula": "=Balance!E35-Balance!D35-Detail!E26-Cash!E34"
+    },
+    {
+     "cell": "F22",
+     "value": 0,
+     "formula": "=Balance!F35-Balance!E35-Detail!F26-Cash!F34"
+    },
+    {
+     "cell": "G22",
+     "value": 5.002220859751105e-12,
+     "formula": "=Balance!G35-Balance!F35-Detail!G26-Cash!G34"
+    },
+    {
+     "cell": "H22",
+     "value": 0,
+     "formula": "=Balance!H35-Balance!G35-Detail!H26-Cash!H34"
+    }
+   ]
+  ]
+ },
+ {
+  "title": "Income statement",
+  "sheet": "Income",
+  "rows": [
+   [
+    {
+     "cell": "A3",
+     "value": "Year ended 31 March"
+    },
+    {
+     "cell": "B3",
+     "value": "FY25A"
+    },
+    {
+     "cell": "C3",
+     "value": "FY26A"
+    },
+    {
+     "cell": "D3",
+     "value": "FY27E"
+    },
+    {
+     "cell": "E3",
+     "value": "FY28E"
+    },
+    {
+     "cell": "F3",
+     "value": "FY29E"
+    },
+    {
+     "cell": "G3",
+     "value": "FY30E"
+    },
+    {
+     "cell": "H3",
+     "value": "FY31E"
+    }
+   ],
+   [
+    {
+     "cell": "A4",
+     "value": "Revenue"
+    },
+    {
+     "cell": "B4",
+     "value": 33905.62,
+     "formula": "=Detail!B6"
+    },
+    {
+     "cell": "C4",
+     "value": 35583.54,
+     "formula": "=Detail!C6"
+    },
+    {
+     "cell": "D4",
+     "value": 40442.009574,
+     "formula": "=Detail!D6"
+    },
+    {
+     "cell": "E4",
+     "value": 44081.790435660005,
+     "formula": "=Detail!E6"
+    },
+    {
+     "cell": "F4",
+     "value": 47828.742622691105,
+     "formula": "=Detail!F6"
+    },
+    {
+     "cell": "G4",
+     "value": 51655.0420325064,
+     "formula": "=Detail!G6"
+    },
+    {
+     "cell": "H4",
+     "value": 55529.17018494437,
+     "formula": "=Detail!H6"
+    }
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "Less: Cost of Revenue¹"
+    },
+    {
+     "cell": "B5",
+     "value": 19515.78,
+     "formula": "=Detail!B33"
+    },
+    {
+     "cell": "C5",
+     "value": 20001.78,
+     "formula": "=Detail!C33"
+    },
+    {
+     "cell": "D5",
+     "value": 23213.713495476,
+     "formula": "=Detail!D33"
+    },
+    {
+     "cell": "E5",
+     "value": 25126.620548326202,
+     "formula": "=Detail!E33"
+    },
+    {
+     "cell": "F5",
+     "value": 27166.725809688545,
+     "formula": "=Detail!F33"
+    },
+    {
+     "cell": "G5",
+     "value": 29288.408832431123,
+     "formula": "=Detail!G33"
+    },
+    {
+     "cell": "H5",
+     "value": 31485.039494863457,
+     "formula": "=Detail!H33"
+    }
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Gross Profit"
+    },
+    {
+     "cell": "B6",
+     "value": 14389.840000000004,
+     "formula": "=B4-B5"
+    },
+    {
+     "cell": "C6",
+     "value": 15581.760000000002,
+     "formula": "=C4-C5"
+    },
+    {
+     "cell": "D6",
+     "value": 17228.296078524003,
+     "formula": "=D4-D5"
+    },
+    {
+     "cell": "E6",
+     "value": 18955.169887333803,
+     "formula": "=E4-E5"
+    },
+    {
+     "cell": "F6",
+     "value": 20662.01681300256,
+     "formula": "=F4-F5"
+    },
+    {
+     "cell": "G6",
+     "value": 22366.633200075274,
+     "formula": "=G4-G5"
+    },
+    {
+     "cell": "H6",
+     "value": 24044.130690080914,
+     "formula": "=H4-H5"
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "Less: Research & Development (R&D)²"
+    },
+    {
+     "cell": "B7",
+     "value": "Included in the operating costs below"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Less: SG&A and Other Operating Costs²"
+    },
+    {
+     "cell": "B8",
+     "value": 9409.97,
+     "formula": "=Detail!B13+Detail!B16+Detail!B15"
+    },
+    {
+     "cell": "C8",
+     "value": 10114.69,
+     "formula": "=Detail!C13+Detail!C16+Detail!C15"
+    },
+    {
+     "cell": "D8",
+     "value": 11325.8371935,
+     "formula": "=Detail!D13+Detail!D16+Detail!D15"
+    },
+    {
+     "cell": "E8",
+     "value": 12345.072200702347,
+     "formula": "=Detail!E13+Detail!E16+Detail!E15"
+    },
+    {
+     "cell": "F8",
+     "value": 13389.574672463361,
+     "formula": "=Detail!F13+Detail!F16+Detail!F15"
+    },
+    {
+     "cell": "G8",
+     "value": 14451.357008272575,
+     "formula": "=Detail!G13+Detail!G16+Detail!G15"
+    },
+    {
+     "cell": "H8",
+     "value": 15521.396616861937,
+     "formula": "=Detail!H13+Detail!H16+Detail!H15"
+    }
+   ],
+   [
+    {
+     "cell": "A9",
+     "value": "Operating Income (EBIT)"
+    },
+    {
+     "cell": "B9",
+     "value": 4979.870000000004,
+     "formula": "=B6-B8"
+    },
+    {
+     "cell": "C9",
+     "value": 5467.0700000000015,
+     "formula": "=C6-C8"
+    },
+    {
+     "cell": "D9",
+     "value": 5902.458885024003,
+     "formula": "=D6-D8"
+    },
+    {
+     "cell": "E9",
+     "value": 6610.097686631456,
+     "formula": "=E6-E8"
+    },
+    {
+     "cell": "F9",
+     "value": 7272.442140539199,
+     "formula": "=F6-F8"
+    },
+    {
+     "cell": "G9",
+     "value": 7915.276191802699,
+     "formula": "=G6-G8"
+    },
+    {
+     "cell": "H9",
+     "value": 8522.734073218977,
+     "formula": "=H6-H8"
+    }
+   ],
+   [
+    {
+     "cell": "A10",
+     "value": "Plus: Interest Income"
+    },
+    {
+     "cell": "B10",
+     "value": 179.84
+    },
+    {
+     "cell": "C10",
+     "value": 180.93
+    },
+    {
+     "cell": "D10",
+     "value": 367.9755,
+     "formula": "=-Cash!D9"
+    },
+    {
+     "cell": "E10",
+     "value": 382.57984374828857,
+     "formula": "=-Cash!E9"
+    },
+    {
+     "cell": "F10",
+     "value": 420.09372652713,
+     "formula": "=-Cash!F9"
+    },
+    {
+     "cell": "G10",
+     "value": 468.80103821794114,
+     "formula": "=-Cash!G9"
+    },
+    {
+     "cell": "H10",
+     "value": 529.3370746129925,
+     "formula": "=-Cash!H9"
+    }
+   ],
+   [
+    {
+     "cell": "A11",
+     "value": "Less: Interest Expense"
+    },
+    {
+     "cell": "B11",
+     "value": 227.02,
+     "formula": "=Detail!B14"
+    },
+    {
+     "cell": "C11",
+     "value": 195.41,
+     "formula": "=Detail!C14"
+    },
+    {
+     "cell": "D11",
+     "value": 239.66473,
+     "formula": "=Detail!D14"
+    },
+    {
+     "cell": "E11",
+     "value": 233.56473,
+     "formula": "=Detail!E14"
+    },
+    {
+     "cell": "F11",
+     "value": 224.41473,
+     "formula": "=Detail!F14"
+    },
+    {
+     "cell": "G11",
+     "value": 215.26473,
+     "formula": "=Detail!G14"
+    },
+    {
+     "cell": "H11",
+     "value": 206.11472999999998,
+     "formula": "=Detail!H14"
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Less: Other Expense, Net³"
+    },
+    {
+     "cell": "B12",
+     "value": -170.38,
+     "formula": "=B10-Detail!B7-Detail!B19+Detail!B21"
+    },
+    {
+     "cell": "C12",
+     "value": -550.8499999999999,
+     "formula": "=C10-Detail!C7-Detail!C19+Detail!C21"
+    },
+    {
+     "cell": "D12",
+     "value": -545.967129249,
+     "formula": "=D10-Detail!D7-Detail!D19+Detail!D21"
+    },
+    {
+     "cell": "E12",
+     "value": -595.1041708814099,
+     "formula": "=E10-Detail!E7-Detail!E19+Detail!E21"
+    },
+    {
+     "cell": "F12",
+     "value": -645.6880254063299,
+     "formula": "=F10-Detail!F7-Detail!F19+Detail!F21"
+    },
+    {
+     "cell": "G12",
+     "value": -697.3430674388363,
+     "formula": "=G10-Detail!G7-Detail!G19+Detail!G21"
+    },
+    {
+     "cell": "H12",
+     "value": -749.6437974967489,
+     "formula": "=H10-Detail!H7-Detail!H19+Detail!H21"
+    }
+   ],
+   [
+    {
+     "cell": "A13",
+     "value": "Pre-Tax Income (EBT)"
+    },
+    {
+     "cell": "B13",
+     "value": 5103.070000000004,
+     "formula": "=B9+B10-B11-B12"
+    },
+    {
+     "cell": "C13",
+     "value": 6003.440000000002,
+     "formula": "=C9+C10-C11-C12"
+    },
+    {
+     "cell": "D13",
+     "value": 6576.736784273004,
+     "formula": "=D9+D10-D11-D12"
+    },
+    {
+     "cell": "E13",
+     "value": 7354.216971261154,
+     "formula": "=E9+E10-E11-E12"
+    },
+    {
+     "cell": "F13",
+     "value": 8113.809162472658,
+     "formula": "=F9+F10-F11-F12"
+    },
+    {
+     "cell": "G13",
+     "value": 8866.155567459477,
+     "formula": "=G9+G10-G11-G12"
+    },
+    {
+     "cell": "H13",
+     "value": 9595.600215328719,
+     "formula": "=H9+H10-H11-H12"
+    }
+   ],
+   [
+    {
+     "cell": "A14",
+     "value": "Less: Income Taxes"
+    },
+    {
+     "cell": "B14",
+     "value": 1393.36,
+     "formula": "=Detail!B25"
+    },
+    {
+     "cell": "C14",
+     "value": 1608.75,
+     "formula": "=Detail!C25"
+    },
+    {
+     "cell": "D14",
+     "value": 1755.9887214008902,
+     "formula": "=Detail!D25"
+    },
+    {
+     "cell": "E14",
+     "value": 1963.5759313267295,
+     "formula": "=Detail!E25"
+    },
+    {
+     "cell": "F14",
+     "value": 2166.3870463801986,
+     "formula": "=Detail!F25"
+    },
+    {
+     "cell": "G14",
+     "value": 2367.2635365116794,
+     "formula": "=Detail!G25"
+    },
+    {
+     "cell": "H14",
+     "value": 2562.025257492768,
+     "formula": "=Detail!H25"
+    }
+   ],
+   [
+    {
+     "cell": "A15",
+     "value": "Net Income"
+    },
+    {
+     "cell": "B15",
+     "value": 3709.7100000000046,
+     "formula": "=B13-B14"
+    },
+    {
+     "cell": "C15",
+     "value": 4394.690000000002,
+     "formula": "=C13-C14"
+    },
+    {
+     "cell": "D15",
+     "value": 4820.748062872113,
+     "formula": "=D13-D14"
+    },
+    {
+     "cell": "E15",
+     "value": 5390.641039934424,
+     "formula": "=E13-E14"
+    },
+    {
+     "cell": "F15",
+     "value": 5947.422116092459,
+     "formula": "=F13-F14"
+    },
+    {
+     "cell": "G15",
+     "value": 6498.892030947797,
+     "formula": "=G13-G14"
+    },
+    {
+     "cell": "H15",
+     "value": 7033.574957835951,
+     "formula": "=H13-H14"
+    }
+   ],
+   [
+    {
+     "cell": "A16",
+     "value": "Less: Non-Controlling Interests"
+    },
+    {
+     "cell": "B16",
+     "value": 42.48,
+     "formula": "=Detail!B27"
+    },
+    {
+     "cell": "C16",
+     "value": 69.34,
+     "formula": "=Detail!C27"
+    },
+    {
+     "cell": "D16",
+     "value": 77.1319690059538,
+     "formula": "=Detail!D27"
+    },
+    {
+     "cell": "E16",
+     "value": 86.25025663895079,
+     "formula": "=Detail!E27"
+    },
+    {
+     "cell": "F16",
+     "value": 95.15875385747934,
+     "formula": "=Detail!F27"
+    },
+    {
+     "cell": "G16",
+     "value": 103.98227249516475,
+     "formula": "=Detail!G27"
+    },
+    {
+     "cell": "H16",
+     "value": 112.53719932537521,
+     "formula": "=Detail!H27"
+    }
+   ],
+   [
+    {
+     "cell": "A17",
+     "value": "Net Income Attributable to Owners"
+    },
+    {
+     "cell": "B17",
+     "value": 3667.2300000000046,
+     "formula": "=B15-B16"
+    },
+    {
+     "cell": "C17",
+     "value": 4325.350000000002,
+     "formula": "=C15-C16"
+    },
+    {
+     "cell": "D17",
+     "value": 4743.61609386616,
+     "formula": "=D15-D16"
+    },
+    {
+     "cell": "E17",
+     "value": 5304.390783295473,
+     "formula": "=E15-E16"
+    },
+    {
+     "cell": "F17",
+     "value": 5852.2633622349795,
+     "formula": "=F15-F16"
+    },
+    {
+     "cell": "G17",
+     "value": 6394.909758452633,
+     "formula": "=G15-G16"
+    },
+    {
+     "cell": "H17",
+     "value": 6921.037758510576,
+     "formula": "=H15-H16"
+    }
+   ],
+   [
+    {
+     "cell": "A18",
+     "value": "Basic Earnings per Share (₹)"
+    },
+    {
+     "cell": "B18",
+     "value": 38.25,
+     "formula": "=Detail!B31"
+    },
+    {
+     "cell": "C18",
+     "value": 45.12,
+     "formula": "=Detail!C31"
+    },
+    {
+     "cell": "D18",
+     "value": 49.453879210447866,
+     "formula": "=Detail!D31"
+    },
+    {
+     "cell": "E18",
+     "value": 55.30015412109542,
+     "formula": "=Detail!E31"
+    },
+    {
+     "cell": "F18",
+     "value": 61.01191995657818,
+     "formula": "=Detail!F31"
+    },
+    {
+     "cell": "G18",
+     "value": 66.66920098470217,
+     "formula": "=Detail!G31"
+    },
+    {
+     "cell": "H18",
+     "value": 72.1542718777166,
+     "formula": "=Detail!H31"
+    }
+   ],
+   [
+    {
+     "cell": "A19",
+     "value": "Profitability"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A20",
+     "value": "EBITDA"
+    },
+    {
+     "cell": "B20",
+     "value": 6006.210000000005,
+     "formula": "=B9+Detail!B15"
+    },
+    {
+     "cell": "C20",
+     "value": 6695.920000000002,
+     "formula": "=C9+Detail!C15"
+    },
+    {
+     "cell": "D20",
+     "value": 7117.793685024004,
+     "formula": "=D9+Detail!D15"
+    },
+    {
+     "cell": "E20",
+     "value": 7934.722278418802,
+     "formula": "=E9+Detail!E15"
+    },
+    {
+     "cell": "F20",
+     "value": 8704.831157329783,
+     "formula": "=F9+Detail!F15"
+    },
+    {
+     "cell": "G20",
+     "value": 9452.872691948676,
+     "formula": "=G9+Detail!G15"
+    },
+    {
+     "cell": "H20",
+     "value": 10161.838143844821,
+     "formula": "=H9+Detail!H15"
+    }
+   ],
+   [
+    {
+     "cell": "A21",
+     "value": "Gross Margin"
+    },
+    {
+     "cell": "B21",
+     "value": 0.4244086968473074,
+     "unit": "%",
+     "formula": "=B6/B4"
+    },
+    {
+     "cell": "C21",
+     "value": 0.4378923513512147,
+     "unit": "%",
+     "formula": "=C6/C4"
+    },
+    {
+     "cell": "D21",
+     "value": 0.42600000000000005,
+     "unit": "%",
+     "formula": "=D6/D4"
+    },
+    {
+     "cell": "E21",
+     "value": 0.43,
+     "unit": "%",
+     "formula": "=E6/E4"
+    },
+    {
+     "cell": "F21",
+     "value": 0.43200000000000005,
+     "unit": "%",
+     "formula": "=F6/F4"
+    },
+    {
+     "cell": "G21",
+     "value": 0.43300000000000005,
+     "unit": "%",
+     "formula": "=G6/G4"
+    },
+    {
+     "cell": "H21",
+     "value": 0.43300000000000005,
+     "unit": "%",
+     "formula": "=H6/H4"
+    }
+   ],
+   [
+    {
+     "cell": "A22",
+     "value": "Operating Margin"
+    },
+    {
+     "cell": "B22",
+     "value": 0.14687447095791212,
+     "unit": "%",
+     "formula": "=B9/B4"
+    },
+    {
+     "cell": "C22",
+     "value": 0.15364041913761253,
+     "unit": "%",
+     "formula": "=C9/C4"
+    },
+    {
+     "cell": "D22",
+     "value": 0.14594870401342938,
+     "unit": "%",
+     "formula": "=D9/D4"
+    },
+    {
+     "cell": "E22",
+     "value": 0.14995075339054767,
+     "unit": "%",
+     "formula": "=E9/E4"
+    },
+    {
+     "cell": "F22",
+     "value": 0.1520517107863291,
+     "unit": "%",
+     "formula": "=F9/F4"
+    },
+    {
+     "cell": "G22",
+     "value": 0.15323337045823396,
+     "unit": "%",
+     "formula": "=G9/G4"
+    },
+    {
+     "cell": "H22",
+     "value": 0.15348210759918302,
+     "unit": "%",
+     "formula": "=H9/H4"
+    }
+   ],
+   [
+    {
+     "cell": "A23",
+     "value": "Net Margin"
+    },
+    {
+     "cell": "B23",
+     "value": 0.10941283480437769,
+     "unit": "%",
+     "formula": "=B15/B4"
+    },
+    {
+     "cell": "C23",
+     "value": 0.12350345131484956,
+     "unit": "%",
+     "formula": "=C15/C4"
+    },
+    {
+     "cell": "D23",
+     "value": 0.11920149650454936,
+     "unit": "%",
+     "formula": "=D15/D4"
+    },
+    {
+     "cell": "E23",
+     "value": 0.12228725255164909,
+     "unit": "%",
+     "formula": "=E15/E4"
+    },
+    {
+     "cell": "F23",
+     "value": 0.12434828494259556,
+     "unit": "%",
+     "formula": "=F15/F4"
+    },
+    {
+     "cell": "G23",
+     "value": 0.12581331415543248,
+     "unit": "%",
+     "formula": "=G15/G4"
+    },
+    {
+     "cell": "H23",
+     "value": 0.12666450686026937,
+     "unit": "%",
+     "formula": "=H15/H4"
+    }
+   ]
+  ]
+ },
+ {
+  "title": "Balance sheet",
+  "sheet": "Balance",
+  "rows": [
+   [
+    {
+     "cell": "A3",
+     "value": "As at 31 March"
+    },
+    {
+     "cell": "B3",
+     "value": "FY25A"
+    },
+    {
+     "cell": "C3",
+     "value": "FY26A"
+    },
+    {
+     "cell": "D3",
+     "value": "FY27E"
+    },
+    {
+     "cell": "E3",
+     "value": "FY28E"
+    },
+    {
+     "cell": "F3",
+     "value": "FY29E"
+    },
+    {
+     "cell": "G3",
+     "value": "FY30E"
+    },
+    {
+     "cell": "H3",
+     "value": "FY31E"
+    }
+   ],
+   [
+    {
+     "cell": "A4",
+     "value": "ASSETS"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "Non-Current Assets"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Property, plant and equipment"
+    },
+    {
+     "cell": "B6",
+     "value": 6787.62
+    },
+    {
+     "cell": "C6",
+     "value": 7146.23
+    },
+    {
+     "cell": "D6",
+     "value": 7993.437688274,
+     "formula": "=C6-Cash!D20-Detail!D15-Cash!D32"
+    },
+    {
+     "cell": "E6",
+     "value": 8828.820827833995,
+     "formula": "=D6-Cash!E20-Detail!E15-Cash!E32"
+    },
+    {
+     "cell": "F6",
+     "value": 9644.382714309892,
+     "formula": "=E6-Cash!F20-Detail!F15-Cash!F32"
+    },
+    {
+     "cell": "G6",
+     "value": 10431.263105626704,
+     "formula": "=F6-Cash!G20-Detail!G15-Cash!G32"
+    },
+    {
+     "cell": "H6",
+     "value": 11235.44252313841,
+     "formula": "=G6-Cash!H20-Detail!H15-Cash!H32"
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "Right-of-use assets"
+    },
+    {
+     "cell": "B7",
+     "value": 1843.72
+    },
+    {
+     "cell": "C7",
+     "value": 2018.77
+    },
+    {
+     "cell": "D7",
+     "value": 2018.77,
+     "formula": "=C7"
+    },
+    {
+     "cell": "E7",
+     "value": 2018.77,
+     "formula": "=D7"
+    },
+    {
+     "cell": "F7",
+     "value": 2018.77,
+     "formula": "=E7"
+    },
+    {
+     "cell": "G7",
+     "value": 2018.77,
+     "formula": "=F7"
+    },
+    {
+     "cell": "H7",
+     "value": 2018.77,
+     "formula": "=G7"
+    }
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Capital work in progress"
+    },
+    {
+     "cell": "B8",
+     "value": 1254.49
+    },
+    {
+     "cell": "C8",
+     "value": 1848.67
+    },
+    {
+     "cell": "D8",
+     "value": 1848.67,
+     "formula": "=C8"
+    },
+    {
+     "cell": "E8",
+     "value": 1848.67,
+     "formula": "=D8"
+    },
+    {
+     "cell": "F8",
+     "value": 1848.67,
+     "formula": "=E8"
+    },
+    {
+     "cell": "G8",
+     "value": 1848.67,
+     "formula": "=F8"
+    },
+    {
+     "cell": "H8",
+     "value": 1848.67,
+     "formula": "=G8"
+    }
+   ],
+   [
+    {
+     "cell": "A9",
+     "value": "Goodwill"
+    },
+    {
+     "cell": "B9",
+     "value": 219.58
+    },
+    {
+     "cell": "C9",
+     "value": 219.08
+    },
+    {
+     "cell": "D9",
+     "value": 219.08,
+     "formula": "=C9"
+    },
+    {
+     "cell": "E9",
+     "value": 219.08,
+     "formula": "=D9"
+    },
+    {
+     "cell": "F9",
+     "value": 219.08,
+     "formula": "=E9"
+    },
+    {
+     "cell": "G9",
+     "value": 219.08,
+     "formula": "=F9"
+    },
+    {
+     "cell": "H9",
+     "value": 219.08,
+     "formula": "=G9"
+    }
+   ],
+   [
+    {
+     "cell": "A10",
+     "value": "Other intangible assets"
+    },
+    {
+     "cell": "B10",
+     "value": 369.18
+    },
+    {
+     "cell": "C10",
+     "value": 256.2
+    },
+    {
+     "cell": "D10",
+     "value": 256.2,
+     "formula": "=C10"
+    },
+    {
+     "cell": "E10",
+     "value": 256.2,
+     "formula": "=D10"
+    },
+    {
+     "cell": "F10",
+     "value": 256.2,
+     "formula": "=E10"
+    },
+    {
+     "cell": "G10",
+     "value": 256.2,
+     "formula": "=F10"
+    },
+    {
+     "cell": "H10",
+     "value": 256.2,
+     "formula": "=G10"
+    }
+   ],
+   [
+    {
+     "cell": "A11",
+     "value": "Investments in associates"
+    },
+    {
+     "cell": "B11",
+     "value": 608
+    },
+    {
+     "cell": "C11",
+     "value": 656.09
+    },
+    {
+     "cell": "D11",
+     "value": 710.6867129249,
+     "formula": "=C11+Detail!D19-Cash!D25"
+    },
+    {
+     "cell": "E11",
+     "value": 770.197130013041,
+     "formula": "=D11+Detail!E19-Cash!E25"
+    },
+    {
+     "cell": "F11",
+     "value": 834.765932553674,
+     "formula": "=E11+Detail!F19-Cash!F25"
+    },
+    {
+     "cell": "G11",
+     "value": 904.5002392975578,
+     "formula": "=F11+Detail!G19-Cash!G25"
+    },
+    {
+     "cell": "H11",
+     "value": 979.4646190472328,
+     "formula": "=G11+Detail!H19-Cash!H25"
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Other investments"
+    },
+    {
+     "cell": "B12",
+     "value": 871.79
+    },
+    {
+     "cell": "C12",
+     "value": 119.82
+    },
+    {
+     "cell": "D12",
+     "value": 119.82,
+     "formula": "=C12"
+    },
+    {
+     "cell": "E12",
+     "value": 119.82,
+     "formula": "=D12"
+    },
+    {
+     "cell": "F12",
+     "value": 119.82,
+     "formula": "=E12"
+    },
+    {
+     "cell": "G12",
+     "value": 119.82,
+     "formula": "=F12"
+    },
+    {
+     "cell": "H12",
+     "value": 119.82,
+     "formula": "=G12"
+    }
+   ],
+   [
+    {
+     "cell": "A13",
+     "value": "Trade receivables"
+    },
+    {
+     "cell": "B13",
+     "value": 8.71
+    },
+    {
+     "cell": "C13",
+     "value": 5.36
+    },
+    {
+     "cell": "D13",
+     "value": 5.36,
+     "formula": "=C13"
+    },
+    {
+     "cell": "E13",
+     "value": 5.36,
+     "formula": "=D13"
+    },
+    {
+     "cell": "F13",
+     "value": 5.36,
+     "formula": "=E13"
+    },
+    {
+     "cell": "G13",
+     "value": 5.36,
+     "formula": "=F13"
+    },
+    {
+     "cell": "H13",
+     "value": 5.36,
+     "formula": "=G13"
+    }
+   ],
+   [
+    {
+     "cell": "A14",
+     "value": "Loans"
+    },
+    {
+     "cell": "B14",
+     "value": 0
+    },
+    {
+     "cell": "C14",
+     "value": 1.57
+    },
+    {
+     "cell": "D14",
+     "value": 1.57,
+     "formula": "=C14"
+    },
+    {
+     "cell": "E14",
+     "value": 1.57,
+     "formula": "=D14"
+    },
+    {
+     "cell": "F14",
+     "value": 1.57,
+     "formula": "=E14"
+    },
+    {
+     "cell": "G14",
+     "value": 1.57,
+     "formula": "=F14"
+    },
+    {
+     "cell": "H14",
+     "value": 1.57,
+     "formula": "=G14"
+    }
+   ],
+   [
+    {
+     "cell": "A15",
+     "value": "Other financial assets"
+    },
+    {
+     "cell": "B15",
+     "value": 877.84
+    },
+    {
+     "cell": "C15",
+     "value": 1537.79
+    },
+    {
+     "cell": "D15",
+     "value": 1537.79,
+     "formula": "=C15"
+    },
+    {
+     "cell": "E15",
+     "value": 1537.79,
+     "formula": "=D15"
+    },
+    {
+     "cell": "F15",
+     "value": 1537.79,
+     "formula": "=E15"
+    },
+    {
+     "cell": "G15",
+     "value": 1537.79,
+     "formula": "=F15"
+    },
+    {
+     "cell": "H15",
+     "value": 1537.79,
+     "formula": "=G15"
+    }
+   ],
+   [
+    {
+     "cell": "A16",
+     "value": "Deferred and current tax assets"
+    },
+    {
+     "cell": "B16",
+     "value": 237.74
+    },
+    {
+     "cell": "C16",
+     "value": 264.36
+    },
+    {
+     "cell": "D16",
+     "value": 264.36,
+     "formula": "=C16"
+    },
+    {
+     "cell": "E16",
+     "value": 264.36,
+     "formula": "=D16"
+    },
+    {
+     "cell": "F16",
+     "value": 264.36,
+     "formula": "=E16"
+    },
+    {
+     "cell": "G16",
+     "value": 264.36,
+     "formula": "=F16"
+    },
+    {
+     "cell": "H16",
+     "value": 264.36,
+     "formula": "=G16"
+    }
+   ],
+   [
+    {
+     "cell": "A17",
+     "value": "Other non-current assets"
+    },
+    {
+     "cell": "B17",
+     "value": 301.02
+    },
+    {
+     "cell": "C17",
+     "value": 275.91
+    },
+    {
+     "cell": "D17",
+     "value": 275.91,
+     "formula": "=C17"
+    },
+    {
+     "cell": "E17",
+     "value": 275.91,
+     "formula": "=D17"
+    },
+    {
+     "cell": "F17",
+     "value": 275.91,
+     "formula": "=E17"
+    },
+    {
+     "cell": "G17",
+     "value": 275.91,
+     "formula": "=F17"
+    },
+    {
+     "cell": "H17",
+     "value": 275.91,
+     "formula": "=G17"
+    }
+   ],
+   [
+    {
+     "cell": "A18",
+     "value": "Total non-current assets"
+    },
+    {
+     "cell": "B18",
+     "value": 13379.69,
+     "formula": "=B6+B7+B8+B9+B10+B11+B12+B13+B14+B15+B16+B17"
+    },
+    {
+     "cell": "C18",
+     "value": 14349.850000000002,
+     "formula": "=C6+C7+C8+C9+C10+C11+C12+C13+C14+C15+C16+C17"
+    },
+    {
+     "cell": "D18",
+     "value": 15251.654401198903,
+     "formula": "=D6+D7+D8+D9+D10+D11+D12+D13+D14+D15+D16+D17"
+    },
+    {
+     "cell": "E18",
+     "value": 16146.547957847037,
+     "formula": "=E6+E7+E8+E9+E10+E11+E12+E13+E14+E15+E16+E17"
+    },
+    {
+     "cell": "F18",
+     "value": 17026.678646863566,
+     "formula": "=F6+F7+F8+F9+F10+F11+F12+F13+F14+F15+F16+F17"
+    },
+    {
+     "cell": "G18",
+     "value": 17883.293344924263,
+     "formula": "=G6+G7+G8+G9+G10+G11+G12+G13+G14+G15+G16+G17"
+    },
+    {
+     "cell": "H18",
+     "value": 18762.437142185645,
+     "formula": "=H6+H7+H8+H9+H10+H11+H12+H13+H14+H15+H16+H17"
+    }
+   ],
+   [
+    {
+     "cell": "A19",
+     "value": "Current Assets"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A20",
+     "value": "Inventories"
+    },
+    {
+     "cell": "B20",
+     "value": 6719.27
+    },
+    {
+     "cell": "C20",
+     "value": 5743.69
+    },
+    {
+     "cell": "D20",
+     "value": 6741.516795946455,
+     "formula": "=Detail!D33*Drivers!D15/365"
+    },
+    {
+     "cell": "E20",
+     "value": 7297.045967459116,
+     "formula": "=Detail!E33*Drivers!E15/365"
+    },
+    {
+     "cell": "F20",
+     "value": 7889.514892676673,
+     "formula": "=Detail!F33*Drivers!F15/365"
+    },
+    {
+     "cell": "G20",
+     "value": 8505.674893801915,
+     "formula": "=Detail!G33*Drivers!G15/365"
+    },
+    {
+     "cell": "H20",
+     "value": 9143.60051083706,
+     "formula": "=Detail!H33*Drivers!H15/365"
+    }
+   ],
+   [
+    {
+     "cell": "A21",
+     "value": "Current investments, including liquid funds"
+    },
+    {
+     "cell": "B21",
+     "value": 3244.96
+    },
+    {
+     "cell": "C21",
+     "value": 6285.83
+    },
+    {
+     "cell": "D21",
+     "value": 6482.348693059771,
+     "formula": "=C21-Cash!C42+Cash!D42"
+    },
+    {
+     "cell": "E21",
+     "value": 7163.470512265059,
+     "formula": "=D21-Cash!D42+Cash!E42"
+    },
+    {
+     "cell": "F21",
+     "value": 8066.424654527692,
+     "formula": "=E21-Cash!E42+Cash!F42"
+    },
+    {
+     "cell": "G21",
+     "value": 9204.445693642228,
+     "formula": "=F21-Cash!F42+Cash!G42"
+    },
+    {
+     "cell": "H21",
+     "value": 10527.833733167641,
+     "formula": "=G21-Cash!G42+Cash!H42"
+    }
+   ],
+   [
+    {
+     "cell": "A22",
+     "value": "Trade receivables"
+    },
+    {
+     "cell": "B22",
+     "value": 4313.65
+    },
+    {
+     "cell": "C22",
+     "value": 4461.8
+    },
+    {
+     "cell": "D22",
+     "value": 5096.801206586302,
+     "formula": "=Detail!D6*Drivers!D16/365"
+    },
+    {
+     "cell": "E22",
+     "value": 5555.513315179069,
+     "formula": "=Detail!E6*Drivers!E16/365"
+    },
+    {
+     "cell": "F22",
+     "value": 6027.73194696929,
+     "formula": "=Detail!F6*Drivers!F16/365"
+    },
+    {
+     "cell": "G22",
+     "value": 6509.950502726833,
+     "formula": "=Detail!G6*Drivers!G16/365"
+    },
+    {
+     "cell": "H22",
+     "value": 6998.196790431345,
+     "formula": "=Detail!H6*Drivers!H16/365"
+    }
+   ],
+   [
+    {
+     "cell": "A23",
+     "value": "Cash and cash equivalents"
+    },
+    {
+     "cell": "B23",
+     "value": 445.28
+    },
+    {
+     "cell": "C23",
+     "value": 672.83
+    },
+    {
+     "cell": "D23",
+     "value": 768.3981819060003,
+     "formula": "=Cash!D40-Cash!D42+Cash!D43"
+    },
+    {
+     "cell": "E23",
+     "value": 837.5540182775406,
+     "formula": "=Cash!E40-Cash!E42+Cash!E43"
+    },
+    {
+     "cell": "F23",
+     "value": 908.74610983113,
+     "formula": "=Cash!F40-Cash!F42+Cash!F43"
+    },
+    {
+     "cell": "G23",
+     "value": 981.4457986176216,
+     "formula": "=Cash!G40-Cash!G42+Cash!G43"
+    },
+    {
+     "cell": "H23",
+     "value": 1055.054233513943,
+     "formula": "=Cash!H40-Cash!H42+Cash!H43"
+    }
+   ],
+   [
+    {
+     "cell": "A24",
+     "value": "Other bank balances"
+    },
+    {
+     "cell": "B24",
+     "value": 336.7
+    },
+    {
+     "cell": "C24",
+     "value": 400.85
+    },
+    {
+     "cell": "D24",
+     "value": 400.85,
+     "formula": "=C24"
+    },
+    {
+     "cell": "E24",
+     "value": 400.85,
+     "formula": "=D24"
+    },
+    {
+     "cell": "F24",
+     "value": 400.85,
+     "formula": "=E24"
+    },
+    {
+     "cell": "G24",
+     "value": 400.85,
+     "formula": "=F24"
+    },
+    {
+     "cell": "H24",
+     "value": 400.85,
+     "formula": "=G24"
+    }
+   ],
+   [
+    {
+     "cell": "A25",
+     "value": "Loans and other financial assets"
+    },
+    {
+     "cell": "B25",
+     "value": 1158.11
+    },
+    {
+     "cell": "C25",
+     "value": 1823.13
+    },
+    {
+     "cell": "D25",
+     "value": 1823.13,
+     "formula": "=C25"
+    },
+    {
+     "cell": "E25",
+     "value": 1823.13,
+     "formula": "=D25"
+    },
+    {
+     "cell": "F25",
+     "value": 1823.13,
+     "formula": "=E25"
+    },
+    {
+     "cell": "G25",
+     "value": 1823.13,
+     "formula": "=F25"
+    },
+    {
+     "cell": "H25",
+     "value": 1823.13,
+     "formula": "=G25"
+    }
+   ],
+   [
+    {
+     "cell": "A26",
+     "value": "Other current assets"
+    },
+    {
+     "cell": "B26",
+     "value": 773.71
+    },
+    {
+     "cell": "C26",
+     "value": 796.51
+    },
+    {
+     "cell": "D26",
+     "value": 889.724210628,
+     "formula": "=Detail!D6*Drivers!D26"
+    },
+    {
+     "cell": "E26",
+     "value": 969.7993895845201,
+     "formula": "=Detail!E6*Drivers!E26"
+    },
+    {
+     "cell": "F26",
+     "value": 1052.2323376992042,
+     "formula": "=Detail!F6*Drivers!F26"
+    },
+    {
+     "cell": "G26",
+     "value": 1136.4109247151407,
+     "formula": "=Detail!G6*Drivers!G26"
+    },
+    {
+     "cell": "H26",
+     "value": 1221.641744068776,
+     "formula": "=Detail!H6*Drivers!H26"
+    }
+   ],
+   [
+    {
+     "cell": "A27",
+     "value": "Total current assets"
+    },
+    {
+     "cell": "B27",
+     "value": 16991.68,
+     "formula": "=B20+B21+B22+B23+B24+B25+B26"
+    },
+    {
+     "cell": "C27",
+     "value": 20184.64,
+     "formula": "=C20+C21+C22+C23+C24+C25+C26"
+    },
+    {
+     "cell": "D27",
+     "value": 22202.769088126526,
+     "formula": "=D20+D21+D22+D23+D24+D25+D26"
+    },
+    {
+     "cell": "E27",
+     "value": 24047.363202765304,
+     "formula": "=E20+E21+E22+E23+E24+E25+E26"
+    },
+    {
+     "cell": "F27",
+     "value": 26168.629941703988,
+     "formula": "=F20+F21+F22+F23+F24+F25+F26"
+    },
+    {
+     "cell": "G27",
+     "value": 28561.907813503734,
+     "formula": "=G20+G21+G22+G23+G24+G25+G26"
+    },
+    {
+     "cell": "H27",
+     "value": 31170.307012018766,
+     "formula": "=H20+H21+H22+H23+H24+H25+H26"
+    }
+   ],
+   [
+    {
+     "cell": "A28",
+     "value": "Total Assets"
+    },
+    {
+     "cell": "B28",
+     "value": 30371.370000000003,
+     "formula": "=B18+B27"
+    },
+    {
+     "cell": "C28",
+     "value": 34534.490000000005,
+     "formula": "=C18+C27"
+    },
+    {
+     "cell": "D28",
+     "value": 37454.42348932543,
+     "formula": "=D18+D27"
+    },
+    {
+     "cell": "E28",
+     "value": 40193.91116061234,
+     "formula": "=E18+E27"
+    },
+    {
+     "cell": "F28",
+     "value": 43195.308588567554,
+     "formula": "=F18+F27"
+    },
+    {
+     "cell": "G28",
+     "value": 46445.201158428,
+     "formula": "=G18+G27"
+    },
+    {
+     "cell": "H28",
+     "value": 49932.74415420441,
+     "formula": "=H18+H27"
+    }
+   ],
+   [
+    {
+     "cell": "A29",
+     "value": "EQUITY"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A30",
+     "value": "Shareholders’ Equity"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A31",
+     "value": "Equity share capital"
+    },
+    {
+     "cell": "B31",
+     "value": 95.92
+    },
+    {
+     "cell": "C31",
+     "value": 95.92
+    },
+    {
+     "cell": "D31",
+     "value": 95.92,
+     "formula": "=C31"
+    },
+    {
+     "cell": "E31",
+     "value": 95.92,
+     "formula": "=D31"
+    },
+    {
+     "cell": "F31",
+     "value": 95.92,
+     "formula": "=E31"
+    },
+    {
+     "cell": "G31",
+     "value": 95.92,
+     "formula": "=F31"
+    },
+    {
+     "cell": "H31",
+     "value": 95.92,
+     "formula": "=G31"
+    }
+   ],
+   [
+    {
+     "cell": "A32",
+     "value": "Other equity"
+    },
+    {
+     "cell": "B32",
+     "value": 19303.89
+    },
+    {
+     "cell": "C32",
+     "value": 21275.67
+    },
+    {
+     "cell": "D32",
+     "value": 23173.11643754646,
+     "formula": "=C32+Detail!D28+Cash!D34"
+    },
+    {
+     "cell": "E32",
+     "value": 25294.872750864648,
+     "formula": "=D32+Detail!E28+Cash!E34"
+    },
+    {
+     "cell": "F32",
+     "value": 27635.77809575864,
+     "formula": "=E32+Detail!F28+Cash!F34"
+    },
+    {
+     "cell": "G32",
+     "value": 30193.741999139696,
+     "formula": "=F32+Detail!G28+Cash!G34"
+    },
+    {
+     "cell": "H32",
+     "value": 32962.157102543926,
+     "formula": "=G32+Detail!H28+Cash!H34"
+    }
+   ],
+   [
+    {
+     "cell": "A33",
+     "value": "Equity attributable to owners"
+    },
+    {
+     "cell": "B33",
+     "value": 19399.809999999998,
+     "formula": "=B31+B32"
+    },
+    {
+     "cell": "C33",
+     "value": 21371.589999999997,
+     "formula": "=C31+C32"
+    },
+    {
+     "cell": "D33",
+     "value": 23269.03643754646,
+     "formula": "=D31+D32"
+    },
+    {
+     "cell": "E33",
+     "value": 25390.792750864646,
+     "formula": "=E31+E32"
+    },
+    {
+     "cell": "F33",
+     "value": 27731.69809575864,
+     "formula": "=F31+F32"
+    },
+    {
+     "cell": "G33",
+     "value": 30289.661999139695,
+     "formula": "=G31+G32"
+    },
+    {
+     "cell": "H33",
+     "value": 33058.077102543924,
+     "formula": "=H31+H32"
+    }
+   ],
+   [
+    {
+     "cell": "A34",
+     "value": "Non-controlling interests"
+    },
+    {
+     "cell": "B34",
+     "value": 659.24
+    },
+    {
+     "cell": "C34",
+     "value": 643.39
+    },
+    {
+     "cell": "D34",
+     "value": 720.5219690059538,
+     "formula": "=C34+Detail!D27"
+    },
+    {
+     "cell": "E34",
+     "value": 806.7722256449046,
+     "formula": "=D34+Detail!E27"
+    },
+    {
+     "cell": "F34",
+     "value": 901.9309795023839,
+     "formula": "=E34+Detail!F27"
+    },
+    {
+     "cell": "G34",
+     "value": 1005.9132519975487,
+     "formula": "=F34+Detail!G27"
+    },
+    {
+     "cell": "H34",
+     "value": 1118.450451322924,
+     "formula": "=G34+Detail!H27"
+    }
+   ],
+   [
+    {
+     "cell": "A35",
+     "value": "Total equity"
+    },
+    {
+     "cell": "B35",
+     "value": 20059.05,
+     "formula": "=B33+B34"
+    },
+    {
+     "cell": "C35",
+     "value": 22014.979999999996,
+     "formula": "=C33+C34"
+    },
+    {
+     "cell": "D35",
+     "value": 23989.558406552413,
+     "formula": "=D33+D34"
+    },
+    {
+     "cell": "E35",
+     "value": 26197.56497650955,
+     "formula": "=E33+E34"
+    },
+    {
+     "cell": "F35",
+     "value": 28633.629075261022,
+     "formula": "=F33+F34"
+    },
+    {
+     "cell": "G35",
+     "value": 31295.575251137245,
+     "formula": "=G33+G34"
+    },
+    {
+     "cell": "H35",
+     "value": 34176.52755386685,
+     "formula": "=H33+H34"
+    }
+   ],
+   [
+    {
+     "cell": "A36",
+     "value": "LIABILITIES"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A37",
+     "value": "Non-Current Liabilities"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A38",
+     "value": "Long-term borrowings"
+    },
+    {
+     "cell": "B38",
+     "value": 259.62
+    },
+    {
+     "cell": "C38",
+     "value": 1247.17
+    },
+    {
+     "cell": "D38",
+     "value": 1147.17,
+     "formula": "=C38+Cash!D28"
+    },
+    {
+     "cell": "E38",
+     "value": 997.1700000000001,
+     "formula": "=D38+Cash!E28"
+    },
+    {
+     "cell": "F38",
+     "value": 847.1700000000001,
+     "formula": "=E38+Cash!F28"
+    },
+    {
+     "cell": "G38",
+     "value": 697.1700000000001,
+     "formula": "=F38+Cash!G28"
+    },
+    {
+     "cell": "H38",
+     "value": 547.1700000000001,
+     "formula": "=G38+Cash!H28"
+    }
+   ],
+   [
+    {
+     "cell": "A39",
+     "value": "Non-current lease liabilities"
+    },
+    {
+     "cell": "B39",
+     "value": 1123.3
+    },
+    {
+     "cell": "C39",
+     "value": 1306.94
+    },
+    {
+     "cell": "D39",
+     "value": 1306.94,
+     "formula": "=C39"
+    },
+    {
+     "cell": "E39",
+     "value": 1306.94,
+     "formula": "=D39"
+    },
+    {
+     "cell": "F39",
+     "value": 1306.94,
+     "formula": "=E39"
+    },
+    {
+     "cell": "G39",
+     "value": 1306.94,
+     "formula": "=F39"
+    },
+    {
+     "cell": "H39",
+     "value": 1306.94,
+     "formula": "=G39"
+    }
+   ],
+   [
+    {
+     "cell": "A40",
+     "value": "Other financial liabilities"
+    },
+    {
+     "cell": "B40",
+     "value": 79.93
+    },
+    {
+     "cell": "C40",
+     "value": 113.66
+    },
+    {
+     "cell": "D40",
+     "value": 113.66,
+     "formula": "=C40"
+    },
+    {
+     "cell": "E40",
+     "value": 113.66,
+     "formula": "=D40"
+    },
+    {
+     "cell": "F40",
+     "value": 113.66,
+     "formula": "=E40"
+    },
+    {
+     "cell": "G40",
+     "value": 113.66,
+     "formula": "=F40"
+    },
+    {
+     "cell": "H40",
+     "value": 113.66,
+     "formula": "=G40"
+    }
+   ],
+   [
+    {
+     "cell": "A41",
+     "value": "Long-term provisions"
+    },
+    {
+     "cell": "B41",
+     "value": 257.78
+    },
+    {
+     "cell": "C41",
+     "value": 273.8
+    },
+    {
+     "cell": "D41",
+     "value": 273.8,
+     "formula": "=C41"
+    },
+    {
+     "cell": "E41",
+     "value": 273.8,
+     "formula": "=D41"
+    },
+    {
+     "cell": "F41",
+     "value": 273.8,
+     "formula": "=E41"
+    },
+    {
+     "cell": "G41",
+     "value": 273.8,
+     "formula": "=F41"
+    },
+    {
+     "cell": "H41",
+     "value": 273.8,
+     "formula": "=G41"
+    }
+   ],
+   [
+    {
+     "cell": "A42",
+     "value": "Deferred tax liabilities"
+    },
+    {
+     "cell": "B42",
+     "value": 404.91
+    },
+    {
+     "cell": "C42",
+     "value": 403.26
+    },
+    {
+     "cell": "D42",
+     "value": 403.26,
+     "formula": "=C42"
+    },
+    {
+     "cell": "E42",
+     "value": 403.26,
+     "formula": "=D42"
+    },
+    {
+     "cell": "F42",
+     "value": 403.26,
+     "formula": "=E42"
+    },
+    {
+     "cell": "G42",
+     "value": 403.26,
+     "formula": "=F42"
+    },
+    {
+     "cell": "H42",
+     "value": 403.26,
+     "formula": "=G42"
+    }
+   ],
+   [
+    {
+     "cell": "A43",
+     "value": "Other non-current liabilities"
+    },
+    {
+     "cell": "B43",
+     "value": 45.55
+    },
+    {
+     "cell": "C43",
+     "value": 37.65
+    },
+    {
+     "cell": "D43",
+     "value": 37.65,
+     "formula": "=C43"
+    },
+    {
+     "cell": "E43",
+     "value": 37.65,
+     "formula": "=D43"
+    },
+    {
+     "cell": "F43",
+     "value": 37.65,
+     "formula": "=E43"
+    },
+    {
+     "cell": "G43",
+     "value": 37.65,
+     "formula": "=F43"
+    },
+    {
+     "cell": "H43",
+     "value": 37.65,
+     "formula": "=G43"
+    }
+   ],
+   [
+    {
+     "cell": "A44",
+     "value": "Total non-current liabilities"
+    },
+    {
+     "cell": "B44",
+     "value": 2171.09,
+     "formula": "=B38+B39+B40+B41+B42+B43"
+    },
+    {
+     "cell": "C44",
+     "value": 3382.48,
+     "formula": "=C38+C39+C40+C41+C42+C43"
+    },
+    {
+     "cell": "D44",
+     "value": 3282.48,
+     "formula": "=D38+D39+D40+D41+D42+D43"
+    },
+    {
+     "cell": "E44",
+     "value": 3132.48,
+     "formula": "=E38+E39+E40+E41+E42+E43"
+    },
+    {
+     "cell": "F44",
+     "value": 2982.48,
+     "formula": "=F38+F39+F40+F41+F42+F43"
+    },
+    {
+     "cell": "G44",
+     "value": 2832.48,
+     "formula": "=G38+G39+G40+G41+G42+G43"
+    },
+    {
+     "cell": "H44",
+     "value": 2682.48,
+     "formula": "=H38+H39+H40+H41+H42+H43"
+    }
+   ],
+   [
+    {
+     "cell": "A45",
+     "value": "Current Liabilities"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A46",
+     "value": "Short-term borrowings"
+    },
+    {
+     "cell": "B46",
+     "value": 604.13
+    },
+    {
+     "cell": "C46",
+     "value": 1046.09
+    },
+    {
+     "cell": "D46",
+     "value": 1046.09,
+     "formula": "=C46+Cash!D29"
+    },
+    {
+     "cell": "E46",
+     "value": 1046.09,
+     "formula": "=D46+Cash!E29"
+    },
+    {
+     "cell": "F46",
+     "value": 1046.09,
+     "formula": "=E46+Cash!F29"
+    },
+    {
+     "cell": "G46",
+     "value": 1046.09,
+     "formula": "=F46+Cash!G29"
+    },
+    {
+     "cell": "H46",
+     "value": 1046.09,
+     "formula": "=G46+Cash!H29"
+    }
+   ],
+   [
+    {
+     "cell": "A47",
+     "value": "Current lease liabilities"
+    },
+    {
+     "cell": "B47",
+     "value": 303.24
+    },
+    {
+     "cell": "C47",
+     "value": 328.73
+    },
+    {
+     "cell": "D47",
+     "value": 328.73,
+     "formula": "=C47"
+    },
+    {
+     "cell": "E47",
+     "value": 328.73,
+     "formula": "=D47"
+    },
+    {
+     "cell": "F47",
+     "value": 328.73,
+     "formula": "=E47"
+    },
+    {
+     "cell": "G47",
+     "value": 328.73,
+     "formula": "=F47"
+    },
+    {
+     "cell": "H47",
+     "value": 328.73,
+     "formula": "=G47"
+    }
+   ],
+   [
+    {
+     "cell": "A48",
+     "value": "Trade payables including MSMEs"
+    },
+    {
+     "cell": "B48",
+     "value": 3848
+    },
+    {
+     "cell": "C48",
+     "value": 3863.04
+    },
+    {
+     "cell": "D48",
+     "value": 4515.544268983003,
+     "formula": "=Detail!D33*Drivers!D17/365"
+    },
+    {
+     "cell": "E48",
+     "value": 4887.643997071672,
+     "formula": "=Detail!E33*Drivers!E17/365"
+    },
+    {
+     "cell": "F48",
+     "value": 5284.486390377772,
+     "formula": "=Detail!F33*Drivers!F17/365"
+    },
+    {
+     "cell": "G48",
+     "value": 5697.197334527698,
+     "formula": "=Detail!G33*Drivers!G17/365"
+    },
+    {
+     "cell": "H48",
+     "value": 6124.487134617275,
+     "formula": "=Detail!H33*Drivers!H17/365"
+    }
+   ],
+   [
+    {
+     "cell": "A49",
+     "value": "Other financial liabilities"
+    },
+    {
+     "cell": "B49",
+     "value": 2742.04
+    },
+    {
+     "cell": "C49",
+     "value": 3044.72
+    },
+    {
+     "cell": "D49",
+     "value": 3437.5708137900006,
+     "formula": "=Detail!D6*Drivers!D27"
+    },
+    {
+     "cell": "E49",
+     "value": 3746.9521870311005,
+     "formula": "=Detail!E6*Drivers!E27"
+    },
+    {
+     "cell": "F49",
+     "value": 4065.4431229287443,
+     "formula": "=Detail!F6*Drivers!F27"
+    },
+    {
+     "cell": "G49",
+     "value": 4390.678572763044,
+     "formula": "=Detail!G6*Drivers!G27"
+    },
+    {
+     "cell": "H49",
+     "value": 4719.979465720272,
+     "formula": "=Detail!H6*Drivers!H27"
+    }
+   ],
+   [
+    {
+     "cell": "A50",
+     "value": "Other current liabilities"
+    },
+    {
+     "cell": "B50",
+     "value": 450.58
+    },
+    {
+     "cell": "C50",
+     "value": 457.86
+    },
+    {
+     "cell": "D50",
+     "value": 457.86,
+     "formula": "=C50"
+    },
+    {
+     "cell": "E50",
+     "value": 457.86,
+     "formula": "=D50"
+    },
+    {
+     "cell": "F50",
+     "value": 457.86,
+     "formula": "=E50"
+    },
+    {
+     "cell": "G50",
+     "value": 457.86,
+     "formula": "=F50"
+    },
+    {
+     "cell": "H50",
+     "value": 457.86,
+     "formula": "=G50"
+    }
+   ],
+   [
+    {
+     "cell": "A51",
+     "value": "Short-term provisions"
+    },
+    {
+     "cell": "B51",
+     "value": 67.15
+    },
+    {
+     "cell": "C51",
+     "value": 216.58
+    },
+    {
+     "cell": "D51",
+     "value": 216.58,
+     "formula": "=C51"
+    },
+    {
+     "cell": "E51",
+     "value": 216.58,
+     "formula": "=D51"
+    },
+    {
+     "cell": "F51",
+     "value": 216.58,
+     "formula": "=E51"
+    },
+    {
+     "cell": "G51",
+     "value": 216.58,
+     "formula": "=F51"
+    },
+    {
+     "cell": "H51",
+     "value": 216.58,
+     "formula": "=G51"
+    }
+   ],
+   [
+    {
+     "cell": "A52",
+     "value": "Income tax payable"
+    },
+    {
+     "cell": "B52",
+     "value": 126.09
+    },
+    {
+     "cell": "C52",
+     "value": 180.01
+    },
+    {
+     "cell": "D52",
+     "value": 180.01,
+     "formula": "=C52"
+    },
+    {
+     "cell": "E52",
+     "value": 180.01,
+     "formula": "=D52"
+    },
+    {
+     "cell": "F52",
+     "value": 180.01,
+     "formula": "=E52"
+    },
+    {
+     "cell": "G52",
+     "value": 180.01,
+     "formula": "=F52"
+    },
+    {
+     "cell": "H52",
+     "value": 180.01,
+     "formula": "=G52"
+    }
+   ],
+   [
+    {
+     "cell": "A53",
+     "value": "Total current liabilities"
+    },
+    {
+     "cell": "B53",
+     "value": 8141.23,
+     "formula": "=B46+B47+B48+B49+B50+B51+B52"
+    },
+    {
+     "cell": "C53",
+     "value": 9137.03,
+     "formula": "=C46+C47+C48+C49+C50+C51+C52"
+    },
+    {
+     "cell": "D53",
+     "value": 10182.385082773004,
+     "formula": "=D46+D47+D48+D49+D50+D51+D52"
+    },
+    {
+     "cell": "E53",
+     "value": 10863.866184102773,
+     "formula": "=E46+E47+E48+E49+E50+E51+E52"
+    },
+    {
+     "cell": "F53",
+     "value": 11579.199513306517,
+     "formula": "=F46+F47+F48+F49+F50+F51+F52"
+    },
+    {
+     "cell": "G53",
+     "value": 12317.145907290742,
+     "formula": "=G46+G47+G48+G49+G50+G51+G52"
+    },
+    {
+     "cell": "H53",
+     "value": 13073.736600337546,
+     "formula": "=H46+H47+H48+H49+H50+H51+H52"
+    }
+   ],
+   [
+    {
+     "cell": "A54",
+     "value": "Total Liabilities"
+    },
+    {
+     "cell": "B54",
+     "value": 10312.32,
+     "formula": "=B44+B53"
+    },
+    {
+     "cell": "C54",
+     "value": 12519.51,
+     "formula": "=C44+C53"
+    },
+    {
+     "cell": "D54",
+     "value": 13464.865082773003,
+     "formula": "=D44+D53"
+    },
+    {
+     "cell": "E54",
+     "value": 13996.346184102773,
+     "formula": "=E44+E53"
+    },
+    {
+     "cell": "F54",
+     "value": 14561.679513306517,
+     "formula": "=F44+F53"
+    },
+    {
+     "cell": "G54",
+     "value": 15149.625907290741,
+     "formula": "=G44+G53"
+    },
+    {
+     "cell": "H54",
+     "value": 15756.216600337546,
+     "formula": "=H44+H53"
+    }
+   ],
+   [
+    {
+     "cell": "A55",
+     "value": "Total Equity and Liabilities"
+    },
+    {
+     "cell": "B55",
+     "value": 30371.37,
+     "formula": "=B35+B54"
+    },
+    {
+     "cell": "C55",
+     "value": 34534.49,
+     "formula": "=C35+C54"
+    },
+    {
+     "cell": "D55",
+     "value": 37454.42348932542,
+     "formula": "=D35+D54"
+    },
+    {
+     "cell": "E55",
+     "value": 40193.911160612326,
+     "formula": "=E35+E54"
+    },
+    {
+     "cell": "F55",
+     "value": 43195.30858856754,
+     "formula": "=F35+F54"
+    },
+    {
+     "cell": "G55",
+     "value": 46445.20115842798,
+     "formula": "=G35+G54"
+    },
+    {
+     "cell": "H55",
+     "value": 49932.744154204396,
+     "formula": "=H35+H54"
+    }
+   ],
+   [
+    {
+     "cell": "A56",
+     "value": "Balance sheet difference"
+    },
+    {
+     "cell": "B56",
+     "value": 0,
+     "formula": "=B28-B55"
+    },
+    {
+     "cell": "C56",
+     "value": 0,
+     "formula": "=C28-C55"
+    },
+    {
+     "cell": "D56",
+     "value": 0,
+     "formula": "=D28-D55"
+    },
+    {
+     "cell": "E56",
+     "value": 0,
+     "formula": "=E28-E55"
+    },
+    {
+     "cell": "F56",
+     "value": 0,
+     "formula": "=F28-F55"
+    },
+    {
+     "cell": "G56",
+     "value": 0,
+     "formula": "=G28-G55"
+    },
+    {
+     "cell": "H56",
+     "value": 0,
+     "formula": "=H28-H55"
+    }
+   ]
+  ]
+ },
+ {
+  "title": "Cash flow statement",
+  "sheet": "Cash",
+  "rows": [
+   [
+    {
+     "cell": "A2",
+     "value": "Year ended 31 March"
+    },
+    {
+     "cell": "B2",
+     "value": "FY25A"
+    },
+    {
+     "cell": "C2",
+     "value": "FY26A"
+    },
+    {
+     "cell": "D2",
+     "value": "FY27E"
+    },
+    {
+     "cell": "E2",
+     "value": "FY28E"
+    },
+    {
+     "cell": "F2",
+     "value": "FY29E"
+    },
+    {
+     "cell": "G2",
+     "value": "FY30E"
+    },
+    {
+     "cell": "H2",
+     "value": "FY31E"
+    }
+   ],
+   [
+    {
+     "cell": "A3",
+     "value": "Cash from Operations (CFO)"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A4",
+     "value": "Net Income"
+    },
+    {
+     "cell": "B4",
+     "value": 3709.7100000000046,
+     "formula": "=Income!B15"
+    },
+    {
+     "cell": "C4",
+     "value": 4394.690000000002,
+     "formula": "=Income!C15"
+    },
+    {
+     "cell": "D4",
+     "value": 4820.748062872113,
+     "formula": "=Income!D15"
+    },
+    {
+     "cell": "E4",
+     "value": 5390.641039934424,
+     "formula": "=Income!E15"
+    },
+    {
+     "cell": "F4",
+     "value": 5947.422116092459,
+     "formula": "=Income!F15"
+    },
+    {
+     "cell": "G4",
+     "value": 6498.892030947797,
+     "formula": "=Income!G15"
+    },
+    {
+     "cell": "H4",
+     "value": 7033.574957835951,
+     "formula": "=Income!H15"
+    }
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "Add back income tax expense"
+    },
+    {
+     "cell": "B5",
+     "value": 1393.36,
+     "formula": "=Income!B14"
+    },
+    {
+     "cell": "C5",
+     "value": 1608.75,
+     "formula": "=Income!C14"
+    },
+    {
+     "cell": "D5",
+     "value": 1755.9887214008902,
+     "formula": "=Income!D14"
+    },
+    {
+     "cell": "E5",
+     "value": 1963.5759313267295,
+     "formula": "=Income!E14"
+    },
+    {
+     "cell": "F5",
+     "value": 2166.3870463801986,
+     "formula": "=Income!F14"
+    },
+    {
+     "cell": "G5",
+     "value": 2367.2635365116794,
+     "formula": "=Income!G14"
+    },
+    {
+     "cell": "H5",
+     "value": 2562.025257492768,
+     "formula": "=Income!H14"
+    }
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Depreciation and amortisation"
+    },
+    {
+     "cell": "B6",
+     "value": 1026.34,
+     "formula": "=Detail!B15"
+    },
+    {
+     "cell": "C6",
+     "value": 1228.85,
+     "formula": "=Detail!C15"
+    },
+    {
+     "cell": "D6",
+     "value": 1215.3348,
+     "formula": "=Detail!D15"
+    },
+    {
+     "cell": "E6",
+     "value": 1324.6245917873462,
+     "formula": "=Detail!E15"
+    },
+    {
+     "cell": "F6",
+     "value": 1432.3890167905856,
+     "formula": "=Detail!F15"
+    },
+    {
+     "cell": "G6",
+     "value": 1537.5965001459763,
+     "formula": "=Detail!G15"
+    },
+    {
+     "cell": "H6",
+     "value": 1639.104070625845,
+     "formula": "=Detail!H15"
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "Finance costs"
+    },
+    {
+     "cell": "B7",
+     "value": 227.02,
+     "formula": "=Detail!B14"
+    },
+    {
+     "cell": "C7",
+     "value": 195.41,
+     "formula": "=Detail!C14"
+    },
+    {
+     "cell": "D7",
+     "value": 239.66473,
+     "formula": "=Detail!D14"
+    },
+    {
+     "cell": "E7",
+     "value": 233.56473,
+     "formula": "=Detail!E14"
+    },
+    {
+     "cell": "F7",
+     "value": 224.41473,
+     "formula": "=Detail!F14"
+    },
+    {
+     "cell": "G7",
+     "value": 215.26473,
+     "formula": "=Detail!G14"
+    },
+    {
+     "cell": "H7",
+     "value": 206.11472999999998,
+     "formula": "=Detail!H14"
+    }
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Share of associates’ profit"
+    },
+    {
+     "cell": "B8",
+     "value": -140.71,
+     "formula": "=-Detail!B19"
+    },
+    {
+     "cell": "C8",
+     "value": -165.59,
+     "formula": "=-Detail!C19"
+    },
+    {
+     "cell": "D8",
+     "value": -181.989043083,
+     "formula": "=-Detail!D19"
+    },
+    {
+     "cell": "E8",
+     "value": -198.36805696047,
+     "formula": "=-Detail!E19"
+    },
+    {
+     "cell": "F8",
+     "value": -215.22934180210996,
+     "formula": "=-Detail!F19"
+    },
+    {
+     "cell": "G8",
+     "value": -232.44768914627878,
+     "formula": "=-Detail!G19"
+    },
+    {
+     "cell": "H8",
+     "value": -249.88126583224965,
+     "formula": "=-Detail!H19"
+    }
+   ],
+   [
+    {
+     "cell": "A9",
+     "value": "Interest and dividend income"
+    },
+    {
+     "cell": "B9",
+     "value": -200.48
+    },
+    {
+     "cell": "C9",
+     "value": -183.06
+    },
+    {
+     "cell": "D9",
+     "value": -367.9755,
+     "formula": "=-D24"
+    },
+    {
+     "cell": "E9",
+     "value": -382.57984374828857,
+     "formula": "=-E24"
+    },
+    {
+     "cell": "F9",
+     "value": -420.09372652713,
+     "formula": "=-F24"
+    },
+    {
+     "cell": "G9",
+     "value": -468.80103821794114,
+     "formula": "=-G24"
+    },
+    {
+     "cell": "H9",
+     "value": -529.3370746129925,
+     "formula": "=-H24"
+    }
+   ],
+   [
+    {
+     "cell": "A10",
+     "value": "Other non-cash and reclassification items"
+    },
+    {
+     "cell": "B10",
+     "value": 374.4200000000002
+    },
+    {
+     "cell": "C10",
+     "value": 107.2300000000002
+    },
+    {
+     "cell": "D10",
+     "value": 0
+    },
+    {
+     "cell": "E10",
+     "value": 0
+    },
+    {
+     "cell": "F10",
+     "value": 0
+    },
+    {
+     "cell": "G10",
+     "value": 0
+    },
+    {
+     "cell": "H10",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A11",
+     "value": "Operating profit before working capital"
+    },
+    {
+     "cell": "B11",
+     "value": 6389.660000000005,
+     "formula": "=B4+B5+B6+B7+B8+B9+B10"
+    },
+    {
+     "cell": "C11",
+     "value": 7186.2800000000025,
+     "formula": "=C4+C5+C6+C7+C8+C9+C10"
+    },
+    {
+     "cell": "D11",
+     "value": 7481.771771190004,
+     "formula": "=D4+D5+D6+D7+D8+D9+D10"
+    },
+    {
+     "cell": "E11",
+     "value": 8331.458392339742,
+     "formula": "=E4+E5+E6+E7+E8+E9+E10"
+    },
+    {
+     "cell": "F11",
+     "value": 9135.289840934003,
+     "formula": "=F4+F5+F6+F7+F8+F9+F10"
+    },
+    {
+     "cell": "G11",
+     "value": 9917.768070241233,
+     "formula": "=G4+G5+G6+G7+G8+G9+G10"
+    },
+    {
+     "cell": "H11",
+     "value": 10661.60067550932,
+     "formula": "=H4+H5+H6+H7+H8+H9+H10"
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Change in trade receivables"
+    },
+    {
+     "cell": "B12",
+     "value": 281.8
+    },
+    {
+     "cell": "C12",
+     "value": -274.01
+    },
+    {
+     "cell": "D12",
+     "value": -635.001206586302,
+     "formula": "=Balance!C22-Balance!D22"
+    },
+    {
+     "cell": "E12",
+     "value": -458.7121085927665,
+     "formula": "=Balance!D22-Balance!E22"
+    },
+    {
+     "cell": "F12",
+     "value": -472.2186317902215,
+     "formula": "=Balance!E22-Balance!F22"
+    },
+    {
+     "cell": "G12",
+     "value": -482.2185557575431,
+     "formula": "=Balance!F22-Balance!G22"
+    },
+    {
+     "cell": "H12",
+     "value": -488.2462877045118,
+     "formula": "=Balance!G22-Balance!H22"
+    }
+   ],
+   [
+    {
+     "cell": "A13",
+     "value": "Change in inventories"
+    },
+    {
+     "cell": "B13",
+     "value": -805.34
+    },
+    {
+     "cell": "C13",
+     "value": 975.58
+    },
+    {
+     "cell": "D13",
+     "value": -997.8267959464556,
+     "formula": "=Balance!C20-Balance!D20"
+    },
+    {
+     "cell": "E13",
+     "value": -555.5291715126605,
+     "formula": "=Balance!D20-Balance!E20"
+    },
+    {
+     "cell": "F13",
+     "value": -592.4689252175576,
+     "formula": "=Balance!E20-Balance!F20"
+    },
+    {
+     "cell": "G13",
+     "value": -616.1600011252422,
+     "formula": "=Balance!F20-Balance!G20"
+    },
+    {
+     "cell": "H13",
+     "value": -637.9256170351437,
+     "formula": "=Balance!G20-Balance!H20"
+    }
+   ],
+   [
+    {
+     "cell": "A14",
+     "value": "Change in trade payables"
+    },
+    {
+     "cell": "B14",
+     "value": -160.41
+    },
+    {
+     "cell": "C14",
+     "value": 396.07
+    },
+    {
+     "cell": "D14",
+     "value": 652.5042689830034,
+     "formula": "=Balance!D48-Balance!C48"
+    },
+    {
+     "cell": "E14",
+     "value": 372.0997280886686,
+     "formula": "=Balance!E48-Balance!D48"
+    },
+    {
+     "cell": "F14",
+     "value": 396.84239330610035,
+     "formula": "=Balance!F48-Balance!E48"
+    },
+    {
+     "cell": "G14",
+     "value": 412.71094414992604,
+     "formula": "=Balance!G48-Balance!F48"
+    },
+    {
+     "cell": "H14",
+     "value": 427.2898000895766,
+     "formula": "=Balance!H48-Balance!G48"
+    }
+   ],
+   [
+    {
+     "cell": "A15",
+     "value": "Other working capital movements"
+    },
+    {
+     "cell": "B15",
+     "value": 113.77
+    },
+    {
+     "cell": "C15",
+     "value": 378.08
+    },
+    {
+     "cell": "D15",
+     "value": 299.6366031620005,
+     "formula": "=Balance!C26-Balance!D26+Balance!D49-Balance!C49"
+    },
+    {
+     "cell": "E15",
+     "value": 229.30619428457976,
+     "formula": "=Balance!D26-Balance!E26+Balance!E49-Balance!D49"
+    },
+    {
+     "cell": "F15",
+     "value": 236.05798778295957,
+     "formula": "=Balance!E26-Balance!F26+Balance!F49-Balance!E49"
+    },
+    {
+     "cell": "G15",
+     "value": 241.05686281836324,
+     "formula": "=Balance!F26-Balance!G26+Balance!G49-Balance!F49"
+    },
+    {
+     "cell": "H15",
+     "value": 244.0700736035924,
+     "formula": "=Balance!G26-Balance!H26+Balance!H49-Balance!G49"
+    }
+   ],
+   [
+    {
+     "cell": "A16",
+     "value": "Cash generated from operations"
+    },
+    {
+     "cell": "B16",
+     "value": 5819.480000000006,
+     "formula": "=B11+B12+B13+B14+B15"
+    },
+    {
+     "cell": "C16",
+     "value": 8662.000000000002,
+     "formula": "=C11+C12+C13+C14+C15"
+    },
+    {
+     "cell": "D16",
+     "value": 6801.08464080225,
+     "formula": "=D11+D12+D13+D14+D15"
+    },
+    {
+     "cell": "E16",
+     "value": 7918.623034607564,
+     "formula": "=E11+E12+E13+E14+E15"
+    },
+    {
+     "cell": "F16",
+     "value": 8703.502665015283,
+     "formula": "=F11+F12+F13+F14+F15"
+    },
+    {
+     "cell": "G16",
+     "value": 9473.157320326738,
+     "formula": "=G11+G12+G13+G14+G15"
+    },
+    {
+     "cell": "H16",
+     "value": 10206.788644462833,
+     "formula": "=H11+H12+H13+H14+H15"
+    }
+   ],
+   [
+    {
+     "cell": "A17",
+     "value": "Income tax paid"
+    },
+    {
+     "cell": "B17",
+     "value": -1395.52
+    },
+    {
+     "cell": "C17",
+     "value": -1573.82
+    },
+    {
+     "cell": "D17",
+     "value": -1755.9887214008902,
+     "formula": "=-Detail!D23"
+    },
+    {
+     "cell": "E17",
+     "value": -1963.5759313267295,
+     "formula": "=-Detail!E23"
+    },
+    {
+     "cell": "F17",
+     "value": -2166.3870463801986,
+     "formula": "=-Detail!F23"
+    },
+    {
+     "cell": "G17",
+     "value": -2367.2635365116794,
+     "formula": "=-Detail!G23"
+    },
+    {
+     "cell": "H17",
+     "value": -2562.025257492768,
+     "formula": "=-Detail!H23"
+    }
+   ],
+   [
+    {
+     "cell": "A18",
+     "value": "Net Cash from Operations (CFO)"
+    },
+    {
+     "cell": "B18",
+     "value": 4423.960000000006,
+     "formula": "=B16+B17"
+    },
+    {
+     "cell": "C18",
+     "value": 7088.180000000002,
+     "formula": "=C16+C17"
+    },
+    {
+     "cell": "D18",
+     "value": 5045.095919401359,
+     "formula": "=D16+D17"
+    },
+    {
+     "cell": "E18",
+     "value": 5955.047103280835,
+     "formula": "=E16+E17"
+    },
+    {
+     "cell": "F18",
+     "value": 6537.1156186350845,
+     "formula": "=F16+F17"
+    },
+    {
+     "cell": "G18",
+     "value": 7105.893783815059,
+     "formula": "=G16+G17"
+    },
+    {
+     "cell": "H18",
+     "value": 7644.763386970065,
+     "formula": "=H16+H17"
+    }
+   ],
+   [
+    {
+     "cell": "A19",
+     "value": "Cash from Investing (CFI)"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A20",
+     "value": "Capital expenditure"
+    },
+    {
+     "cell": "B20",
+     "value": -1805.32
+    },
+    {
+     "cell": "C20",
+     "value": -1467.02
+    },
+    {
+     "cell": "D20",
+     "value": -1698.5644021080002,
+     "formula": "=-Detail!D6*Drivers!D18"
+    },
+    {
+     "cell": "E20",
+     "value": -1763.2716174264003,
+     "formula": "=-Detail!E6*Drivers!E18"
+    },
+    {
+     "cell": "F20",
+     "value": -1817.492219662262,
+     "formula": "=-Detail!F6*Drivers!F18"
+    },
+    {
+     "cell": "G20",
+     "value": -1859.5815131702302,
+     "formula": "=-Detail!G6*Drivers!G18"
+    },
+    {
+     "cell": "H20",
+     "value": -1943.520956473053,
+     "formula": "=-Detail!H6*Drivers!H18"
+    }
+   ],
+   [
+    {
+     "cell": "A21",
+     "value": "Asset sales less right-of-use payments"
+    },
+    {
+     "cell": "B21",
+     "value": -14.65
+    },
+    {
+     "cell": "C21",
+     "value": -17.1
+    },
+    {
+     "cell": "D21",
+     "value": 0
+    },
+    {
+     "cell": "E21",
+     "value": 0
+    },
+    {
+     "cell": "F21",
+     "value": 0
+    },
+    {
+     "cell": "G21",
+     "value": 0
+    },
+    {
+     "cell": "H21",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A22",
+     "value": "Net investments and term deposits"
+    },
+    {
+     "cell": "B22",
+     "value": 616.53
+    },
+    {
+     "cell": "C22",
+     "value": -118.74
+    },
+    {
+     "cell": "D22",
+     "value": 0
+    },
+    {
+     "cell": "E22",
+     "value": 0
+    },
+    {
+     "cell": "F22",
+     "value": 0
+    },
+    {
+     "cell": "G22",
+     "value": 0
+    },
+    {
+     "cell": "H22",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A23",
+     "value": "Subsidiary disposals and advances"
+    },
+    {
+     "cell": "B23",
+     "value": 38.29
+    },
+    {
+     "cell": "C23",
+     "value": -2.03
+    },
+    {
+     "cell": "D23",
+     "value": 0
+    },
+    {
+     "cell": "E23",
+     "value": 0
+    },
+    {
+     "cell": "F23",
+     "value": 0
+    },
+    {
+     "cell": "G23",
+     "value": 0
+    },
+    {
+     "cell": "H23",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A24",
+     "value": "Interest and other dividends received"
+    },
+    {
+     "cell": "B24",
+     "value": 175.53
+    },
+    {
+     "cell": "C24",
+     "value": 155.32
+    },
+    {
+     "cell": "D24",
+     "value": 367.9755,
+     "formula": "=Drivers!D23*(Balance!C21+Balance!C23+Balance!C24)"
+    },
+    {
+     "cell": "E24",
+     "value": 382.57984374828857,
+     "formula": "=Drivers!E23*(Balance!D21+Balance!D23+Balance!D24)"
+    },
+    {
+     "cell": "F24",
+     "value": 420.09372652713,
+     "formula": "=Drivers!F23*(Balance!E21+Balance!E23+Balance!E24)"
+    },
+    {
+     "cell": "G24",
+     "value": 468.80103821794114,
+     "formula": "=Drivers!G23*(Balance!F21+Balance!F23+Balance!F24)"
+    },
+    {
+     "cell": "H24",
+     "value": 529.3370746129925,
+     "formula": "=Drivers!H23*(Balance!G21+Balance!G23+Balance!G24)"
+    }
+   ],
+   [
+    {
+     "cell": "A25",
+     "value": "Dividends from associates"
+    },
+    {
+     "cell": "B25",
+     "value": 115.5
+    },
+    {
+     "cell": "C25",
+     "value": 115.5
+    },
+    {
+     "cell": "D25",
+     "value": 127.3923301581,
+     "formula": "=Detail!D19*Drivers!D24"
+    },
+    {
+     "cell": "E25",
+     "value": 138.857639872329,
+     "formula": "=Detail!E19*Drivers!E24"
+    },
+    {
+     "cell": "F25",
+     "value": 150.66053926147697,
+     "formula": "=Detail!F19*Drivers!F24"
+    },
+    {
+     "cell": "G25",
+     "value": 162.71338240239513,
+     "formula": "=Detail!G19*Drivers!G24"
+    },
+    {
+     "cell": "H25",
+     "value": 174.91688608257473,
+     "formula": "=Detail!H19*Drivers!H24"
+    }
+   ],
+   [
+    {
+     "cell": "A26",
+     "value": "Net Cash from Investing (CFI)"
+    },
+    {
+     "cell": "B26",
+     "value": -874.1200000000001,
+     "formula": "=B20+B21+B22+B23+B24+B25"
+    },
+    {
+     "cell": "C26",
+     "value": -1334.07,
+     "formula": "=C20+C21+C22+C23+C24+C25"
+    },
+    {
+     "cell": "D26",
+     "value": -1203.1965719499,
+     "formula": "=D20+D21+D22+D23+D24+D25"
+    },
+    {
+     "cell": "E26",
+     "value": -1241.8341338057828,
+     "formula": "=E20+E21+E22+E23+E24+E25"
+    },
+    {
+     "cell": "F26",
+     "value": -1246.737953873655,
+     "formula": "=F20+F21+F22+F23+F24+F25"
+    },
+    {
+     "cell": "G26",
+     "value": -1228.067092549894,
+     "formula": "=G20+G21+G22+G23+G24+G25"
+    },
+    {
+     "cell": "H26",
+     "value": -1239.2669957774856,
+     "formula": "=H20+H21+H22+H23+H24+H25"
+    }
+   ],
+   [
+    {
+     "cell": "A27",
+     "value": "Cash from Financing (CFF)"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A28",
+     "value": "Long-term debt raised less repayments"
+    },
+    {
+     "cell": "B28",
+     "value": 198.68
+    },
+    {
+     "cell": "C28",
+     "value": 960.98
+    },
+    {
+     "cell": "D28",
+     "value": -100,
+     "formula": "=Drivers!D20"
+    },
+    {
+     "cell": "E28",
+     "value": -150,
+     "formula": "=Drivers!E20"
+    },
+    {
+     "cell": "F28",
+     "value": -150,
+     "formula": "=Drivers!F20"
+    },
+    {
+     "cell": "G28",
+     "value": -150,
+     "formula": "=Drivers!G20"
+    },
+    {
+     "cell": "H28",
+     "value": -150,
+     "formula": "=Drivers!H20"
+    }
+   ],
+   [
+    {
+     "cell": "A29",
+     "value": "Short-term debt movement"
+    },
+    {
+     "cell": "B29",
+     "value": -406.41
+    },
+    {
+     "cell": "C29",
+     "value": 285.44
+    },
+    {
+     "cell": "D29",
+     "value": 0,
+     "formula": "=Drivers!D21"
+    },
+    {
+     "cell": "E29",
+     "value": 0,
+     "formula": "=Drivers!E21"
+    },
+    {
+     "cell": "F29",
+     "value": 0,
+     "formula": "=Drivers!F21"
+    },
+    {
+     "cell": "G29",
+     "value": 0,
+     "formula": "=Drivers!G21"
+    },
+    {
+     "cell": "H29",
+     "value": 0,
+     "formula": "=Drivers!H21"
+    }
+   ],
+   [
+    {
+     "cell": "A30",
+     "value": "Acceptances, net"
+    },
+    {
+     "cell": "B30",
+     "value": 194.74
+    },
+    {
+     "cell": "C30",
+     "value": -419.89
+    },
+    {
+     "cell": "D30",
+     "value": 0
+    },
+    {
+     "cell": "E30",
+     "value": 0
+    },
+    {
+     "cell": "F30",
+     "value": 0
+    },
+    {
+     "cell": "G30",
+     "value": 0
+    },
+    {
+     "cell": "H30",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A31",
+     "value": "NCI transactions and treasury shares"
+    },
+    {
+     "cell": "B31",
+     "value": -71.57
+    },
+    {
+     "cell": "C31",
+     "value": -209.55
+    },
+    {
+     "cell": "D31",
+     "value": 0
+    },
+    {
+     "cell": "E31",
+     "value": 0
+    },
+    {
+     "cell": "F31",
+     "value": 0
+    },
+    {
+     "cell": "G31",
+     "value": 0
+    },
+    {
+     "cell": "H31",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A32",
+     "value": "Lease principal paid"
+    },
+    {
+     "cell": "B32",
+     "value": -324.62
+    },
+    {
+     "cell": "C32",
+     "value": -339.78
+    },
+    {
+     "cell": "D32",
+     "value": -363.978086166,
+     "formula": "=-Detail!D6*Drivers!D25"
+    },
+    {
+     "cell": "E32",
+     "value": -396.73611392094,
+     "formula": "=-Detail!E6*Drivers!E25"
+    },
+    {
+     "cell": "F32",
+     "value": -430.4586836042199,
+     "formula": "=-Detail!F6*Drivers!F25"
+    },
+    {
+     "cell": "G32",
+     "value": -464.89537829255755,
+     "formula": "=-Detail!G6*Drivers!G25"
+    },
+    {
+     "cell": "H32",
+     "value": -499.7625316644993,
+     "formula": "=-Detail!H6*Drivers!H25"
+    }
+   ],
+   [
+    {
+     "cell": "A33",
+     "value": "Finance costs paid"
+    },
+    {
+     "cell": "B33",
+     "value": -203.19
+    },
+    {
+     "cell": "C33",
+     "value": -228.33
+    },
+    {
+     "cell": "D33",
+     "value": -239.66473,
+     "formula": "=-Detail!D14"
+    },
+    {
+     "cell": "E33",
+     "value": -233.56473,
+     "formula": "=-Detail!E14"
+    },
+    {
+     "cell": "F33",
+     "value": -224.41473,
+     "formula": "=-Detail!F14"
+    },
+    {
+     "cell": "G33",
+     "value": -215.26473,
+     "formula": "=-Detail!G14"
+    },
+    {
+     "cell": "H33",
+     "value": -206.11472999999998,
+     "formula": "=-Detail!H14"
+    }
+   ],
+   [
+    {
+     "cell": "A34",
+     "value": "Dividends paid"
+    },
+    {
+     "cell": "B34",
+     "value": -3140.21
+    },
+    {
+     "cell": "C34",
+     "value": -2425.38
+    },
+    {
+     "cell": "D34",
+     "value": -2846.1696563196956,
+     "formula": "=-Detail!D28*Drivers!D14"
+    },
+    {
+     "cell": "E34",
+     "value": -3182.6344699772835,
+     "formula": "=-Detail!E28*Drivers!E14"
+    },
+    {
+     "cell": "F34",
+     "value": -3511.3580173409878,
+     "formula": "=-Detail!F28*Drivers!F14"
+    },
+    {
+     "cell": "G34",
+     "value": -3836.9458550715794,
+     "formula": "=-Detail!G28*Drivers!G14"
+    },
+    {
+     "cell": "H34",
+     "value": -4152.6226551063455,
+     "formula": "=-Detail!H28*Drivers!H14"
+    }
+   ],
+   [
+    {
+     "cell": "A35",
+     "value": "Net Cash from Financing (CFF)"
+    },
+    {
+     "cell": "B35",
+     "value": -3752.58,
+     "formula": "=B28+B29+B30+B31+B32+B33+B34"
+    },
+    {
+     "cell": "C35",
+     "value": -2376.51,
+     "formula": "=C28+C29+C30+C31+C32+C33+C34"
+    },
+    {
+     "cell": "D35",
+     "value": -3549.8124724856957,
+     "formula": "=D28+D29+D30+D31+D32+D33+D34"
+    },
+    {
+     "cell": "E35",
+     "value": -3962.9353138982233,
+     "formula": "=E28+E29+E30+E31+E32+E33+E34"
+    },
+    {
+     "cell": "F35",
+     "value": -4316.231430945208,
+     "formula": "=F28+F29+F30+F31+F32+F33+F34"
+    },
+    {
+     "cell": "G35",
+     "value": -4667.105963364137,
+     "formula": "=G28+G29+G30+G31+G32+G33+G34"
+    },
+    {
+     "cell": "H35",
+     "value": -5008.499916770845,
+     "formula": "=H28+H29+H30+H31+H32+H33+H34"
+    }
+   ],
+   [
+    {
+     "cell": "A36",
+     "value": "Change in Cash and Cash Equivalents"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A37",
+     "value": "Net Change in Cash (CFO + CFI + CFF)"
+    },
+    {
+     "cell": "B37",
+     "value": -202.73999999999342,
+     "formula": "=B18+B26+B35"
+    },
+    {
+     "cell": "C37",
+     "value": 3377.600000000002,
+     "formula": "=C18+C26+C35"
+    },
+    {
+     "cell": "D37",
+     "value": 292.0868749657634,
+     "formula": "=D18+D26+D35"
+    },
+    {
+     "cell": "E37",
+     "value": 750.2776555768287,
+     "formula": "=E18+E26+E35"
+    },
+    {
+     "cell": "F37",
+     "value": 974.1462338162219,
+     "formula": "=F18+F26+F35"
+    },
+    {
+     "cell": "G37",
+     "value": 1210.720727901028,
+     "formula": "=G18+G26+G35"
+    },
+    {
+     "cell": "H37",
+     "value": 1396.996474421734,
+     "formula": "=H18+H26+H35"
+    }
+   ],
+   [
+    {
+     "cell": "A38",
+     "value": "Opening cash including liquid funds"
+    },
+    {
+     "cell": "B38",
+     "value": 3626.95
+    },
+    {
+     "cell": "C38",
+     "value": 3357.4200000000064,
+     "formula": "=B40"
+    },
+    {
+     "cell": "D38",
+     "value": 6740.860000000009,
+     "formula": "=C40"
+    },
+    {
+     "cell": "E38",
+     "value": 7032.946874965772,
+     "formula": "=D40"
+    },
+    {
+     "cell": "F38",
+     "value": 7783.2245305426,
+     "formula": "=E40"
+    },
+    {
+     "cell": "G38",
+     "value": 8757.370764358822,
+     "formula": "=F40"
+    },
+    {
+     "cell": "H38",
+     "value": 9968.09149225985,
+     "formula": "=G40"
+    }
+   ],
+   [
+    {
+     "cell": "A39",
+     "value": "Exchange rate impact"
+    },
+    {
+     "cell": "B39",
+     "value": -66.79
+    },
+    {
+     "cell": "C39",
+     "value": 5.84
+    },
+    {
+     "cell": "D39",
+     "value": 0
+    },
+    {
+     "cell": "E39",
+     "value": 0
+    },
+    {
+     "cell": "F39",
+     "value": 0
+    },
+    {
+     "cell": "G39",
+     "value": 0
+    },
+    {
+     "cell": "H39",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A40",
+     "value": "Closing Cash and Cash Equivalents"
+    },
+    {
+     "cell": "B40",
+     "value": 3357.4200000000064,
+     "formula": "=B37+B38+B39"
+    },
+    {
+     "cell": "C40",
+     "value": 6740.860000000009,
+     "formula": "=C37+C38+C39"
+    },
+    {
+     "cell": "D40",
+     "value": 7032.946874965772,
+     "formula": "=D37+D38+D39"
+    },
+    {
+     "cell": "E40",
+     "value": 7783.2245305426,
+     "formula": "=E37+E38+E39"
+    },
+    {
+     "cell": "F40",
+     "value": 8757.370764358822,
+     "formula": "=F37+F38+F39"
+    },
+    {
+     "cell": "G40",
+     "value": 9968.09149225985,
+     "formula": "=G37+G38+G39"
+    },
+    {
+     "cell": "H40",
+     "value": 11365.087966681584,
+     "formula": "=H37+H38+H39"
+    }
+   ],
+   [
+    {
+     "cell": "A41",
+     "value": "Reconciliation to Balance Sheet"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A42",
+     "value": "Included liquid mutual funds"
+    },
+    {
+     "cell": "B42",
+     "value": 3030.34
+    },
+    {
+     "cell": "C42",
+     "value": 6273.64
+    },
+    {
+     "cell": "D42",
+     "value": 6470.158693059771,
+     "formula": "=MAX(0,D40+D43-Drivers!D34*Detail!D6)"
+    },
+    {
+     "cell": "E42",
+     "value": 7151.28051226506,
+     "formula": "=MAX(0,E40+E43-Drivers!E34*Detail!E6)"
+    },
+    {
+     "cell": "F42",
+     "value": 8054.234654527692,
+     "formula": "=MAX(0,F40+F43-Drivers!F34*Detail!F6)"
+    },
+    {
+     "cell": "G42",
+     "value": 9192.255693642228,
+     "formula": "=MAX(0,G40+G43-Drivers!G34*Detail!G6)"
+    },
+    {
+     "cell": "H42",
+     "value": 10515.64373316764,
+     "formula": "=MAX(0,H40+H43-Drivers!H34*Detail!H6)"
+    }
+   ],
+   [
+    {
+     "cell": "A43",
+     "value": "Overdraft deducted from cash"
+    },
+    {
+     "cell": "B43",
+     "value": 118.2
+    },
+    {
+     "cell": "C43",
+     "value": 205.61
+    },
+    {
+     "cell": "D43",
+     "value": 205.61,
+     "formula": "=C43"
+    },
+    {
+     "cell": "E43",
+     "value": 205.61,
+     "formula": "=D43"
+    },
+    {
+     "cell": "F43",
+     "value": 205.61,
+     "formula": "=E43"
+    },
+    {
+     "cell": "G43",
+     "value": 205.61,
+     "formula": "=F43"
+    },
+    {
+     "cell": "H43",
+     "value": 205.61,
+     "formula": "=G43"
+    }
+   ],
+   [
+    {
+     "cell": "A44",
+     "value": "Cash reconciliation difference"
+    },
+    {
+     "cell": "B44",
+     "value": 6.30961949354969e-12,
+     "formula": "=B40-B42+B43-Balance!B23"
+    },
+    {
+     "cell": "C44",
+     "value": 8.412825991399586e-12,
+     "formula": "=C40-C42+C43-Balance!C23"
+    },
+    {
+     "cell": "D44",
+     "value": 0,
+     "formula": "=D40-D42+D43-Balance!D23"
+    },
+    {
+     "cell": "E44",
+     "value": 0,
+     "formula": "=E40-E42+E43-Balance!E23"
+    },
+    {
+     "cell": "F44",
+     "value": 0,
+     "formula": "=F40-F42+F43-Balance!F23"
+    },
+    {
+     "cell": "G44",
+     "value": 0,
+     "formula": "=G40-G42+G43-Balance!G23"
+    },
+    {
+     "cell": "H44",
+     "value": 0,
+     "formula": "=H40-H42+H43-Balance!H23"
+    }
+   ],
+   [
+    {
+     "cell": "A45",
+     "value": "Supplementary Cash Flow Measure"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A46",
+     "value": "Free cash flow before lease payments"
+    },
+    {
+     "cell": "B46",
+     "value": 2618.6400000000067,
+     "formula": "=B18+B20"
+    },
+    {
+     "cell": "C46",
+     "value": 5621.160000000002,
+     "formula": "=C18+C20"
+    },
+    {
+     "cell": "D46",
+     "value": 3346.5315172933592,
+     "formula": "=D18+D20"
+    },
+    {
+     "cell": "E46",
+     "value": 4191.775485854434,
+     "formula": "=E18+E20"
+    },
+    {
+     "cell": "F46",
+     "value": 4719.6233989728225,
+     "formula": "=F18+F20"
+    },
+    {
+     "cell": "G46",
+     "value": 5246.3122706448285,
+     "formula": "=G18+G20"
+    },
+    {
+     "cell": "H46",
+     "value": 5701.242430497012,
+     "formula": "=H18+H20"
+    }
+   ]
+  ]
+ },
+ {
+  "title": "Forecast drivers",
+  "sheet": "Drivers",
+  "rows": [
+   [
+    {
+     "cell": "A2",
+     "value": "Year ended 31 March"
+    },
+    {
+     "cell": "B2",
+     "value": "FY25A"
+    },
+    {
+     "cell": "C2",
+     "value": "FY26A"
+    },
+    {
+     "cell": "D2",
+     "value": "FY27E"
+    },
+    {
+     "cell": "E2",
+     "value": "FY28E"
+    },
+    {
+     "cell": "F2",
+     "value": "FY29E"
+    },
+    {
+     "cell": "G2",
+     "value": "FY30E"
+    },
+    {
+     "cell": "H2",
+     "value": "FY31E"
+    }
+   ],
+   [
+    {
+     "cell": "A3",
+     "value": "01    Operating and funding assumptions"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A4",
+     "value": "Sales growth  /  FY27 input covers H2 only"
+    },
+    null,
+    {
+     "cell": "C4",
+     "value": 0.05086225669697275,
+     "unit": "%",
+     "formula": "=Detail!C4/Detail!B4-1"
+    },
+    {
+     "cell": "D4",
+     "value": 0.1,
+     "unit": "%"
+    },
+    {
+     "cell": "E4",
+     "value": 0.09,
+     "unit": "%"
+    },
+    {
+     "cell": "F4",
+     "value": 0.085,
+     "unit": "%"
+    },
+    {
+     "cell": "G4",
+     "value": 0.08,
+     "unit": "%"
+    },
+    {
+     "cell": "H4",
+     "value": 0.075,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "Other operating revenue / sales"
+    },
+    {
+     "cell": "B5",
+     "value": 0.003203208771335986,
+     "unit": "%",
+     "formula": "=Detail!B5/Detail!B4"
+    },
+    {
+     "cell": "C5",
+     "value": 0.0018912405744168112,
+     "unit": "%",
+     "formula": "=Detail!C5/Detail!C4"
+    },
+    {
+     "cell": "D5",
+     "value": 0.002,
+     "unit": "%"
+    },
+    {
+     "cell": "E5",
+     "value": 0.002,
+     "unit": "%"
+    },
+    {
+     "cell": "F5",
+     "value": 0.002,
+     "unit": "%"
+    },
+    {
+     "cell": "G5",
+     "value": 0.002,
+     "unit": "%"
+    },
+    {
+     "cell": "H5",
+     "value": 0.002,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Other income excl. interest & dividends / ops"
+    },
+    {
+     "cell": "B6",
+     "value": 0.010975466604061509,
+     "unit": "%",
+     "formula": "=(Detail!B7+Cash!B9)/Detail!B6"
+    },
+    {
+     "cell": "C6",
+     "value": 0.015196352021187324,
+     "unit": "%",
+     "formula": "=(Detail!C7+Cash!C9)/Detail!C6"
+    },
+    {
+     "cell": "D6",
+     "value": 0.009,
+     "unit": "%"
+    },
+    {
+     "cell": "E6",
+     "value": 0.009,
+     "unit": "%"
+    },
+    {
+     "cell": "F6",
+     "value": 0.009,
+     "unit": "%"
+    },
+    {
+     "cell": "G6",
+     "value": 0.009,
+     "unit": "%"
+    },
+    {
+     "cell": "H6",
+     "value": 0.009,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "Direct costs / operating revenue"
+    },
+    {
+     "cell": "B7",
+     "value": 0.5755913031526926,
+     "unit": "%",
+     "formula": "=Detail!B33/Detail!B6"
+    },
+    {
+     "cell": "C7",
+     "value": 0.5621076486487854,
+     "unit": "%",
+     "formula": "=Detail!C33/Detail!C6"
+    },
+    {
+     "cell": "D7",
+     "value": 0.574,
+     "unit": "%"
+    },
+    {
+     "cell": "E7",
+     "value": 0.57,
+     "unit": "%"
+    },
+    {
+     "cell": "F7",
+     "value": 0.568,
+     "unit": "%"
+    },
+    {
+     "cell": "G7",
+     "value": 0.567,
+     "unit": "%"
+    },
+    {
+     "cell": "H7",
+     "value": 0.567,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Stock purchases / operating revenue"
+    },
+    {
+     "cell": "B8",
+     "value": 0.11581737776805143,
+     "unit": "%",
+     "formula": "=Detail!B11/Detail!B6"
+    },
+    {
+     "cell": "C8",
+     "value": 0.1128063705859507,
+     "unit": "%",
+     "formula": "=Detail!C11/Detail!C6"
+    },
+    {
+     "cell": "D8",
+     "value": 0.113,
+     "unit": "%"
+    },
+    {
+     "cell": "E8",
+     "value": 0.113,
+     "unit": "%"
+    },
+    {
+     "cell": "F8",
+     "value": 0.113,
+     "unit": "%"
+    },
+    {
+     "cell": "G8",
+     "value": 0.113,
+     "unit": "%"
+    },
+    {
+     "cell": "H8",
+     "value": 0.113,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A9",
+     "value": "Employee costs / operating revenue"
+    },
+    {
+     "cell": "B9",
+     "value": 0.0766017551072654,
+     "unit": "%",
+     "formula": "=Detail!B13/Detail!B6"
+    },
+    {
+     "cell": "C9",
+     "value": 0.07867654539149281,
+     "unit": "%",
+     "formula": "=Detail!C13/Detail!C6"
+    },
+    {
+     "cell": "D9",
+     "value": 0.076,
+     "unit": "%"
+    },
+    {
+     "cell": "E9",
+     "value": 0.076,
+     "unit": "%"
+    },
+    {
+     "cell": "F9",
+     "value": 0.076,
+     "unit": "%"
+    },
+    {
+     "cell": "G9",
+     "value": 0.076,
+     "unit": "%"
+    },
+    {
+     "cell": "H9",
+     "value": 0.076,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A10",
+     "value": "Other expenses / operating revenue"
+    },
+    {
+     "cell": "B10",
+     "value": 0.17066197285287804,
+     "unit": "%",
+     "formula": "=Detail!B16/Detail!B6"
+    },
+    {
+     "cell": "C10",
+     "value": 0.17104116116608972,
+     "unit": "%",
+     "formula": "=Detail!C16/Detail!C6"
+    },
+    {
+     "cell": "D10",
+     "value": 0.174,
+     "unit": "%"
+    },
+    {
+     "cell": "E10",
+     "value": 0.174,
+     "unit": "%"
+    },
+    {
+     "cell": "F10",
+     "value": 0.174,
+     "unit": "%"
+    },
+    {
+     "cell": "G10",
+     "value": 0.174,
+     "unit": "%"
+    },
+    {
+     "cell": "H10",
+     "value": 0.174,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A11",
+     "value": "Associate income / operating revenue"
+    },
+    {
+     "cell": "B11",
+     "value": 0.004150049460826848,
+     "unit": "%",
+     "formula": "=Detail!B19/Detail!B6"
+    },
+    {
+     "cell": "C11",
+     "value": 0.004653556110493785,
+     "unit": "%",
+     "formula": "=Detail!C19/Detail!C6"
+    },
+    {
+     "cell": "D11",
+     "value": 0.0045,
+     "unit": "%"
+    },
+    {
+     "cell": "E11",
+     "value": 0.0045,
+     "unit": "%"
+    },
+    {
+     "cell": "F11",
+     "value": 0.0045,
+     "unit": "%"
+    },
+    {
+     "cell": "G11",
+     "value": 0.0045,
+     "unit": "%"
+    },
+    {
+     "cell": "H11",
+     "value": 0.0045,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Effective tax rate"
+    },
+    {
+     "cell": "B12",
+     "value": 0.27304348166887743,
+     "unit": "%",
+     "formula": "=Detail!B25/Detail!B22"
+    },
+    {
+     "cell": "C12",
+     "value": 0.26797136308516417,
+     "unit": "%",
+     "formula": "=Detail!C25/Detail!C22"
+    },
+    {
+     "cell": "D12",
+     "value": 0.267,
+     "unit": "%"
+    },
+    {
+     "cell": "E12",
+     "value": 0.267,
+     "unit": "%"
+    },
+    {
+     "cell": "F12",
+     "value": 0.267,
+     "unit": "%"
+    },
+    {
+     "cell": "G12",
+     "value": 0.267,
+     "unit": "%"
+    },
+    {
+     "cell": "H12",
+     "value": 0.267,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A13",
+     "value": "NCI share of consolidated profit"
+    },
+    {
+     "cell": "B13",
+     "value": 0.011451029864868128,
+     "unit": "%",
+     "formula": "=Detail!B27/Detail!B26"
+    },
+    {
+     "cell": "C13",
+     "value": 0.015778132245960457,
+     "unit": "%",
+     "formula": "=Detail!C27/Detail!C26"
+    },
+    {
+     "cell": "D13",
+     "value": 0.016,
+     "unit": "%"
+    },
+    {
+     "cell": "E13",
+     "value": 0.016,
+     "unit": "%"
+    },
+    {
+     "cell": "F13",
+     "value": 0.016,
+     "unit": "%"
+    },
+    {
+     "cell": "G13",
+     "value": 0.016,
+     "unit": "%"
+    },
+    {
+     "cell": "H13",
+     "value": 0.016,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A14",
+     "value": "Cash dividends / owners’ earnings"
+    },
+    {
+     "cell": "B14",
+     "value": 0.8562893519086603,
+     "unit": "%",
+     "formula": "=-Cash!B34/Detail!B28"
+    },
+    {
+     "cell": "C14",
+     "value": 0.5607361254002564,
+     "unit": "%",
+     "formula": "=-Cash!C34/Detail!C28"
+    },
+    {
+     "cell": "D14",
+     "value": 0.6,
+     "unit": "%"
+    },
+    {
+     "cell": "E14",
+     "value": 0.6,
+     "unit": "%"
+    },
+    {
+     "cell": "F14",
+     "value": 0.6,
+     "unit": "%"
+    },
+    {
+     "cell": "G14",
+     "value": 0.6,
+     "unit": "%"
+    },
+    {
+     "cell": "H14",
+     "value": 0.6,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A15",
+     "value": "Inventory days  /  closing basis"
+    },
+    {
+     "cell": "B15",
+     "value": 125.66925585346833,
+     "formula": "=Balance!B20/Detail!B33*365"
+    },
+    {
+     "cell": "C15",
+     "value": 104.81301414174139,
+     "formula": "=Balance!C20/Detail!C33*365"
+    },
+    {
+     "cell": "D15",
+     "value": 106
+    },
+    {
+     "cell": "E15",
+     "value": 106
+    },
+    {
+     "cell": "F15",
+     "value": 106
+    },
+    {
+     "cell": "G15",
+     "value": 106
+    },
+    {
+     "cell": "H15",
+     "value": 106
+    }
+   ],
+   [
+    {
+     "cell": "A16",
+     "value": "Receivables days  /  closing basis"
+    },
+    {
+     "cell": "B16",
+     "value": 46.43720569038406,
+     "formula": "=Balance!B22/Detail!B6*365"
+    },
+    {
+     "cell": "C16",
+     "value": 45.76714402220802,
+     "formula": "=Balance!C22/Detail!C6*365"
+    },
+    {
+     "cell": "D16",
+     "value": 46
+    },
+    {
+     "cell": "E16",
+     "value": 46
+    },
+    {
+     "cell": "F16",
+     "value": 46
+    },
+    {
+     "cell": "G16",
+     "value": 46
+    },
+    {
+     "cell": "H16",
+     "value": 46
+    }
+   ],
+   [
+    {
+     "cell": "A17",
+     "value": "Payables days  /  closing basis"
+    },
+    {
+     "cell": "B17",
+     "value": 71.96842760063907,
+     "formula": "=Balance!B48/Detail!B33*365"
+    },
+    {
+     "cell": "C17",
+     "value": 70.4942060156646,
+     "formula": "=Balance!C48/Detail!C33*365"
+    },
+    {
+     "cell": "D17",
+     "value": 71
+    },
+    {
+     "cell": "E17",
+     "value": 71
+    },
+    {
+     "cell": "F17",
+     "value": 71
+    },
+    {
+     "cell": "G17",
+     "value": 71
+    },
+    {
+     "cell": "H17",
+     "value": 71
+    }
+   ],
+   [
+    {
+     "cell": "A18",
+     "value": "Capex / operating revenue"
+    },
+    {
+     "cell": "B18",
+     "value": 0.05324545016430904,
+     "unit": "%",
+     "formula": "=-Cash!B20/Detail!B6"
+    },
+    {
+     "cell": "C18",
+     "value": 0.04122748888952588,
+     "unit": "%",
+     "formula": "=-Cash!C20/Detail!C6"
+    },
+    {
+     "cell": "D18",
+     "value": 0.042,
+     "unit": "%"
+    },
+    {
+     "cell": "E18",
+     "value": 0.04,
+     "unit": "%"
+    },
+    {
+     "cell": "F18",
+     "value": 0.038,
+     "unit": "%"
+    },
+    {
+     "cell": "G18",
+     "value": 0.036,
+     "unit": "%"
+    },
+    {
+     "cell": "H18",
+     "value": 0.035,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A19",
+     "value": "D&A / opening depreciable assets"
+    },
+    null,
+    {
+     "cell": "C19",
+     "value": 0.13653100043108618,
+     "unit": "%",
+     "formula": "=Detail!C15/(Balance!B6+Balance!B7+Balance!B10)"
+    },
+    {
+     "cell": "D19",
+     "value": 0.129,
+     "unit": "%"
+    },
+    {
+     "cell": "E19",
+     "value": 0.129,
+     "unit": "%"
+    },
+    {
+     "cell": "F19",
+     "value": 0.129,
+     "unit": "%"
+    },
+    {
+     "cell": "G19",
+     "value": 0.129,
+     "unit": "%"
+    },
+    {
+     "cell": "H19",
+     "value": 0.129,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A20",
+     "value": "Net long-term borrowing"
+    },
+    {
+     "cell": "B20",
+     "value": 198.68,
+     "formula": "=Cash!B28"
+    },
+    {
+     "cell": "C20",
+     "value": 960.98,
+     "formula": "=Cash!C28"
+    },
+    {
+     "cell": "D20",
+     "value": -100
+    },
+    {
+     "cell": "E20",
+     "value": -150
+    },
+    {
+     "cell": "F20",
+     "value": -150
+    },
+    {
+     "cell": "G20",
+     "value": -150
+    },
+    {
+     "cell": "H20",
+     "value": -150
+    }
+   ],
+   [
+    {
+     "cell": "A21",
+     "value": "Net short-term borrowing"
+    },
+    {
+     "cell": "B21",
+     "value": -406.41,
+     "formula": "=Cash!B29"
+    },
+    {
+     "cell": "C21",
+     "value": 285.44,
+     "formula": "=Cash!C29"
+    },
+    {
+     "cell": "D21",
+     "value": 0
+    },
+    {
+     "cell": "E21",
+     "value": 0
+    },
+    {
+     "cell": "F21",
+     "value": 0
+    },
+    {
+     "cell": "G21",
+     "value": 0
+    },
+    {
+     "cell": "H21",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A22",
+     "value": "Cost of opening debt including leases"
+    },
+    null,
+    {
+     "cell": "C22",
+     "value": 0.08532107287723388,
+     "unit": "%",
+     "formula": "=Detail!C14/(Balance!B38+Balance!B39+Balance!B46+Balance!B47)"
+    },
+    {
+     "cell": "D22",
+     "value": 0.061,
+     "unit": "%"
+    },
+    {
+     "cell": "E22",
+     "value": 0.061,
+     "unit": "%"
+    },
+    {
+     "cell": "F22",
+     "value": 0.061,
+     "unit": "%"
+    },
+    {
+     "cell": "G22",
+     "value": 0.061,
+     "unit": "%"
+    },
+    {
+     "cell": "H22",
+     "value": 0.061,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A23",
+     "value": "Yield on opening investments¹ and bank cash"
+    },
+    null,
+    {
+     "cell": "C23",
+     "value": 0.04545883474797241,
+     "unit": "%",
+     "formula": "=-Cash!C9/(Balance!B21+Balance!B23+Balance!B24)"
+    },
+    {
+     "cell": "D23",
+     "value": 0.05,
+     "unit": "%"
+    },
+    {
+     "cell": "E23",
+     "value": 0.05,
+     "unit": "%"
+    },
+    {
+     "cell": "F23",
+     "value": 0.05,
+     "unit": "%"
+    },
+    {
+     "cell": "G23",
+     "value": 0.05,
+     "unit": "%"
+    },
+    {
+     "cell": "H23",
+     "value": 0.05,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A24",
+     "value": "Associate dividend payout"
+    },
+    {
+     "cell": "B24",
+     "value": 0.8208371828583612,
+     "unit": "%",
+     "formula": "=Cash!B25/Detail!B19"
+    },
+    {
+     "cell": "C24",
+     "value": 0.6975058880367172,
+     "unit": "%",
+     "formula": "=Cash!C25/Detail!C19"
+    },
+    {
+     "cell": "D24",
+     "value": 0.7,
+     "unit": "%"
+    },
+    {
+     "cell": "E24",
+     "value": 0.7,
+     "unit": "%"
+    },
+    {
+     "cell": "F24",
+     "value": 0.7,
+     "unit": "%"
+    },
+    {
+     "cell": "G24",
+     "value": 0.7,
+     "unit": "%"
+    },
+    {
+     "cell": "H24",
+     "value": 0.7,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A25",
+     "value": "Lease principal / operating revenue"
+    },
+    {
+     "cell": "B25",
+     "value": 0.009574223978207742,
+     "unit": "%",
+     "formula": "=-Cash!B32/Detail!B6"
+    },
+    {
+     "cell": "C25",
+     "value": 0.009548796999961216,
+     "unit": "%",
+     "formula": "=-Cash!C32/Detail!C6"
+    },
+    {
+     "cell": "D25",
+     "value": 0.009,
+     "unit": "%"
+    },
+    {
+     "cell": "E25",
+     "value": 0.009,
+     "unit": "%"
+    },
+    {
+     "cell": "F25",
+     "value": 0.009,
+     "unit": "%"
+    },
+    {
+     "cell": "G25",
+     "value": 0.009,
+     "unit": "%"
+    },
+    {
+     "cell": "H25",
+     "value": 0.009,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A26",
+     "value": "Other current assets / operating revenue"
+    },
+    {
+     "cell": "B26",
+     "value": 0.02281952077561183,
+     "unit": "%",
+     "formula": "=Balance!B26/Detail!B6"
+    },
+    {
+     "cell": "C26",
+     "value": 0.022384225965151303,
+     "unit": "%",
+     "formula": "=Balance!C26/Detail!C6"
+    },
+    {
+     "cell": "D26",
+     "value": 0.022,
+     "unit": "%"
+    },
+    {
+     "cell": "E26",
+     "value": 0.022,
+     "unit": "%"
+    },
+    {
+     "cell": "F26",
+     "value": 0.022,
+     "unit": "%"
+    },
+    {
+     "cell": "G26",
+     "value": 0.022,
+     "unit": "%"
+    },
+    {
+     "cell": "H26",
+     "value": 0.022,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A27",
+     "value": "Other current financial liabilities / revenue"
+    },
+    {
+     "cell": "B27",
+     "value": 0.0808727284739226,
+     "unit": "%",
+     "formula": "=Balance!B49/Detail!B6"
+    },
+    {
+     "cell": "C27",
+     "value": 0.08556540467868008,
+     "unit": "%",
+     "formula": "=Balance!C49/Detail!C6"
+    },
+    {
+     "cell": "D27",
+     "value": 0.085,
+     "unit": "%"
+    },
+    {
+     "cell": "E27",
+     "value": 0.085,
+     "unit": "%"
+    },
+    {
+     "cell": "F27",
+     "value": 0.085,
+     "unit": "%"
+    },
+    {
+     "cell": "G27",
+     "value": 0.085,
+     "unit": "%"
+    },
+    {
+     "cell": "H27",
+     "value": 0.085,
+     "unit": "%"
+    }
+   ],
+   [
+    {
+     "cell": "A28",
+     "value": "02    Half-year bridge    /    C and D contain reported H1 figures"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A29",
+     "value": "First-half sales"
+    },
+    null,
+    {
+     "cell": "C29",
+     "value": 17438.2
+    },
+    {
+     "cell": "D29",
+     "value": 20475.3
+    },
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A30",
+     "value": "First-half operating EBITDA"
+    },
+    null,
+    {
+     "cell": "C30",
+     "value": 3128.3
+    },
+    {
+     "cell": "D30",
+     "value": 3725.8
+    },
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A31",
+     "value": "Second-half sales"
+    },
+    null,
+    {
+     "cell": "C31",
+     "value": 18078.170000000002,
+     "formula": "=Detail!C4-C29"
+    },
+    {
+     "cell": "D31",
+     "value": 19885.987000000005,
+     "formula": "=Detail!D4-D29"
+    },
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A32",
+     "value": "Second-half operating EBITDA margin"
+    },
+    null,
+    {
+     "cell": "C32",
+     "value": 0.19734408958428876,
+     "unit": "%",
+     "formula": "=(Detail!C34-C30)/C31"
+    },
+    {
+     "cell": "D32",
+     "value": 0.170572055841332,
+     "unit": "%",
+     "formula": "=(Detail!D34-D30)/D31"
+    },
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A33",
+     "value": "03    Liquidity policy    /    ¹ Current investments only"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A34",
+     "value": "Target balance sheet cash / revenue"
+    },
+    {
+     "cell": "B34",
+     "value": 0.013132926045888556,
+     "unit": "%",
+     "formula": "=Balance!B23/Detail!B6"
+    },
+    {
+     "cell": "C34",
+     "value": 0.018908461608934918,
+     "unit": "%",
+     "formula": "=Balance!C23/Detail!C6"
+    },
+    {
+     "cell": "D34",
+     "value": 0.019,
+     "unit": "%"
+    },
+    {
+     "cell": "E34",
+     "value": 0.019,
+     "unit": "%"
+    },
+    {
+     "cell": "F34",
+     "value": 0.019,
+     "unit": "%"
+    },
+    {
+     "cell": "G34",
+     "value": 0.019,
+     "unit": "%"
+    },
+    {
+     "cell": "H34",
+     "value": 0.019,
+     "unit": "%"
+    }
+   ]
+  ]
+ },
+ {
+  "title": "Income detail",
+  "sheet": "Detail",
+  "rows": [
+   [
+    {
+     "cell": "A2",
+     "value": "Year ended 31 March"
+    },
+    {
+     "cell": "B2",
+     "value": "FY25A"
+    },
+    {
+     "cell": "C2",
+     "value": "FY26A"
+    },
+    {
+     "cell": "D2",
+     "value": "FY27E"
+    },
+    {
+     "cell": "E2",
+     "value": "FY28E"
+    },
+    {
+     "cell": "F2",
+     "value": "FY29E"
+    },
+    {
+     "cell": "G2",
+     "value": "FY30E"
+    },
+    {
+     "cell": "H2",
+     "value": "FY31E"
+    }
+   ],
+   [
+    {
+     "cell": "A3",
+     "value": "01    Revenue"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A4",
+     "value": "Net sales"
+    },
+    {
+     "cell": "B4",
+     "value": 33797.36
+    },
+    {
+     "cell": "C4",
+     "value": 35516.37
+    },
+    {
+     "cell": "D4",
+     "value": 40361.287000000004,
+     "formula": "=Drivers!D29+(C4-Drivers!C29)*(1+Drivers!D4)"
+    },
+    {
+     "cell": "E4",
+     "value": 43993.80283000001,
+     "formula": "=D4*(1+Drivers!E4)"
+    },
+    {
+     "cell": "F4",
+     "value": 47733.276070550004,
+     "formula": "=E4*(1+Drivers!F4)"
+    },
+    {
+     "cell": "G4",
+     "value": 51551.93815619401,
+     "formula": "=F4*(1+Drivers!G4)"
+    },
+    {
+     "cell": "H4",
+     "value": 55418.333517908555,
+     "formula": "=G4*(1+Drivers!H4)"
+    }
+   ],
+   [
+    {
+     "cell": "A5",
+     "value": "Other operating revenue"
+    },
+    {
+     "cell": "B5",
+     "value": 108.26
+    },
+    {
+     "cell": "C5",
+     "value": 67.17
+    },
+    {
+     "cell": "D5",
+     "value": 80.72257400000001,
+     "formula": "=D4*Drivers!D5"
+    },
+    {
+     "cell": "E5",
+     "value": 87.98760566000001,
+     "formula": "=E4*Drivers!E5"
+    },
+    {
+     "cell": "F5",
+     "value": 95.46655214110001,
+     "formula": "=F4*Drivers!F5"
+    },
+    {
+     "cell": "G5",
+     "value": 103.10387631238802,
+     "formula": "=G4*Drivers!G5"
+    },
+    {
+     "cell": "H5",
+     "value": 110.83666703581711,
+     "formula": "=H4*Drivers!H5"
+    }
+   ],
+   [
+    {
+     "cell": "A6",
+     "value": "Revenue from operations"
+    },
+    {
+     "cell": "B6",
+     "value": 33905.62,
+     "formula": "=B4+B5"
+    },
+    {
+     "cell": "C6",
+     "value": 35583.54,
+     "formula": "=C4+C5"
+    },
+    {
+     "cell": "D6",
+     "value": 40442.009574,
+     "formula": "=D4+D5"
+    },
+    {
+     "cell": "E6",
+     "value": 44081.790435660005,
+     "formula": "=E4+E5"
+    },
+    {
+     "cell": "F6",
+     "value": 47828.742622691105,
+     "formula": "=F4+F5"
+    },
+    {
+     "cell": "G6",
+     "value": 51655.0420325064,
+     "formula": "=G4+G5"
+    },
+    {
+     "cell": "H6",
+     "value": 55529.17018494437,
+     "formula": "=H4+H5"
+    }
+   ],
+   [
+    {
+     "cell": "A7",
+     "value": "Other income"
+    },
+    {
+     "cell": "B7",
+     "value": 572.61
+    },
+    {
+     "cell": "C7",
+     "value": 723.8
+    },
+    {
+     "cell": "D7",
+     "value": 731.953586166,
+     "formula": "=Drivers!D23*(Balance!C21+Balance!C23+Balance!C24)+Drivers!D6*D6"
+    },
+    {
+     "cell": "E7",
+     "value": 779.3159576692285,
+     "formula": "=Drivers!E23*(Balance!D21+Balance!D23+Balance!D24)+Drivers!E6*E6"
+    },
+    {
+     "cell": "F7",
+     "value": 850.5524101313499,
+     "formula": "=Drivers!F23*(Balance!E21+Balance!E23+Balance!E24)+Drivers!F6*F6"
+    },
+    {
+     "cell": "G7",
+     "value": 933.6964165104987,
+     "formula": "=Drivers!G23*(Balance!F21+Balance!F23+Balance!F24)+Drivers!G6*G6"
+    },
+    {
+     "cell": "H7",
+     "value": 1029.0996062774918,
+     "formula": "=Drivers!H23*(Balance!G21+Balance!G23+Balance!G24)+Drivers!H6*H6"
+    }
+   ],
+   [
+    {
+     "cell": "A8",
+     "value": "Total income"
+    },
+    {
+     "cell": "B8",
+     "value": 34478.23,
+     "formula": "=B6+B7"
+    },
+    {
+     "cell": "C8",
+     "value": 36307.340000000004,
+     "formula": "=C6+C7"
+    },
+    {
+     "cell": "D8",
+     "value": 41173.963160166,
+     "formula": "=D6+D7"
+    },
+    {
+     "cell": "E8",
+     "value": 44861.10639332923,
+     "formula": "=E6+E7"
+    },
+    {
+     "cell": "F8",
+     "value": 48679.295032822454,
+     "formula": "=F6+F7"
+    },
+    {
+     "cell": "G8",
+     "value": 52588.7384490169,
+     "formula": "=G6+G7"
+    },
+    {
+     "cell": "H8",
+     "value": 56558.269791221865,
+     "formula": "=H6+H7"
+    }
+   ],
+   [
+    {
+     "cell": "A9",
+     "value": "02    Expenses"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A10",
+     "value": "Materials consumed"
+    },
+    {
+     "cell": "B10",
+     "value": 15793.92
+    },
+    {
+     "cell": "C10",
+     "value": 15384.05
+    },
+    {
+     "cell": "D10",
+     "value": 18643.766413614,
+     "formula": "=D6*Drivers!D7-D11-D12"
+    },
+    {
+     "cell": "E10",
+     "value": 20145.37822909662,
+     "formula": "=E6*Drivers!E7-E11-E12"
+    },
+    {
+     "cell": "F10",
+     "value": 21762.07789332445,
+     "formula": "=F6*Drivers!F7-F11-F12"
+    },
+    {
+     "cell": "G10",
+     "value": 23451.3890827579,
+     "formula": "=G6*Drivers!G7-G11-G12"
+    },
+    {
+     "cell": "H10",
+     "value": 25210.24326396474,
+     "formula": "=H6*Drivers!H7-H11-H12"
+    }
+   ],
+   [
+    {
+     "cell": "A11",
+     "value": "Purchases of stock-in-trade"
+    },
+    {
+     "cell": "B11",
+     "value": 3926.86
+    },
+    {
+     "cell": "C11",
+     "value": 4014.05
+    },
+    {
+     "cell": "D11",
+     "value": 4569.947081862,
+     "formula": "=D6*Drivers!D8"
+    },
+    {
+     "cell": "E11",
+     "value": 4981.242319229581,
+     "formula": "=E6*Drivers!E8"
+    },
+    {
+     "cell": "F11",
+     "value": 5404.647916364095,
+     "formula": "=F6*Drivers!F8"
+    },
+    {
+     "cell": "G11",
+     "value": 5837.019749673223,
+     "formula": "=G6*Drivers!G8"
+    },
+    {
+     "cell": "H11",
+     "value": 6274.796230898714,
+     "formula": "=H6*Drivers!H8"
+    }
+   ],
+   [
+    {
+     "cell": "A12",
+     "value": "Change in finished goods, WIP and stock"
+    },
+    {
+     "cell": "B12",
+     "value": -205
+    },
+    {
+     "cell": "C12",
+     "value": 603.68
+    },
+    {
+     "cell": "D12",
+     "value": 0
+    },
+    {
+     "cell": "E12",
+     "value": 0
+    },
+    {
+     "cell": "F12",
+     "value": 0
+    },
+    {
+     "cell": "G12",
+     "value": 0
+    },
+    {
+     "cell": "H12",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A13",
+     "value": "Employee benefits"
+    },
+    {
+     "cell": "B13",
+     "value": 2597.23
+    },
+    {
+     "cell": "C13",
+     "value": 2799.59
+    },
+    {
+     "cell": "D13",
+     "value": 3073.592727624,
+     "formula": "=D6*Drivers!D9"
+    },
+    {
+     "cell": "E13",
+     "value": 3350.2160731101603,
+     "formula": "=E6*Drivers!E9"
+    },
+    {
+     "cell": "F13",
+     "value": 3634.984439324524,
+     "formula": "=F6*Drivers!F9"
+    },
+    {
+     "cell": "G13",
+     "value": 3925.7831944704863,
+     "formula": "=G6*Drivers!G9"
+    },
+    {
+     "cell": "H13",
+     "value": 4220.216934055772,
+     "formula": "=H6*Drivers!H9"
+    }
+   ],
+   [
+    {
+     "cell": "A14",
+     "value": "Finance costs"
+    },
+    {
+     "cell": "B14",
+     "value": 227.02
+    },
+    {
+     "cell": "C14",
+     "value": 195.41
+    },
+    {
+     "cell": "D14",
+     "value": 239.66473,
+     "formula": "=Drivers!D22*(Balance!C38+Balance!C39+Balance!C46+Balance!C47)"
+    },
+    {
+     "cell": "E14",
+     "value": 233.56473,
+     "formula": "=Drivers!E22*(Balance!D38+Balance!D39+Balance!D46+Balance!D47)"
+    },
+    {
+     "cell": "F14",
+     "value": 224.41473,
+     "formula": "=Drivers!F22*(Balance!E38+Balance!E39+Balance!E46+Balance!E47)"
+    },
+    {
+     "cell": "G14",
+     "value": 215.26473,
+     "formula": "=Drivers!G22*(Balance!F38+Balance!F39+Balance!F46+Balance!F47)"
+    },
+    {
+     "cell": "H14",
+     "value": 206.11472999999998,
+     "formula": "=Drivers!H22*(Balance!G38+Balance!G39+Balance!G46+Balance!G47)"
+    }
+   ],
+   [
+    {
+     "cell": "A15",
+     "value": "Depreciation and amortisation"
+    },
+    {
+     "cell": "B15",
+     "value": 1026.34
+    },
+    {
+     "cell": "C15",
+     "value": 1228.85
+    },
+    {
+     "cell": "D15",
+     "value": 1215.3348,
+     "formula": "=Drivers!D19*(Balance!C6+Balance!C7+Balance!C10)"
+    },
+    {
+     "cell": "E15",
+     "value": 1324.6245917873462,
+     "formula": "=Drivers!E19*(Balance!D6+Balance!D7+Balance!D10)"
+    },
+    {
+     "cell": "F15",
+     "value": 1432.3890167905856,
+     "formula": "=Drivers!F19*(Balance!E6+Balance!E7+Balance!E10)"
+    },
+    {
+     "cell": "G15",
+     "value": 1537.5965001459763,
+     "formula": "=Drivers!G19*(Balance!F6+Balance!F7+Balance!F10)"
+    },
+    {
+     "cell": "H15",
+     "value": 1639.104070625845,
+     "formula": "=Drivers!H19*(Balance!G6+Balance!G7+Balance!G10)"
+    }
+   ],
+   [
+    {
+     "cell": "A16",
+     "value": "Other expenses"
+    },
+    {
+     "cell": "B16",
+     "value": 5786.4
+    },
+    {
+     "cell": "C16",
+     "value": 6086.25
+    },
+    {
+     "cell": "D16",
+     "value": 7036.909665876,
+     "formula": "=D6*Drivers!D10"
+    },
+    {
+     "cell": "E16",
+     "value": 7670.23153580484,
+     "formula": "=E6*Drivers!E10"
+    },
+    {
+     "cell": "F16",
+     "value": 8322.201216348252,
+     "formula": "=F6*Drivers!F10"
+    },
+    {
+     "cell": "G16",
+     "value": 8987.977313656113,
+     "formula": "=G6*Drivers!G10"
+    },
+    {
+     "cell": "H16",
+     "value": 9662.07561218032,
+     "formula": "=H6*Drivers!H10"
+    }
+   ],
+   [
+    {
+     "cell": "A17",
+     "value": "Total expenses"
+    },
+    {
+     "cell": "B17",
+     "value": 29152.769999999997,
+     "formula": "=B10+B11+B12+B13+B14+B15+B16"
+    },
+    {
+     "cell": "C17",
+     "value": 30311.879999999997,
+     "formula": "=C10+C11+C12+C13+C14+C15+C16"
+    },
+    {
+     "cell": "D17",
+     "value": 34779.215418976004,
+     "formula": "=D10+D11+D12+D13+D14+D15+D16"
+    },
+    {
+     "cell": "E17",
+     "value": 37705.25747902854,
+     "formula": "=E10+E11+E12+E13+E14+E15+E16"
+    },
+    {
+     "cell": "F17",
+     "value": 40780.71521215191,
+     "formula": "=F10+F11+F12+F13+F14+F15+F16"
+    },
+    {
+     "cell": "G17",
+     "value": 43955.030570703704,
+     "formula": "=G10+G11+G12+G13+G14+G15+G16"
+    },
+    {
+     "cell": "H17",
+     "value": 47212.550841725395,
+     "formula": "=H10+H11+H12+H13+H14+H15+H16"
+    }
+   ],
+   [
+    {
+     "cell": "A18",
+     "value": "Profit before associates, exceptions and tax"
+    },
+    {
+     "cell": "B18",
+     "value": 5325.460000000006,
+     "formula": "=B8-B17"
+    },
+    {
+     "cell": "C18",
+     "value": 5995.460000000006,
+     "formula": "=C8-C17"
+    },
+    {
+     "cell": "D18",
+     "value": 6394.747741189996,
+     "formula": "=D8-D17"
+    },
+    {
+     "cell": "E18",
+     "value": 7155.848914300688,
+     "formula": "=E8-E17"
+    },
+    {
+     "cell": "F18",
+     "value": 7898.579820670544,
+     "formula": "=F8-F17"
+    },
+    {
+     "cell": "G18",
+     "value": 8633.707878313195,
+     "formula": "=G8-G17"
+    },
+    {
+     "cell": "H18",
+     "value": 9345.71894949647,
+     "formula": "=H8-H17"
+    }
+   ],
+   [
+    {
+     "cell": "A19",
+     "value": "Share of associates’ profit"
+    },
+    {
+     "cell": "B19",
+     "value": 140.71
+    },
+    {
+     "cell": "C19",
+     "value": 165.59
+    },
+    {
+     "cell": "D19",
+     "value": 181.989043083,
+     "formula": "=D6*Drivers!D11"
+    },
+    {
+     "cell": "E19",
+     "value": 198.36805696047,
+     "formula": "=E6*Drivers!E11"
+    },
+    {
+     "cell": "F19",
+     "value": 215.22934180210996,
+     "formula": "=F6*Drivers!F11"
+    },
+    {
+     "cell": "G19",
+     "value": 232.44768914627878,
+     "formula": "=G6*Drivers!G11"
+    },
+    {
+     "cell": "H19",
+     "value": 249.88126583224965,
+     "formula": "=H6*Drivers!H11"
+    }
+   ],
+   [
+    {
+     "cell": "A20",
+     "value": "Profit before exceptional items and tax"
+    },
+    {
+     "cell": "B20",
+     "value": 5466.170000000006,
+     "formula": "=B18+B19"
+    },
+    {
+     "cell": "C20",
+     "value": 6161.050000000007,
+     "formula": "=C18+C19"
+    },
+    {
+     "cell": "D20",
+     "value": 6576.736784272996,
+     "formula": "=D18+D19"
+    },
+    {
+     "cell": "E20",
+     "value": 7354.2169712611585,
+     "formula": "=E18+E19"
+    },
+    {
+     "cell": "F20",
+     "value": 8113.809162472654,
+     "formula": "=F18+F19"
+    },
+    {
+     "cell": "G20",
+     "value": 8866.155567459473,
+     "formula": "=G18+G19"
+    },
+    {
+     "cell": "H20",
+     "value": 9595.600215328719,
+     "formula": "=H18+H19"
+    }
+   ],
+   [
+    {
+     "cell": "A21",
+     "value": "Exceptional charges"
+    },
+    {
+     "cell": "B21",
+     "value": 363.1
+    },
+    {
+     "cell": "C21",
+     "value": 157.61
+    },
+    {
+     "cell": "D21",
+     "value": 0
+    },
+    {
+     "cell": "E21",
+     "value": 0
+    },
+    {
+     "cell": "F21",
+     "value": 0
+    },
+    {
+     "cell": "G21",
+     "value": 0
+    },
+    {
+     "cell": "H21",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A22",
+     "value": "Profit before tax"
+    },
+    {
+     "cell": "B22",
+     "value": 5103.070000000006,
+     "formula": "=B20-B21"
+    },
+    {
+     "cell": "C22",
+     "value": 6003.440000000007,
+     "formula": "=C20-C21"
+    },
+    {
+     "cell": "D22",
+     "value": 6576.736784272996,
+     "formula": "=D20-D21"
+    },
+    {
+     "cell": "E22",
+     "value": 7354.2169712611585,
+     "formula": "=E20-E21"
+    },
+    {
+     "cell": "F22",
+     "value": 8113.809162472654,
+     "formula": "=F20-F21"
+    },
+    {
+     "cell": "G22",
+     "value": 8866.155567459473,
+     "formula": "=G20-G21"
+    },
+    {
+     "cell": "H22",
+     "value": 9595.600215328719,
+     "formula": "=H20-H21"
+    }
+   ],
+   [
+    {
+     "cell": "A23",
+     "value": "Current tax"
+    },
+    {
+     "cell": "B23",
+     "value": 1375.59
+    },
+    {
+     "cell": "C23",
+     "value": 1550.07
+    },
+    {
+     "cell": "D23",
+     "value": 1755.9887214008902,
+     "formula": "=D22*Drivers!D12"
+    },
+    {
+     "cell": "E23",
+     "value": 1963.5759313267295,
+     "formula": "=E22*Drivers!E12"
+    },
+    {
+     "cell": "F23",
+     "value": 2166.3870463801986,
+     "formula": "=F22*Drivers!F12"
+    },
+    {
+     "cell": "G23",
+     "value": 2367.2635365116794,
+     "formula": "=G22*Drivers!G12"
+    },
+    {
+     "cell": "H23",
+     "value": 2562.025257492768,
+     "formula": "=H22*Drivers!H12"
+    }
+   ],
+   [
+    {
+     "cell": "A24",
+     "value": "Deferred tax"
+    },
+    {
+     "cell": "B24",
+     "value": 17.77
+    },
+    {
+     "cell": "C24",
+     "value": 58.68
+    },
+    {
+     "cell": "D24",
+     "value": 0
+    },
+    {
+     "cell": "E24",
+     "value": 0
+    },
+    {
+     "cell": "F24",
+     "value": 0
+    },
+    {
+     "cell": "G24",
+     "value": 0
+    },
+    {
+     "cell": "H24",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A25",
+     "value": "Total tax expense"
+    },
+    {
+     "cell": "B25",
+     "value": 1393.36,
+     "formula": "=B23+B24"
+    },
+    {
+     "cell": "C25",
+     "value": 1608.75,
+     "formula": "=C23+C24"
+    },
+    {
+     "cell": "D25",
+     "value": 1755.9887214008902,
+     "formula": "=D23+D24"
+    },
+    {
+     "cell": "E25",
+     "value": 1963.5759313267295,
+     "formula": "=E23+E24"
+    },
+    {
+     "cell": "F25",
+     "value": 2166.3870463801986,
+     "formula": "=F23+F24"
+    },
+    {
+     "cell": "G25",
+     "value": 2367.2635365116794,
+     "formula": "=G23+G24"
+    },
+    {
+     "cell": "H25",
+     "value": 2562.025257492768,
+     "formula": "=H23+H24"
+    }
+   ],
+   [
+    {
+     "cell": "A26",
+     "value": "Consolidated profit after tax"
+    },
+    {
+     "cell": "B26",
+     "value": 3709.7100000000046,
+     "formula": "=Income!B15"
+    },
+    {
+     "cell": "C26",
+     "value": 4394.690000000002,
+     "formula": "=Income!C15"
+    },
+    {
+     "cell": "D26",
+     "value": 4820.748062872113,
+     "formula": "=Income!D15"
+    },
+    {
+     "cell": "E26",
+     "value": 5390.641039934424,
+     "formula": "=Income!E15"
+    },
+    {
+     "cell": "F26",
+     "value": 5947.422116092459,
+     "formula": "=Income!F15"
+    },
+    {
+     "cell": "G26",
+     "value": 6498.892030947797,
+     "formula": "=Income!G15"
+    },
+    {
+     "cell": "H26",
+     "value": 7033.574957835951,
+     "formula": "=Income!H15"
+    }
+   ],
+   [
+    {
+     "cell": "A27",
+     "value": "Non-controlling interests"
+    },
+    {
+     "cell": "B27",
+     "value": 42.48
+    },
+    {
+     "cell": "C27",
+     "value": 69.34
+    },
+    {
+     "cell": "D27",
+     "value": 77.1319690059538,
+     "formula": "=D26*Drivers!D13"
+    },
+    {
+     "cell": "E27",
+     "value": 86.25025663895079,
+     "formula": "=E26*Drivers!E13"
+    },
+    {
+     "cell": "F27",
+     "value": 95.15875385747934,
+     "formula": "=F26*Drivers!F13"
+    },
+    {
+     "cell": "G27",
+     "value": 103.98227249516475,
+     "formula": "=G26*Drivers!G13"
+    },
+    {
+     "cell": "H27",
+     "value": 112.53719932537521,
+     "formula": "=H26*Drivers!H13"
+    }
+   ],
+   [
+    {
+     "cell": "A28",
+     "value": "Profit attributable to owners"
+    },
+    {
+     "cell": "B28",
+     "value": 3667.2300000000046,
+     "formula": "=Income!B17"
+    },
+    {
+     "cell": "C28",
+     "value": 4325.350000000002,
+     "formula": "=Income!C17"
+    },
+    {
+     "cell": "D28",
+     "value": 4743.61609386616,
+     "formula": "=Income!D17"
+    },
+    {
+     "cell": "E28",
+     "value": 5304.390783295473,
+     "formula": "=Income!E17"
+    },
+    {
+     "cell": "F28",
+     "value": 5852.2633622349795,
+     "formula": "=Income!F17"
+    },
+    {
+     "cell": "G28",
+     "value": 6394.909758452633,
+     "formula": "=Income!G17"
+    },
+    {
+     "cell": "H28",
+     "value": 6921.037758510576,
+     "formula": "=Income!H17"
+    }
+   ],
+   [
+    {
+     "cell": "A29",
+     "value": "Other comprehensive income, net"
+    },
+    {
+     "cell": "B29",
+     "value": 114.56
+    },
+    {
+     "cell": "C29",
+     "value": -27.36
+    },
+    {
+     "cell": "D29",
+     "value": 0
+    },
+    {
+     "cell": "E29",
+     "value": 0
+    },
+    {
+     "cell": "F29",
+     "value": 0
+    },
+    {
+     "cell": "G29",
+     "value": 0
+    },
+    {
+     "cell": "H29",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "cell": "A30",
+     "value": "Total comprehensive income"
+    },
+    {
+     "cell": "B30",
+     "value": 3824.2700000000045,
+     "formula": "=B26+B29"
+    },
+    {
+     "cell": "C30",
+     "value": 4367.330000000003,
+     "formula": "=C26+C29"
+    },
+    {
+     "cell": "D30",
+     "value": 4820.748062872113,
+     "formula": "=D26+D29"
+    },
+    {
+     "cell": "E30",
+     "value": 5390.641039934424,
+     "formula": "=E26+E29"
+    },
+    {
+     "cell": "F30",
+     "value": 5947.422116092459,
+     "formula": "=F26+F29"
+    },
+    {
+     "cell": "G30",
+     "value": 6498.892030947797,
+     "formula": "=G26+G29"
+    },
+    {
+     "cell": "H30",
+     "value": 7033.574957835951,
+     "formula": "=H26+H29"
+    }
+   ],
+   [
+    {
+     "cell": "A31",
+     "value": "Basic EPS  /  ₹"
+    },
+    {
+     "cell": "B31",
+     "value": 38.25
+    },
+    {
+     "cell": "C31",
+     "value": 45.12
+    },
+    {
+     "cell": "D31",
+     "value": 49.453879210447866,
+     "formula": "=D28/Balance!D31"
+    },
+    {
+     "cell": "E31",
+     "value": 55.30015412109542,
+     "formula": "=E28/Balance!E31"
+    },
+    {
+     "cell": "F31",
+     "value": 61.01191995657818,
+     "formula": "=F28/Balance!F31"
+    },
+    {
+     "cell": "G31",
+     "value": 66.66920098470217,
+     "formula": "=G28/Balance!G31"
+    },
+    {
+     "cell": "H31",
+     "value": 72.1542718777166,
+     "formula": "=H28/Balance!H31"
+    }
+   ],
+   [
+    {
+     "cell": "A32",
+     "value": "03    Operating performance"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    {
+     "cell": "A33",
+     "value": "Direct costs"
+    },
+    {
+     "cell": "B33",
+     "value": 19515.78,
+     "formula": "=B10+B11+B12"
+    },
+    {
+     "cell": "C33",
+     "value": 20001.78,
+     "formula": "=C10+C11+C12"
+    },
+    {
+     "cell": "D33",
+     "value": 23213.713495476,
+     "formula": "=D10+D11+D12"
+    },
+    {
+     "cell": "E33",
+     "value": 25126.620548326202,
+     "formula": "=E10+E11+E12"
+    },
+    {
+     "cell": "F33",
+     "value": 27166.725809688545,
+     "formula": "=F10+F11+F12"
+    },
+    {
+     "cell": "G33",
+     "value": 29288.408832431123,
+     "formula": "=G10+G11+G12"
+    },
+    {
+     "cell": "H33",
+     "value": 31485.039494863457,
+     "formula": "=H10+H11+H12"
+    }
+   ],
+   [
+    {
+     "cell": "A34",
+     "value": "Operating EBITDA"
+    },
+    {
+     "cell": "B34",
+     "value": 6006.210000000005,
+     "formula": "=B6-B33-B13-B16"
+    },
+    {
+     "cell": "C34",
+     "value": 6695.920000000002,
+     "formula": "=C6-C33-C13-C16"
+    },
+    {
+     "cell": "D34",
+     "value": 7117.793685024003,
+     "formula": "=D6-D33-D13-D16"
+    },
+    {
+     "cell": "E34",
+     "value": 7934.722278418802,
+     "formula": "=E6-E33-E13-E16"
+    },
+    {
+     "cell": "F34",
+     "value": 8704.831157329781,
+     "formula": "=F6-F33-F13-F16"
+    },
+    {
+     "cell": "G34",
+     "value": 9452.872691948676,
+     "formula": "=G6-G33-G13-G16"
+    },
+    {
+     "cell": "H34",
+     "value": 10161.83814384482,
+     "formula": "=H6-H33-H13-H16"
+    }
+   ],
+   [
+    {
+     "cell": "A35",
+     "value": "EBITDA margin on net sales"
+    },
+    {
+     "cell": "B35",
+     "value": 0.17771240120530138,
+     "unit": "%",
+     "formula": "=B34/B4"
+    },
+    {
+     "cell": "C35",
+     "value": 0.18853052831694234,
+     "unit": "%",
+     "formula": "=C34/C4"
+    },
+    {
+     "cell": "D35",
+     "value": 0.17635200000000006,
+     "unit": "%",
+     "formula": "=D34/D4"
+    },
+    {
+     "cell": "E35",
+     "value": 0.18036,
+     "unit": "%",
+     "formula": "=E34/E4"
+    },
+    {
+     "cell": "F35",
+     "value": 0.182364,
+     "unit": "%",
+     "formula": "=F34/F4"
+    },
+    {
+     "cell": "G35",
+     "value": 0.1833660000000001,
+     "unit": "%",
+     "formula": "=G34/G4"
+    },
+    {
+     "cell": "H35",
+     "value": 0.183366,
+     "unit": "%",
+     "formula": "=H34/H4"
+    }
+   ]
+  ]
+ }
+]

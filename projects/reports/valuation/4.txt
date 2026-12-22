@@ -1,0 +1,53 @@
+Discounted cash flow
+ Unlevered cash flows | Year-end discounting | INR crore
+
+ Cash flow bridge                     FY27E          FY28E          FY29E          FY30E          FY31E
+
+  After-tax operating profit                             2,116.2            2,500.8            2,903.4            3,291.0            3,663.2
+
+  Depreciation and amortisation                        469.9             524.9             575.3             618.6             652.1
+
+  Capital expenditure                                 556.9             625.8             690.4             747.5             793.9
+
+  Incremental working capital                          398.2             417.7             423.9             414.3             386.6
+
+  Unlevered free cash flow                            1,631.0            1,982.2            2,364.4            2,747.9            3,134.8
+
+ Year from valuation date                                  1.0                2.0                3.0                4.0                5.0
+
+  Discount factor                                     0.881             0.776             0.684             0.602             0.531
+
+  Present value of FCFF                              1,436.8            1,538.4            1,616.5            1,655.0            1,663.3
+
+
+
+
+
+  Exhibit 4. Explicit-period cash flows and present values.
+
+  Terminal value / equity bridge                                                     Amount
+
+ FY32 normalised FCFF                                                                                                      2,884.80
+
+  Terminal value                                                                                                           33,884.00
+
+ PV of terminal value                                                                                                      17,978.46
+
+ PV of explicit cash flows                                                                                                     7,910.06
+
+  Enterprise value                                                                                                          25,888.52
+
+  Equity value                                                                                                             27,439.02
+
+  Value per share, I                                                                                                          1,753.85
+
+ Terminal methodology
+ FY32 normalised FCFF = FY31 after-tax operating profit × (1 + perpetual growth) × (1 − growth / terminal ROIC).
+ Terminal value is normalised FCFF divided by WACC less growth, discounted five years. The model assumes 20%
+ terminal ROIC and 5% perpetual growth.
+
+
+
+
+
+PERSISTENT SYSTEMS                                                                                               04

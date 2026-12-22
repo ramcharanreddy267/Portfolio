@@ -1,0 +1,53 @@
+ 2. Transaction mechanics and purchase accounting
+ Amounts in INR crore. The ordinary share issue represents approximately 2.03% of modelled pro forma shares.
+
+   Transaction economics                                 Value
+
+   Ordinary share fair value                                                                                   5,824.44
+
+   Preference issue A                                                                                         54.87
+
+   Preference issue B                                                                                             8.64
+
+   Total consideration                                                                                         5,887.95
+
+   Borrowings taken over                                                                                      2,037.59
+
+   Less cash and bank balances                                                                             160.49
+
+   Enterprise value                                                                                           7,765.05
+
+   Acquisition expenses                                                                                       13.92
+
+  Stamp duty                                                                                             120.58
+
+   Sources                                                                                                  8,060.04
+
+  Uses                                                                                                     8,060.04
+
+
+
+
+
+ Figure 2. Gross consideration and assumed debt (left); allocation of purchase consideration (right).
+
+  Purchase accounting                                   Value
+
+  Gross identifiable assets                                                                                    9,475.09
+
+  Assumed liabilities                                                                                         4,342.90
+
+   Net identifiable assets                                                                                      5,132.19
+
+   Purchase consideration                                                                                    5,887.95
+
+   Goodwill                                                                                               755.76
+
+ Goodwill is the excess of consideration over identifiable net assets and is excluded from amortisation. The model
+ assumes 25-year blended lives for PPE and intangibles; incremental annual D&A; is INR 212.02 crore.
+
+
+
+
+
+ULTRATECH CEMENT / KESORAM                                                                                    02

@@ -1,0 +1,40 @@
+ 5. Sensitivity and alternative structures
+ Offer-price sensitivity assumes cash consideration is funded with new debt, unlike the internal-cash alternative
+ below.
+
+
+
+
+
+ Figure 6. Workbook sensitivity grids, with the scheme base case outlined. Both panels use the same grayscale scale.
+
+ At the base offer price and 100% stock, the year-one EPS impact is -3.38% and the full-synergy impact is
+ -0.12%. Only the lower offer price with full stock produces positive run-rate EPS impact (+0.29%).
+
+  Funding metric                    Scheme      Cash         Debt         Mixed       Custom
+
+   Value of new shares                           5,824.44           0.00           0.00       2,912.22       3,494.66
+
+  New debt                                         0.00           0.00       5,824.44       1,456.11       1,164.89
+
+  Cash deployed                                    0.00       5,824.44           0.00       1,456.11       1,164.89
+
+  New debt interest                                  0.00           0.00        495.08        123.77          99.02
+
+  Foregone cash income                             0.00        291.22           0.00          72.81          58.24
+
+   Pro forma profit                                7,141.92       6,923.50       6,770.61       6,994.48       7,023.97
+
+   Pro forma EPS, INR                            242.77        240.22        234.92        240.20        240.71
+
+   Break-even pre-tax synergies                    280.37        377.98        581.84        380.14        360.18
+
+ Funding interpretation. The debt-only scenario has the largest run-rate dilution, reflecting incremental interest
+ expense. The break-even synergy hurdle rises from INR 280.37 crore under the scheme to INR 581.84 crore
+ under debt funding.
+
+
+
+
+
+ULTRATECH CEMENT / KESORAM                                                                                    05
