@@ -50,7 +50,7 @@ body {
   --sans: DM, Arial, sans-serif;
   --serif: News, Georgia, serif;
   --copper: var(--teal);
-  --gutter: max(7vw, (100% - 1180px)/2);
+  --gutter: clamp(26px, 3.45vw, 80px);
   --header: 80px;
   color: var(--ink);
   background: var(--paper);
@@ -215,14 +215,14 @@ nav .button {
 }
 .sky {
   position: absolute;
-  inset: auto 0 0 auto;
-  width: min(63%, 960px);
+  inset: auto var(--gutter) 20px auto;
+  width: 60%;
   aspect-ratio: 2;
-  max-height: 98%;
+  max-height: calc(100% - 40px);
   background: url(assets/bengaluru.webp) no-repeat bottom right/100% auto;
   z-index: -1;
   filter: saturate(0.62);
-  --sky-fade: linear-gradient(90deg, transparent 2%, #0002 17%, #000b 42%, #000 78%);
+  --sky-fade: linear-gradient(90deg, transparent 6%, #0002 19%, #000b 42%, black 78%, black 94%, transparent);
   mask-image: var(--sky-fade), linear-gradient(transparent, black 18%, black 80%, transparent);
   mask-composite: intersect;
 }
@@ -232,21 +232,6 @@ nav .button {
   letter-spacing: 0.13em;
   color: var(--accent, var(--teal));
 }
-.status {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  letter-spacing: 0.115em;
-}
-.status:before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #058367;
-  margin-left: 4px;
-}
 h1,
 h2,
 h3 {
@@ -255,9 +240,9 @@ h3 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(48px, 5.5vw, 80px);
+  font-size: clamp(47px, 6.05vw, 116px);
   line-height: 0.96;
-  margin: 30px 0 16px;
+  margin: 10px 0 18px;
 }
 .bio {
   font-size: clamp(17px, 1.4vw, 21px);
@@ -272,7 +257,7 @@ h1 {
   margin-top: 24px;
 }
 h2 {
-  font-size: clamp(36px, 3.25vw, 49px);
+  font-size: clamp(36px, 3.25vw, 60px);
 }
 .row {
   margin-bottom: 26px;
@@ -343,7 +328,7 @@ h2 {
   padding-top: 18px;
 }
 .copy h3 {
-  font-size: clamp(25px, 2.1vw, 32px);
+  font-size: clamp(25px, 2.2vw, 42px);
   margin: 13px 0 10px;
   letter-spacing: -0.032em;
 }
@@ -361,6 +346,7 @@ h2 {
 }
 .copy > p:not(.eyebrow) {
   margin-bottom: 17px;
+  text-wrap: pretty;
 }
 b {
   font-weight: 650;
@@ -460,7 +446,7 @@ footer a:hover {
     transform: translateY(3px);
   }
   .card:hover {
-    transform: perspective(1000px) translateY(-5px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform: perspective(1000px) translateY(-3px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition-duration: 0.16s;
   }
   .card:hover .read {
@@ -471,9 +457,6 @@ footer a:hover {
   }
 }
 @media (max-width: 1050px) {
-  :root {
-    --gutter: 5vw;
-  }
   .cards {
     gap: 14px;
   }
@@ -516,12 +499,13 @@ footer a:hover {
     font-size: 10px;
   }
   .sky {
-    width: 66%;
+    width: 61%;
+    --sky-fade: linear-gradient(90deg, transparent 23%, #000a 46%, black 72%, black 94%, transparent);
   }
 }
 @media (max-width: 740px) {
   :root {
-    --gutter: 6vw;
+    --gutter: clamp(16px, 4.8vw, 26px);
     --pad: clamp(15px, 4.65vw, 24px);
     --space: 15px;
   }
@@ -553,19 +537,16 @@ footer a:hover {
     align-self: flex-start;
   }
   .hero .identity {
-    padding-bottom: min(43vw, 248px);
+    padding-bottom: 44vw;
   }
   .sky {
-    width: min(96%, 500px);
+    width: calc(100% - 2 * var(--gutter));
     max-height: 55%;
-    --sky-fade: linear-gradient(90deg, transparent, #0008 31%, black 78%);
-  }
-  .status {
-    font-size: 10.5px;
+    --sky-fade: linear-gradient(90deg, transparent, #0008 26%, black 72%, black 94%, transparent);
   }
   h1 {
     font-size: clamp(30px, 9.7vw, 61px);
-    margin: 24px 0 14px;
+    margin: 0 0 14px;
   }
   .bio {
     font-size: clamp(14px, 4vw, 18px);
@@ -592,8 +573,13 @@ footer a:hover {
   .row {
     margin-bottom: 15px;
   }
-  .cards:not(.compact) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .cards.swipe {
     display: flex;
+    gap: 14px;
     overflow: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
@@ -601,14 +587,14 @@ footer a:hover {
     padding: 8px var(--gutter) 15px;
     scrollbar-width: none;
   }
-  .cards:not(.compact) .card {
+  .cards.swipe .card {
     flex: 0 0 100%;
     scroll-snap-align: start;
   }
-  .cards:not(.compact) .card:last-child {
+  .cards.swipe .card:last-child {
     scroll-snap-align: end;
   }
-  .cards:not(.compact) .card:active {
+  .cards.swipe .card:active {
     color: var(--accent);
   }
   .copy .eyebrow {
@@ -617,7 +603,7 @@ footer a:hover {
   .copy h3 {
     font-size: 26px;
   }
-  .dots {
+  .swipe + .dots {
     display: flex;
     justify-content: center;
   }
@@ -638,9 +624,7 @@ footer a:hover {
     background: var(--navy);
     scale: 1.35;
   }
-  .compact + .dots {
-    display: none;
-  }
+
   .compact .copy {
     display: flex;
     align-items: start;
@@ -739,9 +723,6 @@ footer a:hover {
 [data-theme="dark"] .plate {
   filter: saturate(0.8) brightness(0.79);
 }
-[data-theme="dark"] .status:before {
-  background: var(--teal);
-}
 [data-theme="dark"] .bio,
 [data-theme="dark"] .modes button:not([aria-pressed="true"]) {
   color: var(--muted);
@@ -769,7 +750,7 @@ footer a:hover {
   margin-bottom: var(--space);
 }
 .work h2 {
-  font-size: clamp(28px, 3vw, 43px);
+  font-size: clamp(32px, 3.14vw, 58px);
 }
 .about dl div:first-child {
   padding-top: 0;
@@ -839,8 +820,8 @@ footer a:hover {
 }
 @media (min-width: 741px) and (max-height: 820px) {
   .hero h1 {
-    font-size: clamp(46px, 5.2vw, 66px);
-    margin-block: 22px 12px;
+    font-size: clamp(46px, 5.85vw, 88px);
+    margin-block: 4px 12px;
   }
   .hero .actions {
     margin-top: 18px;
@@ -852,10 +833,10 @@ footer a:hover {
   --frost: rgba(255, 254, 250, 0.77);
   --wash: rgba(234, 243, 240, 0.79);
   --nav-glass: rgba(252, 251, 247, 0.93);
-  --spot: #c0dcd86b;
+  --spot: #daa5201a;
   --depth: #10263e;
   --mist: #203e58aa;
-  --air: clamp(36px, 3.65vw, 56px);
+  --air: clamp(36px, 3.35vw, 64px);
   --soft: calc(var(--air) - 8px);
   --control: #e4edea;
 }
@@ -863,7 +844,7 @@ footer a:hover {
   --frost: rgba(13, 28, 42, 0.78);
   --wash: rgba(22, 49, 66, 0.83);
   --nav-glass: rgba(12, 25, 37, 0.93);
-  --spot: #22564778;
+  --spot: #38ff8610;
   --depth: #06121f;
   --mist: #1234498c;
   --control: #223d50;
@@ -896,19 +877,10 @@ footer::after {
   background: var(--tint, var(--frost));
   -webkit-backdrop-filter: blur(9px) saturate(115%);
   backdrop-filter: blur(9px) saturate(115%);
-  /* Feather the outer margins and blend both ends of the band. */
-  --sides: linear-gradient(
-    90deg,
-    #0002 calc(var(--gutter) * 0.4),
-    black calc(var(--gutter) - 3px),
-    black calc(100% - var(--gutter) + 3px),
-    #0002 calc(100% - var(--gutter) * 0.4)
-  );
+  /* A full-width wash keeps the margins as clear as the reading area. */
   --ends: linear-gradient(transparent, black var(--soft), black calc(100% - var(--soft)), transparent);
-  -webkit-mask-image: var(--sides), var(--ends);
-  -webkit-mask-composite: source-in;
-  mask-image: var(--sides), var(--ends);
-  mask-composite: intersect;
+  -webkit-mask-image: var(--ends);
+  mask-image: var(--ends);
 }
 .home main > section::before,
 .case main > .wrap > *::before {
@@ -918,9 +890,6 @@ header::before {
   bottom: -22px;
   --tint: var(--nav-glass);
   --ends: linear-gradient(black calc(100% - 23px), transparent);
-}
-header.scrolled::before {
-  --sides: linear-gradient(black, black);
 }
 footer {
   --blend: clamp(72px, 7vw, 104px);
@@ -1051,9 +1020,15 @@ input[type="range"]:focus-visible {
   .copy {
     padding-top: 14px;
   }
-  .cards:not(.compact) {
+  .cards.swipe {
     padding-bottom: 8px;
-    mask-image: linear-gradient(90deg, transparent 4%, black var(--gutter), black 94%, transparent 96%);
+    mask-image: linear-gradient(
+      90deg,
+      transparent calc(var(--gutter) - 8px),
+      black var(--gutter),
+      black calc(100% - var(--gutter)),
+      transparent calc(100% - var(--gutter) + 8px)
+    );
   }
   .highlights {
     row-gap: 20px;
@@ -1061,12 +1036,6 @@ input[type="range"]:focus-visible {
 }
 
 /* Masthead and editorial hierarchy */
-.mark {
-  width: 24px;
-  height: 26px;
-  margin: -6px 10px 0 0;
-  color: var(--teal);
-}
 .brand span {
   font-size: 11px;
   font-weight: 650;
@@ -1093,9 +1062,6 @@ nav a[aria-current] {
 }
 .hero h1 > span {
   white-space: nowrap;
-}
-.hero .status {
-  font-weight: 740;
 }
 .hero .sky {
   mask-image: var(--sky-fade), linear-gradient(transparent, black 25%, black 77%, transparent);
@@ -1137,6 +1103,7 @@ nav a[aria-current] {
 }
 .about p {
   text-wrap: pretty;
+  max-width: 60ch;
 }
 @media (min-width: 741px) {
   .compact .copy {
@@ -1181,11 +1148,6 @@ nav a[aria-current] {
     letter-spacing: 0.07em;
     margin-left: 10px;
   }
-  .mark {
-    width: 20px;
-    height: 22px;
-    margin-right: 7px;
-  }
 }
 @media (max-width: 740px) {
   .hero .actions {
@@ -1204,7 +1166,7 @@ nav a[aria-current] {
     font-size: clamp(23px, 7.1vw, 36px);
   }
   .hero h1 {
-    font-size: clamp(31px, 10.4vw, 64px);
+    font-size: clamp(32px, 11.15vw, 78px);
   }
 }
 @media (max-width: 380px) {
@@ -1224,5 +1186,34 @@ nav a[aria-current] {
 @media (max-width: 740px) {
   .case .brand span {
     max-width: calc(88vw - 190px);
+  }
+}
+
+@media (min-width: 741px) {
+  .modes .swipe-mode {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .modes {
+    gap: 2px;
+  }
+  .modes button {
+    width: 31px;
+  }
+  .work h2 {
+    font-size: 6.75vw;
+  }
+}
+@media (min-width: 1600px) {
+  .copy > p:not(.eyebrow),
+  .contact a {
+    font-size: 18px;
+  }
+  .about p {
+    font-size: 20px;
+  }
+  .card .copy p {
+    max-width: 58ch;
   }
 }

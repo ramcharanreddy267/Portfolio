@@ -85,11 +85,15 @@ if (isHome) {
       (button.onclick = () => {
         select(modes, i);
         cards.classList.toggle("compact", i === 1);
+        cards.classList.toggle("swipe", i === 2);
         cards.scrollLeft = 0;
         select(dots, 0);
         activeSection();
       }),
   );
+  matchMedia("(max-width: 740px)").addEventListener("change", (event) => {
+    if (!event.matches && cards.classList.contains("swipe")) modes[0].click();
+  });
   dots.forEach(
     (dot, i) =>
       (dot.onclick = () => {
@@ -102,6 +106,7 @@ if (isHome) {
   cards.addEventListener(
     "scroll",
     () => {
+      if (!cards.classList.contains("swipe")) return;
       const distance = projects.map((card) =>
         Math.abs(card.getBoundingClientRect().x + card.offsetWidth / 2 - innerWidth / 2),
       );
@@ -122,8 +127,8 @@ if (isHome) {
       const r = card.getBoundingClientRect();
       card.style.setProperty("--spot-x", e.clientX - r.left + "px");
       card.style.setProperty("--spot-y", e.clientY - r.top + "px");
-      card.style.setProperty("--rx", (0.5 - (e.clientY - r.top) / r.height) * 5 + "deg");
-      card.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 6 + "deg");
+      card.style.setProperty("--rx", (0.5 - (e.clientY - r.top) / r.height) * 3 + "deg");
+      card.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 4 + "deg");
     };
     card.onpointerleave = () => card.removeAttribute("style");
   }

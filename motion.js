@@ -35,7 +35,7 @@
   reduce.addEventListener("change", stop);
   addEventListener("pagehide", stop);
   const rise = [
-    { opacity: 0, translate: "0 14px", filter: "blur(4px)" },
+    { opacity: 0, translate: "0 9px", filter: "blur(2px)" },
     { opacity: 1, translate: "0 0", filter: "blur(0px)" },
   ];
 
@@ -75,85 +75,6 @@
     tick(start);
   }
 
-  // A short, inline name reveal on the first home visit in this tab.
-  function intro() {
-    const heading = document.querySelector(".hero h1");
-    if (!heading || (location.hash && location.hash !== "#top") || reduce.matches || scrollY > 0)
-      return false;
-    try {
-      if (sessionStorage.getItem("portfolio-intro")) return false;
-      sessionStorage.setItem("portfolio-intro", "1");
-    } catch {
-      return false;
-    }
-    const area = heading.parentElement;
-    const particles = document.createElement("div");
-    particles.className = "gather";
-    particles.setAttribute("aria-hidden", "true");
-    const skip = document.createElement("button");
-    skip.type = "button";
-    skip.className = "skip-intro";
-    skip.textContent = "Skip intro";
-    const reveal = [];
-    const events = ["scroll", "keydown", "pointerdown", "wheel", "pagehide"];
-    let timer;
-    function finish() {
-      clearTimeout(timer);
-      events.forEach((event) => window.removeEventListener(event, finish));
-      reveal.forEach((a) => a?.cancel());
-      skip.remove();
-      particles.remove();
-      finishers.delete(finish);
-    }
-    try {
-      const origin = area.getBoundingClientRect();
-      const small = innerWidth <= 740;
-      const chars = "₹$€£¥₩₽₺₫฿";
-      // Target each word in its actual rendered location, even on narrow screens.
-      heading.querySelectorAll(".word").forEach((word, i) => {
-        const rect = word.getBoundingClientRect();
-        const size = small ? 11 : 15;
-        const n = Math.ceil(rect.width / size) * 2;
-        for (let j = 0; j < n; j++) {
-          const glyph = document.createElement("span");
-          glyph.textContent = chars[Math.floor(Math.random() * chars.length)];
-          const x = rect.left - origin.left + (rect.width * (j + 0.5)) / n;
-          const y = rect.top - origin.top + rect.height * (j % 2 ? 0.57 : 0.26);
-          glyph.style.left = x + "px";
-          glyph.style.top = y + "px";
-          const dx = (Math.random() - 0.5) * (small ? 135 : 320);
-          const dy = (Math.random() - 0.5) * (small ? 70 : 150);
-          particles.append(glyph);
-          reveal.push(
-            play(
-              glyph,
-              [
-                { opacity: 0, transform: "translate(" + dx + "px," + dy + "px) scale(.7)" },
-                { opacity: 0.85, offset: 0.32 },
-                { opacity: 0.68, transform: "translate(0,0)", offset: 0.7 },
-                { opacity: 0, transform: "scale(.3)" },
-              ],
-              660,
-              Math.random() * 115 + i * 42,
-            ),
-          );
-        }
-        reveal.push(
-          play(word, [{ opacity: 0, translate: "0 10px", filter: "blur(5px)" }, rise[1]], 430, 260 + 75 * i),
-        );
-      });
-      area.append(particles, skip);
-      timer = setTimeout(finish, 950);
-      finishers.add(finish);
-      skip.onclick = finish;
-      events.forEach((event) => window.addEventListener(event, finish, { passive: true }));
-      return true;
-    } catch {
-      finish();
-      return false;
-    }
-  }
-
   const tasks = new WeakMap();
   const observer = new IntersectionObserver(
     (entries) => {
@@ -173,6 +94,7 @@
 
   // Keep links, line breaks and original spaces intact.
   for (const heading of document.querySelectorAll("main h1, main h2, main h3, footer h2")) {
+    if (heading.closest(".hero, .work")) continue;
     const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -188,25 +110,23 @@
       );
     }
   }
-  const presenting = intro();
+
   for (const group of document.querySelectorAll(".home main>section,.case main>.wrap>*,footer>.wrap")) {
-    const selector = group.matches(".work")
-      ? ".row,.card"
-      : group.matches(".hero")
-        ? ".status,.bio,.actions"
-        : ":scope > :not(dialog, h1,h2,h3)";
+    // The opening view and project findings are readable from the first paint.
+    if (group.matches(".hero, .work")) continue;
+    const selector = ":scope > :not(dialog, h1, h2, h3)";
     group.querySelectorAll(selector).forEach((item, i) => {
-      whenVisible(item, () => play(item, rise, 420, Math.min(i, 3) * 45));
+      whenVisible(item, () => play(item, rise, 420, Math.min(i, 3) * 36));
     });
   }
   for (const heading of document.querySelectorAll("main :is(h1,h2,h3), footer h2")) {
-    if (presenting && heading.matches(".hero h1")) continue;
+    if (heading.closest(".hero, .work")) continue;
     whenVisible(heading, () =>
       heading.querySelectorAll(".word").forEach((word, i) =>
         play(
           word,
           [
-            { opacity: 0, translate: "0 .32em" },
+            { opacity: 0, translate: "0 .2em" },
             { opacity: 1, translate: "0 0" },
           ],
           360,
@@ -215,7 +135,7 @@
       ),
     );
   }
-  for (const el of document.querySelectorAll(".highlights strong,.headline strong,.numbers strong")) {
+  for (const el of document.querySelectorAll(".highlights strong,.numbers strong")) {
     whenVisible(el, () => count(el));
   }
   function watchCharts() {

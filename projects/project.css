@@ -25,7 +25,7 @@
   font-weight: 400;
 }
 .case h1 {
-  font-size: clamp(43px, 4.25vw, 64px);
+  font-size: clamp(43px, 4.55vw, 92px);
   margin: 26px 0 10px;
   line-height: 1;
 }
@@ -65,7 +65,7 @@
   color: var(--navy);
 }
 .case main h2 {
-  font-size: clamp(29px, 2.3vw, 36px);
+  font-size: clamp(29px, 2.52vw, 48px);
   letter-spacing: -0.03em;
 }
 .finding h2 {
@@ -482,7 +482,7 @@
   position: relative;
   display: flex;
   margin-top: 8px;
-  --height: clamp(95px, 9vw, 142px);
+  --height: clamp(105px, 10vw, 220px);
 }
 .plot svg {
   position: absolute;
@@ -548,5 +548,27 @@
   }
   .next a:last-child {
     font-size: 17px;
+  }
+}
+
+.case main :is(p, li) {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.case main .intro p {
+  max-width: 54ch;
+}
+.case .notes p {
+  max-width: 56ch;
+}
+@media (min-width: 1600px) {
+  .case main :is(.study, .notes) :is(p:not(.unit, .point), li) {
+    font-size: 18px;
+  }
+  .case .finding p {
+    font-size: 20px;
+  }
+  .series button span:first-child {
+    height: clamp(170px, 11vw, 250px);
   }
 }

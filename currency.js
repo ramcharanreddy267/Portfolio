@@ -14,11 +14,12 @@
   }
   document.body.prepend(canvas);
 
-  const fade = 240;
+  const fade = 480;
   const random = (n) => Math.floor(Math.random() * n);
-  const interval = () => 1000 + random(2000);
+  const interval = () => 1400 + random(1600);
+  const bands = [...document.querySelectorAll(".home main > section, .case main > .wrap > *, footer")];
   let cells = [],
-    columns,
+    lastLayout,
     pitch,
     scale;
   let ink,
@@ -34,7 +35,7 @@
     ctx.clearRect(x, y, pitch, pitch);
     ctx.fillStyle = light ? glow : ink;
     const strength = cell.ink + boost;
-    ctx.globalAlpha = (strength + light * 0.38) * opacity;
+    ctx.globalAlpha = (strength + light * 0.24) * opacity;
     ctx.fillText(symbols[cell.index], x + pitch / 2, y + pitch / 2);
     if (light) lit.add(cell);
     else if (cell.light) lit.delete(cell);
@@ -43,7 +44,7 @@
 
   function palette() {
     const style = getComputedStyle(document.documentElement);
-    boost = document.documentElement.dataset.theme === "light" ? 0.13 : 0;
+    boost = document.documentElement.dataset.theme === "light" ? 0.045 : 0;
     ink = style.getPropertyValue("--grid-ink").trim();
     glow = style.getPropertyValue("--grid-glow").trim();
     for (const cell of cells) paint(cell);
@@ -63,12 +64,21 @@
     );
     // Snap the bitmap resolution, keeping the CSS grid spacing constant.
     // A change in report height should not move glyphs at the top of the page.
-    const step = phone ? 23 : 18;
+    const step = phone ? 24 : 22;
     const size = Math.max(1, Math.floor(step * limit));
     scale = size / step;
     const w = Math.round(width * scale),
       h = Math.round(height * scale);
-    if (w === canvas.width && h === canvas.height && size === pitch) return;
+    // Place glyphs only in the padding where two bands meet. Leave the
+    // reading area, the skyline and both outer margins completely clear.
+    const origin = canvas.getBoundingClientRect().top;
+    const edges = bands
+      .filter((b) => b.offsetHeight)
+      .map((b) => Math.round(b.getBoundingClientRect().top - origin));
+    const margin = Math.ceil(document.querySelector("header .wrap")?.getBoundingClientRect().left || 16);
+    const signature = [w, h, size, step, margin, ...edges].join("/");
+    if (lastLayout === signature) return;
+    lastLayout = signature;
     canvas.width = w;
     canvas.height = h;
     pitch = size;
@@ -77,23 +87,27 @@
     ctx.textBaseline = "middle";
     const now = performance.now();
     const previous = cells;
-    const oldColumns = columns;
-    columns = Math.ceil(w / pitch);
+    const count = Math.floor((width - 2 * margin) / step);
+    const start = Math.round((w - count * pitch) / 2);
     cells = [];
     lit.clear();
-    for (let y = 0; y < h; y += pitch) {
-      for (let x = 0; x < w; x += pitch) {
-        // Preserve the grid when a worksheet, transcript or card layout changes height.
-        const cell = (columns === oldColumns && previous[cells.length]) || {
-          index: random(symbols.length),
-          ink: 0.32 + Math.random() * 0.09,
-          due: now + interval() - fade / 2,
-          switched: false,
-        };
-        cell.x = x;
-        cell.y = y;
-        cells.push(cell);
-        paint(cell);
+    for (const edge of edges) {
+      const center = Math.round(edge * scale);
+      const rows = phone ? [0] : [-0.5, 0.5];
+      for (const row of rows) {
+        const y = center + Math.round((row - 0.5) * pitch);
+        for (let column = 0; column < count; column++) {
+          const cell = previous[cells.length] || {
+            index: random(symbols.length),
+            ink: 0.19 + Math.random() * 0.13,
+            due: now + interval() - fade / 2,
+            switched: false,
+          };
+          cell.x = start + column * pitch;
+          cell.y = y;
+          cells.push(cell);
+          paint(cell);
+        }
       }
     }
   }
@@ -107,13 +121,11 @@
     const top = scrollY * scale;
     // Animate just the visible rows and a small buffer. Stale rows rejoin
     // on independent timers so a quick scroll never triggers a mass flip.
-    const first = Math.max(0, Math.floor(top / pitch) - 2) * columns;
-    const last = Math.min(cells.length, (Math.ceil((top + innerHeight * scale) / pitch) + 2) * columns);
     for (const cell of lit) {
       if (cell.y < top - pitch || cell.y > top + innerHeight * scale) paint(cell);
     }
-    for (let i = first; i < last; i++) {
-      const cell = cells[i];
+    for (const cell of cells) {
+      if (cell.y < top - pitch || cell.y > top + innerHeight * scale) continue;
       let light = 0;
       if (pointer) {
         const dx = cell.x + pitch / 2 - pointer.x;
@@ -162,6 +174,7 @@
   layout();
   const observer = new ResizeObserver(layout);
   observer.observe(canvas);
+  for (const band of bands) observer.observe(band);
   window.addEventListener("themechange", palette);
   window.addEventListener("resize", layout, { passive: true });
   window.addEventListener("pointermove", illuminate, { passive: true });

@@ -273,8 +273,8 @@
 .paper {
   overflow: auto;
   background: #e8eeef;
-  height: min(69vh, 940px);
-  height: min(69dvh, 940px);
+  height: min(74vh, 1150px);
+  height: min(74dvh, 1150px);
   padding-block: 14px;
   scroll-behavior: auto;
 }
@@ -340,18 +340,16 @@ html:has(#report dialog[open]) {
 }
 @media (max-width: 650px) {
   .highlights {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: 1fr;
   }
-
-  .highlights div:first-child {
-    grid-column: 1/-1;
+  .highlights > div {
+    display: grid;
+    grid-template-columns: 49% 1fr;
+    align-items: center;
+    gap: 10px;
   }
   .highlights strong {
-    font-size: clamp(22px, 6.4vw, 34px);
-  }
-  .highlights div:first-child strong {
-    font-size: 30px;
+    font-size: clamp(20px, 6vw, 30px);
   }
   .highlights div > span {
     font-size: 13px;
@@ -373,8 +371,8 @@ html:has(#report dialog[open]) {
     min-width: 61px;
   }
   .paper {
-    height: min(57vh, calc((88vw) * 1.414));
-    height: min(57dvh, calc((88vw) * 1.414));
+    height: min(57vh, calc((100vw - var(--gutter) * 2) * 1.414));
+    height: min(57dvh, calc((100vw - var(--gutter) * 2) * 1.414));
     padding-block: 0;
   }
   .series button {

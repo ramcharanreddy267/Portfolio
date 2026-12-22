@@ -23,12 +23,12 @@
     const y = paper.scrollTop + paper.clientHeight / 2;
     zoom = Math.max(1, Math.min(4, factor));
     paper.toggleAttribute("data-fit", zoom === 1);
-    image.style.width = Math.round(Math.min(900, paper.clientWidth) * zoom) + "px";
+    image.style.width = Math.round(paper.clientWidth * zoom) + "px";
     controls.fit.textContent = Math.round(zoom * 100) + "%";
     controls.fit.setAttribute("aria-label", controls.fit.textContent + " · Fit width");
     controls.out.disabled = zoom === 1;
     controls.in.disabled = zoom === 4;
-    // The first layout may still be measuring the lazy image placeholder.
+    // The first layout may still be measuring the image before it loads.
     // Preserve the reader's centre only on subsequent resizes or zooms.
     if (initialSize) {
       initialSize = false;
