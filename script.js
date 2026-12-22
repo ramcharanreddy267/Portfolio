@@ -23,7 +23,28 @@ const finePointer = matchMedia("(hover:hover) and (pointer:fine)");
 const header = document.querySelector("header");
 const sections = [...nav.querySelectorAll("a")];
 const isHome = document.body.classList.contains("home");
+// Preserve the main navigation while showing the current part of a long case study.
+const sectionLabel = document.querySelector(".brand span");
+const sectionLabels = [
+  "Finance Portfolio",
+  "Results",
+  "Conclusion",
+  "Overview",
+  "Method",
+  "Scenario",
+  "Sensitivity",
+  "Risks",
+  "Model tables",
+  "Report",
+  "Next project",
+  "Contact",
+];
+const bands = isHome ? [] : [...document.querySelectorAll(".case main>.wrap>*, footer")];
+if (!isHome) sectionLabel.parentNode.setAttribute("aria-label", "PRR · Finance Portfolio");
+const progress = document.querySelector(".progress");
 function activeSection() {
+  const remaining = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = Math.max(0, Math.min(100, (100 * scrollY) / Math.max(1, remaining))) + "%";
   header.classList.toggle("scrolled", scrollY > 8);
   let current = isHome ? 0 : 1;
   if (isHome) {
@@ -32,6 +53,13 @@ function activeSection() {
   }
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   if (atEnd && scrollY > 0 && (!isHome || location.hash !== "#profile")) current = 3;
+  if (!isHome) {
+    const index = atEnd
+      ? bands.length - 1
+      : bands.findLastIndex((band) => band.getBoundingClientRect().top <= innerHeight * 0.4);
+    const label = sectionLabels[index] || sectionLabels[0];
+    if (sectionLabel.textContent !== label) sectionLabel.textContent = label;
+  }
   sections.forEach((a, i) => {
     if (i === current) a.setAttribute("aria-current", "location");
     else a.removeAttribute("aria-current");
@@ -41,6 +69,7 @@ activeSection();
 addEventListener("scroll", activeSection, { passive: true });
 addEventListener("resize", activeSection);
 addEventListener("hashchange", activeSection);
+if ("ResizeObserver" in window) new ResizeObserver(activeSection).observe(document.body);
 
 if (isHome) {
   const hero = document.querySelector(".hero");
@@ -91,56 +120,11 @@ if (isHome) {
     card.onpointermove = (e) => {
       if (reduced.matches || !finePointer.matches) return;
       const r = card.getBoundingClientRect();
+      card.style.setProperty("--spot-x", e.clientX - r.left + "px");
+      card.style.setProperty("--spot-y", e.clientY - r.top + "px");
       card.style.setProperty("--rx", (0.5 - (e.clientY - r.top) / r.height) * 5 + "deg");
       card.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 6 + "deg");
     };
     card.onpointerleave = () => card.removeAttribute("style");
   }
-}
-
-// Only animate items as they come into view. A failed or unsupported animation
-// cannot leave a hidden class or inline styles behind.
-if ("IntersectionObserver" in window && Element.prototype.animate) {
-  const running = new Set();
-  const delays = new WeakMap();
-  function rise(element) {
-    const animation = element.animate(
-      [
-        { opacity: 0, translate: "0 14px", filter: "blur(4px)" },
-        { opacity: 1, translate: "0 0", filter: "blur(0px)" },
-      ],
-      {
-        duration: 420,
-        delay: delays.get(element),
-        easing: "cubic-bezier(.2,.72,.24,1)",
-        fill: "backwards",
-      },
-    );
-    running.add(animation);
-    animation.onfinish = animation.oncancel = () => running.delete(animation);
-  }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        if (reduced.matches || target.contains(document.activeElement)) continue;
-        rise(target);
-      }
-    },
-    { rootMargin: "0px 0px 12px" },
-  );
-  const groups = document.querySelectorAll(".home main > section, .case main > .wrap > *, footer > .wrap");
-  for (const group of groups) {
-    const items = group.matches(".work")
-      ? group.querySelectorAll(".row, .card")
-      : group.querySelectorAll(":scope > :not(.sky, dialog)");
-    items.forEach((item, i) => {
-      delays.set(item, Math.min(i, 3) * 45);
-      observer.observe(item);
-    });
-  }
-  reduced.addEventListener("change", () => {
-    if (reduced.matches) for (const animation of running) animation.cancel();
-  });
 }

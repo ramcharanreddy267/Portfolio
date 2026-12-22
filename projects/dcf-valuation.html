@@ -10,22 +10,29 @@
     />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
-    <script src="../theme.js"></script>
-    <link rel="stylesheet" href="../styles.css?v=bands1" />
-    <script defer src="../script.js?v=bands1"></script>
-    <link rel="stylesheet" href="project.css?v=bands1" />
-    <link rel="stylesheet" href="viewer.css?v=bands1" />
+    <script src="../theme.js?v=folio1"></script>
+    <link rel="stylesheet" href="../styles.css?v=folio1" />
+    <script defer src="../script.js?v=folio1"></script>
+    <link rel="stylesheet" href="project.css?v=folio1" />
+    <link rel="stylesheet" href="viewer.css?v=folio1" />
     <script defer src="models.js"></script>
     <script defer src="scenario.js"></script>
-    <script defer src="analysis.js?v=bands1"></script>
-    <script defer src="viewer.js"></script>
-    <script defer src="../currency.js?v=bands1"></script>
+    <script defer src="analysis.js?v=folio1"></script>
+    <script defer src="viewer.js?v=folio1"></script>
+    <link rel="stylesheet" href="../motion.css?v=folio1" />
+    <script defer src="../motion.js?v=folio1"></script>
+    <script defer src="../currency.js?v=folio1"></script>
   </head>
   <body id="top" class="case">
     <a class="skip" href="#main">Skip to content</a>
     <header>
+      <div class="progress" aria-hidden="true"></div>
       <div class="wrap bar">
-        <a class="brand" href="../index.html#top">PRR<span>Finance Portfolio</span></a>
+        <a class="brand" href="../index.html#top"
+          ><svg class="mark" viewBox="0 0 30 32" aria-hidden="true" fill="currentColor">
+            <path d="M1 19 8 13V30H1Z M11 12 18 6V30H11Z M21 6 28 0V30H21Z" /></svg
+          >PRR<span>Finance Portfolio</span></a
+        >
         <nav id="nav" aria-label="Primary">
           <a href="../index.html#top">Overview</a>
           <a href="../index.html#projects">Projects</a>
@@ -79,12 +86,15 @@
           <div><strong>62.3%</strong><span>Below reference</span></div>
         </section>
         <section class="finding">
-          <h2>My conclusion</h2>
-          <p>
-            My DCF estimate of <strong>₹1,753.85 per share</strong> is 62.3% below the ₹4,652.75 reference.
-            Even the highest DCF value in the workbook’s sensitivity table falls short. Peer and deal
-            benchmarks point in the same direction.
-          </p>
+          <div>
+            <h2>My conclusion</h2>
+            <p>
+              My DCF estimate of <strong>₹1,753.85 per share</strong> is 62.3% below the ₹4,652.75 reference.
+              Even the highest DCF value in the workbook’s sensitivity table falls short. Peer and deal
+              benchmarks point in the same direction.
+            </p>
+          </div>
+          <figure class="trend" hidden></figure>
         </section>
 
         <div class="study">
@@ -193,7 +203,7 @@
             </p>
           </div>
           <div>
-            <h2>Key takeaway</h2>
+            <h2>What I learned</h2>
             <p>
               Even the highest DCF scenario reaches only ₹2,461 per share. Closing the gap would require
               assumptions beyond the tested range, such as stronger cash generation or a lower discount rate.
@@ -260,7 +270,7 @@
         </section>
         <div class="next">
           <a href="../index.html#projects">← All projects</a>
-          <a href="financial-modelling.html">Asian Paints →</a>
+          <a href="financial-modelling.html"><span class="eyebrow">Next project</span>Asian Paints →</a>
         </div>
       </div>
     </main>

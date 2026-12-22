@@ -10,22 +10,29 @@
     />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
-    <script src="../theme.js"></script>
-    <link rel="stylesheet" href="../styles.css?v=bands1" />
-    <script defer src="../script.js?v=bands1"></script>
-    <link rel="stylesheet" href="project.css?v=bands1" />
-    <link rel="stylesheet" href="viewer.css?v=bands1" />
+    <script src="../theme.js?v=folio1"></script>
+    <link rel="stylesheet" href="../styles.css?v=folio1" />
+    <script defer src="../script.js?v=folio1"></script>
+    <link rel="stylesheet" href="project.css?v=folio1" />
+    <link rel="stylesheet" href="viewer.css?v=folio1" />
     <script defer src="models.js"></script>
     <script defer src="scenario.js"></script>
-    <script defer src="analysis.js?v=bands1"></script>
-    <script defer src="viewer.js"></script>
-    <script defer src="../currency.js?v=bands1"></script>
+    <script defer src="analysis.js?v=folio1"></script>
+    <script defer src="viewer.js?v=folio1"></script>
+    <link rel="stylesheet" href="../motion.css?v=folio1" />
+    <script defer src="../motion.js?v=folio1"></script>
+    <script defer src="../currency.js?v=folio1"></script>
   </head>
   <body id="top" class="case">
     <a class="skip" href="#main">Skip to content</a>
     <header>
+      <div class="progress" aria-hidden="true"></div>
       <div class="wrap bar">
-        <a class="brand" href="../index.html#top">PRR<span>Finance Portfolio</span></a>
+        <a class="brand" href="../index.html#top"
+          ><svg class="mark" viewBox="0 0 30 32" aria-hidden="true" fill="currentColor">
+            <path d="M1 19 8 13V30H1Z M11 12 18 6V30H11Z M21 6 28 0V30H21Z" /></svg
+          >PRR<span>Finance Portfolio</span></a
+        >
         <nav id="nav" aria-label="Primary">
           <a href="../index.html#top">Overview</a>
           <a href="../index.html#projects">Projects</a>
@@ -79,12 +86,15 @@
           <div><strong>₹5,701 cr</strong><span>FY31E free cash flow</span></div>
         </section>
         <section class="finding">
-          <h2>My conclusion</h2>
-          <p>
-            I project operating revenue of <strong>₹55,529 crore in FY31</strong>, a 9.3% compound annual
-            increase from FY26. Free cash flow reaches ₹5,701 crore, while the EBITDA margin on sales recovers
-            to 18.3%, still below FY26.
-          </p>
+          <div>
+            <h2>My conclusion</h2>
+            <p>
+              I project operating revenue of <strong>₹55,529 crore in FY31</strong>, a 9.3% compound annual
+              increase from FY26. Free cash flow reaches ₹5,701 crore, while the EBITDA margin on sales
+              recovers to 18.3%, still below FY26.
+            </p>
+          </div>
+          <figure class="trend" hidden></figure>
         </section>
 
         <div class="study">
@@ -191,7 +201,7 @@
             </p>
           </div>
           <div>
-            <h2>Key takeaway</h2>
+            <h2>What I learned</h2>
             <p>
               In FY26, operating cash flow exceeded EBITDA as inventories fell. The ratio drops to 71% in
               FY27E even as sales grow. Changes in working capital explain why earnings and cash can move in
@@ -259,7 +269,7 @@
         </section>
         <div class="next">
           <a href="../index.html#projects">← All projects</a>
-          <a href="ma-deal-analysis.html">UltraTech × Kesoram →</a>
+          <a href="ma-deal-analysis.html"><span class="eyebrow">Next project</span>UltraTech × Kesoram →</a>
         </div>
       </div>
     </main>

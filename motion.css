@@ -1,0 +1,185 @@
+/* The page remains in normal flow throughout. No styles hide pending content. */
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--teal), var(--grid-ink));
+  pointer-events: none;
+}
+.word {
+  display: inline-block;
+}
+.counting {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.counting > span {
+  opacity: 0;
+}
+.counting::after {
+  content: attr(data-frame);
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.hero .identity {
+  position: relative;
+}
+.gather {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--grid-ink);
+}
+.gather {
+  overflow: clip;
+}
+.gather span {
+  position: absolute;
+  opacity: 0;
+  font: 12px Currency;
+}
+.skip-intro {
+  position: absolute;
+  top: -11px;
+  left: min(262px, 65%);
+  padding: 9px;
+  color: var(--muted);
+  font: 600 12px var(--sans);
+}
+.cursor-light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--teal) 8%, transparent), transparent);
+  pointer-events: none;
+}
+.ripple {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  background: radial-gradient(circle, color-mix(in srgb, var(--teal) 54%, transparent), transparent 70%);
+}
+.card::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0;
+  background: radial-gradient(
+    195px at var(--spot-x) var(--spot-y),
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent
+  );
+  mask-image: linear-gradient(transparent, black 15%, black 84%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.button, .toggle, .theme-toggle, .reset, .reader-tools button, .modes button, .preview) {
+    transition:
+      translate 0.18s ease-out,
+      scale 0.16s,
+      color 0.18s,
+      background-color 0.18s,
+      transform 0.22s;
+  }
+  :is(button:enabled, .button, .preview):active {
+    scale: 0.96;
+  }
+  .card::after {
+    transition: opacity 0.24s;
+  }
+  .card:active::after {
+    opacity: 1;
+    --spot-x: 50%;
+    --spot-y: 50%;
+  }
+  .plot button::before {
+    transition:
+      width 0.16s,
+      height 0.16s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover::after {
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 740px) {
+  .skip-intro {
+    left: auto;
+    right: 0;
+    top: -10px;
+    font-size: 11px;
+    padding: 8px 0 8px 4px;
+  }
+  .gather span {
+    font-size: 9px;
+  }
+}
+@media (max-width: 335px) {
+  .hero:has(.skip-intro) .status {
+    letter-spacing: 0.05em;
+  }
+}
+@view-transition {
+  navigation: auto;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: page-out 0.22s ease-in both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.3s ease-out both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-9px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+:root.switching::view-transition-old(root) {
+  animation: none;
+}
+:root.switching::view-transition-new(root) {
+  animation: spread 0.44s cubic-bezier(0.24, 0.64, 0.34, 1) both;
+}
+@keyframes spread {
+  from {
+    clip-path: circle(0 at var(--origin));
+  }
+  to {
+    clip-path: circle(var(--reach) at var(--origin));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .cursor-light,
+  .ripple,
+  .gather,
+  .skip-intro {
+    display: none;
+  }
+}

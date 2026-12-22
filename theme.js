@@ -42,7 +42,30 @@
     apply();
     button.addEventListener("click", () => {
       choice = root.dataset.theme === "dark" ? "light" : "dark";
-      apply();
+      if (
+        document.startViewTransition &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        !root.classList.contains("switching")
+      ) {
+        const r = button.getBoundingClientRect();
+        const x = r.left + r.width / 2,
+          y = r.top + r.height / 2;
+        root.style.setProperty("--origin", x + "px " + y + "px");
+        root.style.setProperty(
+          "--reach",
+          Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + "px",
+        );
+        root.classList.add("switching");
+        const done = () => root.classList.remove("switching");
+        try {
+          const transition = document.startViewTransition(apply);
+          transition.ready.catch(() => {});
+          transition.finished.then(done, done);
+        } catch {
+          done();
+          apply();
+        }
+      } else apply();
       try {
         localStorage.setItem(key, choice);
       } catch {

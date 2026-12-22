@@ -156,4 +156,64 @@
     series.append(b);
   });
   highlight(key === "valuation" ? 1 : points.length - 1);
+
+  // A second look at the conclusion, using only saved workbook cells.
+  const trend = document.querySelector(".trend");
+  const sensitivity = tables.find((table) => table.sheet === "Sensitivity");
+  const [title, data] = {
+    merger: ["Combined EPS", [..."BCE"].map((c) => [values[c + 2], values[c + 4]])],
+    paints: ["Operating revenue", [..."BCDEFGH"].map((c) => [values[c + 4], values[c + 8]])],
+    valuation: [
+      "DCF per share · 5% growth",
+      sensitivity?.rows
+        .slice(1)
+        .map((row) => [
+          format(row[0].value * 100) + "%",
+          row.find((cell) => cell.cell.startsWith("E")).value,
+        ]),
+    ],
+  }[key];
+  const seriesValues = data.map(([, value]) => value);
+  const min = Math.min(...seriesValues),
+    max = Math.max(...seriesValues);
+  const positions = data.map(([, value], i) => [
+    (100 * (i + 0.5)) / data.length,
+    86 - (72 * (value - min)) / (max - min || 1),
+  ]);
+  const path = "M" + positions.join(" L");
+  trend.innerHTML = `
+    <figcaption>${title}</figcaption>
+    <output></output>
+    <div class="plot">
+      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs><linearGradient id="shade" x2="0" y2="1">
+          <stop stop-color="currentColor" stop-opacity=".18"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+        </linearGradient></defs>
+        <path d="${path} V100 H${positions[0][0]} Z" fill="url(#shade)" />
+        <path class="trace" d="${path}" pathLength="1" fill="none" stroke="currentColor" stroke-width="2.3" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>`;
+  const plot = trend.querySelector(".plot");
+  const readout = trend.querySelector("output");
+  const selectPoint = (button) => {
+    for (const node of plot.querySelectorAll("button")) node.setAttribute("aria-pressed", node === button);
+    readout.textContent = button.getAttribute("aria-label");
+  };
+  data.forEach(([label, value], i) => {
+    const b = document.createElement("button");
+    const period = (key === "valuation" ? "WACC " : "") + label;
+    b.setAttribute("aria-label", period + " · ₹" + format(value) + (key === "paints" ? " cr" : ""));
+    b.style.setProperty("--level", positions[i][1]);
+    b.textContent = label;
+    b.onfocus = b.onclick = () => selectPoint(b);
+    b.onpointerenter = (event) => {
+      if (event.pointerType === "mouse") selectPoint(b);
+    };
+    plot.append(b);
+    if (i === (key === "valuation" ? 2 : data.length - 1)) selectPoint(b);
+    else b.setAttribute("aria-pressed", "false");
+  });
+  trend.hidden = false;
+  document.dispatchEvent(new Event("chartsready"));
 })();

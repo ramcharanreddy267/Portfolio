@@ -450,3 +450,103 @@
     font-size: 13px;
   }
 }
+
+/* Keep the original conclusion readable even if the data request fails. */
+.finding {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+}
+.finding > div:only-child,
+.finding > div:has(+ [hidden]) {
+  grid-column: 1/-1;
+}
+.finding h2 {
+  margin: 0 0 16px;
+}
+.trend {
+  margin: 0;
+  min-width: 0;
+  color: var(--accent);
+}
+.trend figcaption {
+  color: var(--ink);
+  font-weight: 620;
+  font-size: 16px;
+}
+.trend output {
+  font: 600 14px/1.8 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.plot {
+  position: relative;
+  display: flex;
+  margin-top: 8px;
+  --height: clamp(95px, 9vw, 142px);
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: var(--height);
+  pointer-events: none;
+}
+.plot button {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 550;
+  color: var(--muted);
+  position: relative;
+  padding-top: calc(var(--height) + 7px);
+}
+.plot button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--height) * var(--level) / 100);
+  translate: -50% -50%;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.plot button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 750;
+}
+.plot button[aria-pressed="true"]::before {
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(
+    circle,
+    var(--accent) 35%,
+    color-mix(in srgb, var(--accent) 16%, transparent) 39%
+  );
+}
+.next a:last-child {
+  flex-direction: column;
+  align-items: end;
+  font: 500 clamp(19px, 2.2vw, 32px)/1.2 var(--serif);
+  gap: 6px;
+}
+.next .eyebrow {
+  font-size: 10px;
+}
+@media (max-width: 900px) {
+  .finding {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .plot button {
+    font-size: clamp(10px, 2.6vw, 13px);
+  }
+}
+@media (max-width: 380px) {
+  .sector2 .plot button {
+    font-size: 9px;
+  }
+  .next a:last-child {
+    font-size: 17px;
+  }
+}

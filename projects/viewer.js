@@ -21,6 +21,7 @@
     const x = paper.scrollLeft + paper.clientWidth / 2;
     const y = paper.scrollTop + paper.clientHeight / 2;
     zoom = Math.max(1, Math.min(4, factor));
+    paper.toggleAttribute("data-fit", zoom === 1);
     image.style.width = Math.round(Math.min(900, paper.clientWidth) * zoom) + "px";
     controls.fit.textContent = Math.round(zoom * 100) + "%";
     controls.fit.setAttribute("aria-label", controls.fit.textContent + " · Fit width");
@@ -70,6 +71,29 @@
     if (e.key === "ArrowRight") controls.next.click();
     if (e.key === "ArrowLeft") controls.prev.click();
   };
+  // At fit width a deliberate horizontal swipe turns a page. Native scrolling
+  // and panning retain control for vertical gestures, pinch and zoomed pages.
+  let start;
+  paper.addEventListener(
+    "touchstart",
+    (event) => {
+      start = event.touches.length === 1 && zoom === 1 ? event.touches[0] : null;
+    },
+    { passive: true },
+  );
+  paper.addEventListener("touchcancel", () => (start = null), { passive: true });
+  paper.addEventListener(
+    "touchend",
+    (event) => {
+      if (!start || zoom !== 1) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(54, 2 * Math.abs(dy))) show(Number(page.value) + (dx < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
   controls.expand.onclick = () => {
     if (dialog.open) {
       dialog.close();
