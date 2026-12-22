@@ -587,6 +587,7 @@ html:has(#report dialog[open]) {
 /* Leave vertical swipes and pinch gestures to the browser at fit width. */
 .paper {
   overscroll-behavior-x: contain;
+  overflow-anchor: none;
 }
 .paper:where([data-fit]) {
   touch-action: pan-y pinch-zoom;

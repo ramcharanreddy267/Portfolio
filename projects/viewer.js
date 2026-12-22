@@ -16,6 +16,7 @@
   const url = () => "reports/" + section.dataset.report + "/" + page.value;
   const total = page.options.length;
   let zoom = 1;
+  let initialSize = true;
   function resize(factor) {
     const oldWidth = image.clientWidth;
     const x = paper.scrollLeft + paper.clientWidth / 2;
@@ -27,7 +28,12 @@
     controls.fit.setAttribute("aria-label", controls.fit.textContent + " · Fit width");
     controls.out.disabled = zoom === 1;
     controls.in.disabled = zoom === 4;
-    if (oldWidth) {
+    // The first layout may still be measuring the lazy image placeholder.
+    // Preserve the reader's centre only on subsequent resizes or zooms.
+    if (initialSize) {
+      initialSize = false;
+      paper.scrollTo(0, 0);
+    } else if (oldWidth && image.complete && image.naturalWidth) {
       const ratio = image.clientWidth / oldWidth;
       paper.scrollTo(zoom === 1 ? 0 : x * ratio - paper.clientWidth / 2, y * ratio - paper.clientHeight / 2);
     }
