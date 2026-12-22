@@ -1,131 +1,111 @@
-const menuButton = document.querySelector(".menu-toggle");
-const primaryNav = document.querySelector(".primary-nav");
-
-function closeMenu() {
-  menuButton?.setAttribute("aria-expanded", "false");
-  menuButton?.setAttribute("aria-label", "Open navigation");
-  primaryNav?.classList.remove("is-open");
+const nav = document.querySelector("nav");
+const toggle = document.querySelector(".toggle");
+function menu(open) {
+  nav.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", open);
 }
-
-menuButton?.addEventListener("click", () => {
-  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-  primaryNav?.classList.toggle("is-open", !isOpen);
+toggle.onclick = () => menu(!nav.classList.contains("open"));
+document.addEventListener("click", (e) => {
+  if (!toggle.contains(e.target)) menu(false);
 });
-
-primaryNav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", closeMenu);
-});
-
-document.addEventListener("click", (event) => {
-  if (!primaryNav?.classList.contains("is-open")) return;
-  if (event.target instanceof Node && !primaryNav.contains(event.target) && !menuButton?.contains(event.target)) {
-    closeMenu();
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && nav.classList.contains("open")) {
+    menu(false);
+    toggle.focus();
   }
 });
-
-document.querySelectorAll(".profile-detail summary").forEach((summary) => {
-  summary.addEventListener("click", () => {
-    const current = summary.parentElement;
-    if (!(current instanceof HTMLDetailsElement) || current.open) return;
-    document.querySelectorAll(".profile-detail").forEach((detail) => {
-      if (detail !== current) detail.open = false;
-    });
-  });
+document.addEventListener("focusin", (e) => {
+  if (!e.target.closest("header")) menu(false);
 });
 
-const progress = document.querySelector(".scroll-progress");
-function updateScrollProgress() {
-  const range = document.documentElement.scrollHeight - window.innerHeight;
-  const ratio = range > 0 ? Math.min(window.scrollY / range, 1) : 0;
-  progress?.style.setProperty("transform", `scaleX(${ratio})`);
-}
-
-window.addEventListener("scroll", updateScrollProgress, { passive: true });
-window.addEventListener("resize", updateScrollProgress);
-updateScrollProgress();
-
-const revealElements = document.querySelectorAll(
-  ".section-heading, .profile-intro, .profile-detail, .project-feature, .focus-item, .contact-copy, .contact-links a"
-);
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: .12 });
-
-  revealElements.forEach((element, index) => {
-    element.classList.add("reveal");
-    element.style.transitionDelay = `${Math.min(index % 5, 4) * 55}ms`;
-    revealObserver.observe(element);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = matchMedia("(hover:hover) and (pointer:fine)");
+const sections = [...nav.querySelectorAll("a")];
+const isHome = document.body.classList.contains("home");
+function activeSection() {
+  let current = isHome ? 0 : 1;
+  if (isHome) {
+    if (document.querySelector("#projects").getBoundingClientRect().top < 150) current = 1;
+    if (document.querySelector("#profile").getBoundingClientRect().top < innerHeight * 0.5) current = 2;
+  }
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  if (atEnd && scrollY > 0 && (!isHome || location.hash !== "#profile")) current = 3;
+  sections.forEach((a, i) => {
+    if (i === current) a.setAttribute("aria-current", "location");
+    else a.removeAttribute("aria-current");
   });
-} else {
-  revealElements.forEach((element) => element.classList.add("is-visible"));
 }
+activeSection();
+addEventListener("scroll", activeSection, { passive: true });
+addEventListener("resize", activeSection);
+addEventListener("hashchange", activeSection);
 
-const sectionObserver = "IntersectionObserver" in window
-  ? new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        document.querySelectorAll(".primary-nav a[href^='#']").forEach((link) => {
-          link.classList.toggle("current", link.getAttribute("href") === `#${entry.target.id}`);
+if (isHome) {
+  const hero = document.querySelector(".hero");
+  const cards = document.querySelector(".cards");
+  const modes = document.querySelectorAll(".modes button");
+  const dots = [...document.querySelectorAll(".dots button")];
+  const projects = [...cards.children];
+  function select(buttons, index) {
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+  }
+  modes.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        select(modes, i);
+        cards.classList.toggle("compact", i === 1);
+        cards.scrollLeft = 0;
+        select(dots, 0);
+        activeSection();
+      }),
+  );
+  dots.forEach(
+    (dot, i) =>
+      (dot.onclick = () => {
+        cards.scrollTo({
+          left: projects[i].offsetLeft - projects[0].offsetLeft,
+          behavior: reduced.matches ? "instant" : "smooth",
         });
-      });
-    }, { rootMargin: "-35% 0px -55% 0px" })
-  : null;
+      }),
+  );
+  cards.addEventListener(
+    "scroll",
+    () => {
+      const distance = projects.map((card) =>
+        Math.abs(card.getBoundingClientRect().x + card.offsetWidth / 2 - innerWidth / 2),
+      );
+      select(dots, distance.indexOf(Math.min(...distance)));
+    },
+    { passive: true },
+  );
 
-document.querySelectorAll("#profile, #projects, #focus, #contact").forEach((section) => {
-  sectionObserver?.observe(section);
-});
-
-const analysisVisual = document.querySelector(".analysis-visual");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (analysisVisual && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
-  const hero = document.querySelector(".hero-art");
-  hero?.addEventListener("pointermove", (event) => {
-    const rect = hero.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - .5;
-    const y = (event.clientY - rect.top) / rect.height - .5;
-    analysisVisual.style.transform = `perspective(900px) rotateY(${x * 3}deg) rotateX(${y * -3}deg)`;
-  });
-  hero?.addEventListener("pointerleave", () => {
-    analysisVisual.style.transform = "";
-  });
+  hero.onpointermove = (e) => {
+    if (reduced.matches || !finePointer.matches) return;
+    hero.style.setProperty("--x", e.clientX + "px");
+    hero.style.setProperty("--y", e.clientY - hero.getBoundingClientRect().y + "px");
+  };
+  for (const card of projects) {
+    card.onpointermove = (e) => {
+      if (reduced.matches || !finePointer.matches) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--rx", (0.5 - (e.clientY - r.top) / r.height) * 5 + "deg");
+      card.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 6 + "deg");
+    };
+    card.onpointerleave = () => card.removeAttribute("style");
+  }
 }
 
-const year = document.querySelector("#year");
-if (year) year.textContent = String(new Date().getFullYear());
-
-// GitHub Pages returns a 404 until the résumé has been uploaded.
-const resumeNotice = document.createElement("div");
-resumeNotice.setAttribute("role", "status");
-document.body.append(resumeNotice);
-let noticeTimeout;
-document.querySelectorAll('a[href="assets/resume.pdf"]').forEach(link => {
-  link.addEventListener("click", async event => {
-    event.preventDefault();
-    try {
-      const response = await fetch(link.href, { cache: "no-store" });
-      if (!response.ok || !response.headers.get("content-type")?.includes("application/pdf")) {
-        throw new Error("PDF unavailable");
+if ("IntersectionObserver" in window && !reduced.matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries)
+      if (entry.isIntersecting) {
+        entry.target.classList.remove("pending");
+        observer.unobserve(entry.target);
       }
-      const download = document.createElement("a");
-      download.href = URL.createObjectURL(await response.blob());
-      download.download = "resume.pdf";
-      download.click();
-      setTimeout(() => URL.revokeObjectURL(download.href), 60000);
-    } catch {
-      resumeNotice.className = "resume-note";
-      resumeNotice.textContent = "The résumé is currently unavailable.";
-      clearTimeout(noticeTimeout);
-      noticeTimeout = setTimeout(() => {
-        resumeNotice.className = "";
-        resumeNotice.textContent = "";
-      }, 3500);
-    }
   });
-});
+  for (const block of document.querySelectorAll(".reveal, .cards")) {
+    if (block.getBoundingClientRect().top < innerHeight) continue;
+    block.classList.add("pending", "reveal");
+    observer.observe(block);
+  }
+}

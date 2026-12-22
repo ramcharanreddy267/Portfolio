@@ -1,67 +1,162 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="UltraTech Cement and Kesoram Industries merger analysis and accretion/dilution model by Patlola Ramcharan Reddy.">
-  <title>UltraTech × Kesoram Merger Analysis | Patlola Ramcharan Reddy</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="project.css?v=models-4">
-  <link rel="stylesheet" href="viewer.css?v=renders-1">
-  <script defer src="viewer.js?v=renders-1"></script>
-</head>
-<body>
-  <header class="project-header">
-    <div class="project-header-inner">
-      <a href="../index.html">Patlola Ramcharan Reddy</a>
-      <a class="back-link" href="../index.html#projects">Back to projects</a>
-    </div>
-  </header>
-  <main>
-    <section class="project-hero">
-      <div class="project-hero-inner model-title">
-        <div>
-          <p class="project-category">M&amp;A accretion / dilution analysis</p>
-          <h1>UltraTech Cement × Kesoram Industries</h1>
-          <a class="project-cta project-cta-light" href="UltraTech_Kesoram_WSP.xlsx" download>Download Excel</a>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UltraTech Cement × Kesoram Industries | Patlola Ramcharan Reddy</title>
+    <meta
+      name="description"
+      content="Can the cement acquisition lift UltraTech’s earnings per share? EPS dilution narrows from 3.38% to 0.12% as synergies reach their full run rate."
+    />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script defer src="../script.js"></script>
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="viewer.css" />
+    <script defer src="models.js"></script>
+    <script defer src="scenario.js"></script>
+    <script defer src="viewer.js"></script>
+  </head>
+  <body id="top" class="case">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../index.html#top">PRR<span>Finance Portfolio</span></a>
+        <nav id="nav" aria-label="Primary">
+          <a href="../index.html#top">Overview</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#profile">About</a>
+          <a class="button" href="#contact"
+            >Get in touch
+            <svg class="i ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+          ></a>
+        </nav>
+        <button class="toggle" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false">
+          <svg class="i menu" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 6h16M2 14h16" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap sector0">
+        <section class="intro">
+          <div>
+            <div class="trail">
+              <a href="../index.html#projects">← Projects</a><span>/</span
+              ><span class="eyebrow">M&amp;A analysis</span>
+            </div>
+            <h1>UltraTech Cement × Kesoram Industries</h1>
+            <p>Can the cement acquisition lift UltraTech’s earnings per share?</p>
+            <div class="actions">
+              <a
+                class="button primary"
+                href="UltraTech_Kesoram_MA_Final_Report.pdf"
+                target="_blank"
+                rel="noopener"
+                ><svg class="i book" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M3 2h9l5 5v11H3zM11 2v6h6m-10 3h6m-6 3h5" />
+                </svg>
+                Read report</a
+              >
+              <a class="button" href="UltraTech_Kesoram_WSP.xlsx" download
+                ><svg class="i download" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M10 2v11m-5-5 5 5 5-5M2 13v4h16v-4" />
+                </svg>
+                Download Excel</a
+              >
+              <a class="preview" href="#worksheets">Worksheets ↓</a>
+            </div>
+          </div>
+          <div class="plate"></div>
+        </section>
+        <section class="finding">
+          <h2>My conclusion</h2>
+          <p>
+            The all-stock deal comes close to breaking even. EPS dilution falls from
+            <strong>3.38% in Year 1 to 0.12% at full synergies</strong>. Annual savings and incremental profit
+            reach ₹269.31 crore, just short of the ₹280.37 crore needed for EPS neutrality.
+          </p>
+        </section>
+        <section class="simulation" data-case="0" aria-label="Interactive scenario" hidden>
+          <div class="controls">
+            <div class="row">
+              <h2>Test assumptions</h2>
+              <button class="reset">
+                <svg class="i" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M3 3v5h5M3 8a7 7 0 1 1 0 5" />
+                </svg>
+                Reset
+              </button>
+            </div>
+            <div class="ranges"></div>
+            <p>
+              The model phases in annual pre-tax synergies. New debt at 8.5% funds any part of the ordinary
+              consideration left after issuing shares.
+            </p>
+          </div>
+          <div class="results">
+            <div class="numbers" aria-live="polite" aria-atomic="true"></div>
+            <h3>EPS impact vs standalone</h3>
+            <div class="chart"></div>
+            <p class="inspect">Hover, tap or focus a bar for details.</p>
+          </div>
+        </section>
+        <section class="notes reveal">
+          <div>
+            <h2>Approach</h2>
+            <p>
+              I isolated Kesoram’s cement business, allocated the purchase price and compared combined
+              earnings per share with UltraTech’s standalone ₹243.05. I included added depreciation, interest
+              and first-year deal costs.
+            </p>
+          </div>
+          <div>
+            <h2>Key assumptions</h2>
+            <p>
+              I held FY24 earnings constant. Cost savings equal 6% of cement revenue, plus a 30% contribution
+              on 4% incremental sales. The model realises 35%, 70% and then 100% of these benefits.
+            </p>
+          </div>
+          <div>
+            <h2>Limitations</h2>
+            <p>
+              This simulation assumes a 25% tax rate, full tax relief on incremental losses and estimated
+              asset lives. Actual post-deal earnings also reflect changes in operations.
+            </p>
+          </div>
+        </section>
+        <section id="worksheets" class="reveal">
+          <h2>Workbook preview</h2>
+          <p>These sheets show the saved Excel results. Download the workbook to inspect formulas.</p>
+          <div
+            class="model-viewer"
+            data-model="UltraTech_Kesoram_WSP"
+            aria-label="UltraTech Cement × Kesoram Industries worksheets"
+            role="group"
+          ></div>
+        </section>
+        <div class="next">
+          <a href="../index.html#projects">← All projects</a>
+          <a href="dcf-valuation.html">Persistent Systems →</a>
         </div>
       </div>
-    </section>
-    <div id="worksheets"><div class="model-viewer" data-model="UltraTech_Kesoram_WSP" aria-label="UltraTech Cement × Kesoram Industries worksheets" role="group"></div></div>
-    <section class="project-body">
-      <aside class="project-aside">
-        <dl>
-          <div><dt>Companies</dt><dd>UltraTech Cement and Kesoram Industries</dd></div>
-          <div><dt>Analysis</dt><dd>Merger modelling and EPS accretion / dilution</dd></div>
-          <div><dt>Model baseline</dt><dd>FY24 earnings</dd></div>
-          <div><dt>Workbook</dt><dd>UltraTech_Kesoram_WSP.xlsx</dd></div>
-        </dl>
-      </aside>
-      <article class="project-content">
-        <section class="project-section">
-          <h2>Project overview</h2>
-          <p>An Excel-based merger model for UltraTech Cement and Kesoram Industries. It brings transaction terms, purchase price allocation, alternative funding structures and pro forma earnings into one analysis.</p>
-        </section>
-        <section class="project-section">
-          <h2>Methodology</h2>
-          <p>Start with FY24 earnings, apply the exchange ratio and purchase price allocation, then compare pro forma EPS with standalone EPS under alternative funding and synergy assumptions.</p>
-        </section>
-        <section class="project-section">
-          <h2>Model components</h2>
-          <p>The workbook includes transaction terms, purchase price allocation, an FY24 earnings baseline, funding cases, synergy assumptions, EPS accretion / dilution, break-even synergies and source notes.</p>
-        </section>
-        <section class="project-section">
-          <h2>Scenario framework</h2>
-          <p>The summary compares Year 1, Year 2, Year 3, run-rate and no-synergy cases. In the included stock-consideration base case, modelled EPS dilution narrows from 3.4% in Year 1 to 0.1% by Year 3 and run rate. These are workbook outputs under its stated assumptions.</p>
-        </section>
-      </article>
-    </section>
-  </main>
-  <footer class="project-footer">
-    <div class="project-footer-inner">
-      <span>Patlola Ramcharan Reddy</span>
-      <a href="../index.html#projects">View all projects</a>
-    </div>
-  </footer>
-</body>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <h2>Get in touch</h2>
+          <a href="mailto:Patlolaramcharanreddy@gmail.com"
+            ><svg class="i mail" aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M2 4h16v12H2zM2 5l8 6 8-6" /></svg
+            >Patlolaramcharanreddy@gmail.com</a
+          >
+          <a href="https://www.linkedin.com/in/patlolaramcharanreddy/" target="_blank" rel="noreferrer"
+            >LinkedIn
+            <svg class="i ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+          ></a>
+        </div>
+        <div class="end"><span>© Patlola Ramcharan Reddy</span><a href="#top">Back to top ↑</a></div>
+      </div>
+    </footer>
+  </body>
 </html>

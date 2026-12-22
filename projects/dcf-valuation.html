@@ -1,67 +1,164 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Persistent Systems company valuation using DCF, comparable companies and precedent transactions.">
-  <title>Persistent Systems Valuation | Patlola Ramcharan Reddy</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="project.css?v=models-4">
-  <link rel="stylesheet" href="viewer.css?v=renders-1">
-  <script defer src="viewer.js?v=renders-1"></script>
-</head>
-<body>
-  <header class="project-header">
-    <div class="project-header-inner">
-      <a href="../index.html">Patlola Ramcharan Reddy</a>
-      <a class="back-link" href="../index.html#projects">Back to projects</a>
-    </div>
-  </header>
-  <main>
-    <section class="project-hero">
-      <div class="project-hero-inner model-title">
-        <div>
-          <p class="project-category">Company valuation</p>
-          <h1>Persistent Systems</h1>
-          <a class="project-cta project-cta-light" href="Persistent_Systems_Project_2_Expanded.xlsx" download>Download Excel</a>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Persistent Systems | Patlola Ramcharan Reddy</title>
+    <meta
+      name="description"
+      content="How does my discounted cash flow valuation compare with the March 2026 market reference? My DCF values the shares at ₹1,753.85, 62.3% below the March 2026 reference."
+    />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script defer src="../script.js"></script>
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="viewer.css" />
+    <script defer src="models.js"></script>
+    <script defer src="scenario.js"></script>
+    <script defer src="viewer.js"></script>
+  </head>
+  <body id="top" class="case">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../index.html#top">PRR<span>Finance Portfolio</span></a>
+        <nav id="nav" aria-label="Primary">
+          <a href="../index.html#top">Overview</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#profile">About</a>
+          <a class="button" href="#contact"
+            >Get in touch
+            <svg class="i ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+          ></a>
+        </nav>
+        <button class="toggle" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false">
+          <svg class="i menu" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 6h16M2 14h16" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap sector1">
+        <section class="intro">
+          <div>
+            <div class="trail">
+              <a href="../index.html#projects">← Projects</a><span>/</span
+              ><span class="eyebrow">Equity valuation</span>
+            </div>
+            <h1>Persistent Systems</h1>
+            <p>How does my discounted cash flow valuation compare with the March 2026 market reference?</p>
+            <div class="actions">
+              <a
+                class="button primary"
+                href="Persistent_Systems_Valuation_Report_Clean.pdf"
+                target="_blank"
+                rel="noopener"
+                ><svg class="i book" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M3 2h9l5 5v11H3zM11 2v6h6m-10 3h6m-6 3h5" />
+                </svg>
+                Read report</a
+              >
+              <a class="button" href="Persistent_Systems_Project_2_Expanded.xlsx" download
+                ><svg class="i download" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M10 2v11m-5-5 5 5 5-5M2 13v4h16v-4" />
+                </svg>
+                Download Excel</a
+              >
+              <a class="preview" href="#worksheets">Worksheets ↓</a>
+            </div>
+          </div>
+          <div class="plate"></div>
+        </section>
+        <section class="finding">
+          <h2>My conclusion</h2>
+          <p>
+            My DCF estimate of <strong>₹1,753.85 per share</strong> is 62.3% below the ₹4,652.75 reference.
+            Even the highest DCF value in the workbook’s sensitivity table falls short. Peer and deal
+            benchmarks point in the same direction.
+          </p>
+        </section>
+        <section class="simulation" data-case="1" aria-label="Interactive scenario" hidden>
+          <div class="controls">
+            <div class="row">
+              <h2>Test assumptions</h2>
+              <button class="reset">
+                <svg class="i" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M3 3v5h5M3 8a7 7 0 1 1 0 5" />
+                </svg>
+                Reset
+              </button>
+            </div>
+            <div class="ranges"></div>
+            <p>
+              The chart holds WACC at your selected rate. The model retains the full precision of the
+              workbook’s cost of capital and adjusts reinvestment as growth changes.
+            </p>
+          </div>
+          <div class="results">
+            <div class="numbers" aria-live="polite" aria-atomic="true"></div>
+            <h3>DCF per share by terminal growth</h3>
+            <div class="chart"></div>
+            <p class="inspect">Hover, tap or focus a bar for details.</p>
+          </div>
+        </section>
+        <section class="notes reveal">
+          <div>
+            <h2>Approach</h2>
+            <p>
+              I forecast free cash flow to the firm through FY31, discounted it and added the present value of
+              subsequent cash flows. I then added cash, deducted debt and divided by shares outstanding. I
+              checked the result against listed peers and precedent deals.
+            </p>
+          </div>
+          <div>
+            <h2>Key assumptions</h2>
+            <p>
+              Revenue growth slows from 18% to 10% as EBIT margin rises from 16% to 17%. I used a 13.51%
+              weighted average cost of capital (WACC), 5% perpetual growth and 20% terminal return on invested
+              capital.
+            </p>
+          </div>
+          <div>
+            <h2>Limitations</h2>
+            <p>
+              This retrospective valuation uses FY26 results released after 31 March 2026. Terminal value
+              accounts for 69.4% of enterprise value. The source EV/EBITDA of 27.14× and the model’s 26.32×
+              remain unreconciled.
+            </p>
+          </div>
+        </section>
+        <section id="worksheets" class="reveal">
+          <h2>Workbook preview</h2>
+          <p>These sheets show the saved Excel results. Download the workbook to inspect formulas.</p>
+          <div
+            class="model-viewer"
+            data-model="Persistent_Systems_Project_2_Expanded"
+            aria-label="Persistent Systems worksheets"
+            role="group"
+          ></div>
+        </section>
+        <div class="next">
+          <a href="../index.html#projects">← All projects</a>
+          <a href="financial-modelling.html">Asian Paints →</a>
         </div>
       </div>
-    </section>
-    <div id="worksheets"><div class="model-viewer" data-model="Persistent_Systems_Project_2_Expanded" aria-label="Persistent Systems worksheets" role="group"></div></div>
-    <section class="project-body">
-      <aside class="project-aside">
-        <dl>
-          <div><dt>Company</dt><dd>Persistent Systems</dd></div>
-          <div><dt>Methods</dt><dd>DCF, trading comparables and precedent transactions</dd></div>
-          <div><dt>Financial period</dt><dd>FY26</dd></div>
-          <div><dt>Workbook</dt><dd>Persistent_Systems_Project_2_Expanded.xlsx</dd></div>
-        </dl>
-      </aside>
-      <article class="project-content">
-        <section class="project-section">
-          <h2>Project overview</h2>
-          <p>A company valuation workbook that brings together discounted cash flow, comparable-company and precedent-transaction approaches for Persistent Systems.</p>
-        </section>
-        <section class="project-section">
-          <h2>Methodology</h2>
-          <p>Discount forecast cash flows using the weighted average cost of capital. Compare the implied share value with estimates derived from peer and transaction multiples.</p>
-        </section>
-        <section class="project-section">
-          <h2>Model components</h2>
-          <p>The workbook contains a cost-of-capital and capital structure analysis, a DCF forecast, selected trading multiples, precedent transactions and a WACC / terminal-growth sensitivity table.</p>
-        </section>
-        <section class="project-section">
-          <h2>Reference and assumptions</h2>
-          <p>The workbook’s market reference is implied from March market capitalisation, not a quoted closing price. It also notes that the analysis uses FY26 results published after year-end. Valuation outputs depend on the assumptions documented in the model.</p>
-        </section>
-      </article>
-    </section>
-  </main>
-  <footer class="project-footer">
-    <div class="project-footer-inner">
-      <span>Patlola Ramcharan Reddy</span>
-      <a href="../index.html#projects">View all projects</a>
-    </div>
-  </footer>
-</body>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <h2>Get in touch</h2>
+          <a href="mailto:Patlolaramcharanreddy@gmail.com"
+            ><svg class="i mail" aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M2 4h16v12H2zM2 5l8 6 8-6" /></svg
+            >Patlolaramcharanreddy@gmail.com</a
+          >
+          <a href="https://www.linkedin.com/in/patlolaramcharanreddy/" target="_blank" rel="noreferrer"
+            >LinkedIn
+            <svg class="i ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+          ></a>
+        </div>
+        <div class="end"><span>© Patlola Ramcharan Reddy</span><a href="#top">Back to top ↑</a></div>
+      </div>
+    </footer>
+  </body>
 </html>

@@ -1,241 +1,177 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f4ef" />
-    <meta name="description" content="Patlola Ramcharan Reddy is a B.Com (Hons.) Banking & Finance student interested in financial markets, business analysis, valuation and corporate transactions." />
-    <title>Patlola Ramcharan Reddy — Banking &amp; Finance</title>
+    <title>Banking &amp; Finance | Patlola Ramcharan Reddy</title>
+    <meta
+      name="description"
+      content="Patlola Ramcharan Reddy · Banking &amp; Finance student at MAHE Bengaluru. Explore my M&amp;A, valuation and financial modelling projects."
+    />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=renders-1" />
-    <link rel="stylesheet" href="projects/viewer.css?v=renders-1" />
-    <script defer src="projects/viewer.js?v=renders-1"></script>
+    <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Patlola Ramcharan Reddy, home">
-        <span class="brand-mark">PR</span>
-        <span class="brand-name">Patlola Ramcharan Reddy</span>
-      </a>
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-        <a href="#profile">Profile</a>
-        <a href="#projects">Projects</a>
-        <a href="#focus">Focus</a>
-        <a class="nav-contact" href="#contact">Contact</a>
-      </nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
-        <span></span><span></span>
-      </button>
+  <body id="top" class="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top">PRR<span>Finance Portfolio</span></a>
+        <nav id="nav" aria-label="Primary">
+          <a href="#top">Overview</a>
+          <a href="#projects">Projects</a>
+          <a href="#profile">About</a>
+          <a class="button" href="#contact"
+            >Get in touch
+            <svg class="i ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+          ></a>
+        </nav>
+        <button class="toggle" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false">
+          <svg class="i menu" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 6h16M2 14h16" /></svg>
+        </button>
+      </div>
     </header>
-
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-main">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="availability-dot"></span> Banking &amp; Finance · Bengaluru, India</p>
-            <h1 id="hero-title"><span class="hero-name-first">Patlola</span> <span class="hero-name-second">Ramcharan</span> <em>Reddy</em></h1>
-            <p class="hero-lead">B.Com (Hons.) Banking &amp; Finance student interested in financial markets, business analysis, valuation and corporate transactions.</p>
-            <div class="hero-actions">
-              <a class="button button-dark" href="#projects">Explore project work</a>
-              <a class="button button-outline" href="assets/resume.pdf" download>Résumé</a>
-            </div>
-          </div>
-
-          <div class="hero-art" aria-hidden="true">
-            <div class="art-caption"><span>Finance &amp; analysis</span><span>MAHE · Bengaluru</span></div>
-            <svg class="analysis-visual" viewBox="0 0 640 520" fill="none">
-              <defs>
-                <linearGradient id="line-glow" x1="120" y1="410" x2="520" y2="110" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#8A9B82" />
-                  <stop offset="1" stop-color="#D1A66D" />
-                </linearGradient>
-              </defs>
-              <circle cx="322" cy="254" r="205" stroke="#D8D8CF" />
-              <circle cx="322" cy="254" r="157" stroke="#E1E0D8" stroke-dasharray="3 8" />
-              <path d="M75 366H565M75 285H565M75 204H565M75 123H565" stroke="#E3E2DA" />
-              <path d="M124 342L207 309L287 323L373 235L450 252L526 146" stroke="url(#line-glow)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="chart-line" />
-              <circle cx="124" cy="342" r="5" fill="#75866F" />
-              <circle cx="287" cy="323" r="5" fill="#75866F" />
-              <circle cx="373" cy="235" r="5" fill="#A99A79" />
-              <circle cx="526" cy="146" r="7" fill="#C18F59" />
-              <rect x="147" y="376" width="32" height="42" rx="8" fill="#D9DFD5" />
-              <rect x="201" y="352" width="32" height="66" rx="8" fill="#CBD5CA" />
-              <rect x="255" y="366" width="32" height="52" rx="8" fill="#D9DFD5" />
-              <rect x="309" y="315" width="32" height="103" rx="8" fill="#C5D0C2" />
-              <rect x="363" y="337" width="32" height="81" rx="8" fill="#D9DFD5" />
-              <rect x="417" y="284" width="32" height="134" rx="8" fill="#C5D0C2" />
-              <rect x="471" y="254" width="32" height="164" rx="8" fill="#B7C4B4" />
-            </svg>
-            <div class="art-label art-label-top"><span class="label-dot"></span> Financial analysis</div>
-            <div class="art-label art-label-bottom"><span class="label-dot label-dot-gold"></span> Valuation · M&amp;A</div>
-            <div class="art-index">A developing perspective<br />on corporate finance</div>
-          </div>
-        </div>
-        <div class="hero-meta" aria-label="Academic details">
-          <div><span>Degree</span><strong>B.Com (Hons.) Banking &amp; Finance</strong></div>
-          <div><span>Institution</span><strong>MAHE · Bengaluru</strong></div>
-          <div><span>Graduation</span><strong>Expected 2028</strong></div>
-        </div>
-        <div class="interest-strip" aria-label="Areas of interest">
-          <span class="strip-label">Current interests</span>
-          <span>Financial markets</span><i></i><span>Mergers &amp; acquisitions</span><i></i>
-          <span>Financial modelling</span><i></i><span>Business valuation</span><i></i>
-          <span>Corporate development</span>
-        </div>
-      </section>
-
-      <section class="section profile-section" id="profile" aria-labelledby="profile-title">
-        <div class="section-content">
-          <div class="section-heading">
-            <p class="eyebrow">A considered start</p>
-            <h2 id="profile-title">Curiosity about business.<br /><em>Discipline in the details.</em></h2>
-          </div>
-          <div class="profile-layout">
-            <p class="profile-intro">I am a finance student working toward a practical understanding of how businesses are valued, how transactions are assessed, and how clear analysis supports better decisions.</p>
-            <div class="profile-details">
-              <details class="profile-detail" open>
-                <summary><span>Education</span><b>01</b></summary>
-                <div class="detail-copy">
-                  <strong>Manipal Academy of Higher Education</strong>
-                  <p>B.Com (Hons.) Banking &amp; Finance · Bengaluru<br />Expected graduation: 2028</p>
-                </div>
-              </details>
-              <details class="profile-detail">
-                <summary><span>Finance community</span><b>02</b></summary>
-                <div class="detail-copy">
-                  <strong>Finnova — The Finance Club</strong>
-                  <p>Core Team, Technical team · August 2025 – August 2026.<br />Responsibilities and contributions can be added when available.</p>
-                </div>
-              </details>
-              <details class="profile-detail">
-                <summary><span>Certification</span><b>03</b></summary>
-                <div class="detail-copy">
-                  <strong>Bloomberg Market Concepts (BMC)</strong>
-                  <p>Completed. A foundational introduction to financial markets and key market concepts.</p>
-                </div>
-              </details>
-              <details class="profile-detail">
-                <summary><span>Areas of interest</span><b>04</b></summary>
-                <div class="detail-copy">
-                  <strong>Markets, business analysis &amp; transactions</strong>
-                  <p>Interested in financial markets, business analysis, valuation, M&amp;A and corporate transactions.</p>
-                </div>
-              </details>
-            </div>
+      <section class="hero">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="status eyebrow">Open to finance internships</p>
+          <h1>Patlola<br />Ramcharan Reddy</h1>
+          <p class="bio">
+            B.Com (Hons.) Banking &amp; Finance student<br />MAHE Bengaluru <span>·</span> Class of 2028
+          </p>
+          <div class="actions">
+            <a href="#projects" class="button primary"
+              >View projects
+              <svg class="i down" aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M10 3v14m-6-6 6 6 6-6" /></svg
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/patlolaramcharanreddy/"
+              target="_blank"
+              rel="noreferrer"
+              class="button"
+              ><svg class="in" viewBox="0 0 18 18" aria-hidden="true">
+                <rect width="18" height="18" rx="2" fill="currentColor" />
+                <path
+                  fill="white"
+                  d="M3 7h2.6v8H3zm1.3-4.1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M7.3 7h2.5v1.1c.6-.9 1.4-1.3 2.5-1.3 2 0 2.9 1.3 2.9 3.5V15h-2.6v-4.2c0-1.2-.4-1.7-1.3-1.7s-1.4.6-1.4 1.7V15H7.3Z"
+                />
+              </svg>
+              LinkedIn
+              <svg class="i ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+            ></a>
           </div>
         </div>
       </section>
-
-      <section class="section projects-section" id="projects" aria-labelledby="projects-title">
-        <div class="section-content">
-          <div class="section-heading projects-heading">
-            <div>
-              <p class="eyebrow">Project portfolio</p>
-              <h2 id="projects-title">Financial <em>models.</em></h2>
-            </div>
-            <p class="section-aside">Select a worksheet to explore each model. Enlarge the preview for a closer look or download the complete Excel workbook.</p>
+      <section class="wrap work" id="projects">
+        <div class="row">
+          <h2>Selected projects</h2>
+          <div class="modes" role="group" aria-label="Project layout">
+            <button aria-label="Grid view" title="Grid view" aria-pressed="true">
+              <svg class="i grid" aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z" />
+              </svg>
+            </button>
+            <button aria-label="List view" title="List view" aria-pressed="false">
+              <svg class="i list" aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M3 5h1m3 0h10M3 10h1m3 0h10M3 15h1m3 0h10" />
+              </svg>
+            </button>
           </div>
-          <div class="project-list">
-            <article class="project-feature">
-              <div class="project-copy">
-                <p class="project-kicker">M&amp;A accretion / dilution analysis</p>
-                <h3>UltraTech Cement × Kesoram Industries</h3>
-                <p>Compare standalone and combined EPS under different funding and synergy assumptions.</p>
-                <div class="project-actions">
-                  <a class="project-open" href="projects/ma-deal-analysis.html">View project</a>
-                  <a class="project-download" href="projects/UltraTech_Kesoram_WSP.xlsx" download>Download Excel</a>
-                </div>
+        </div>
+        <div class="cards">
+          <article class="card sector0">
+            <div class="plate"></div>
+            <div class="copy">
+              <p class="eyebrow">M&amp;A analysis</p>
+              <h3><a href="projects/ma-deal-analysis.html">UltraTech × Kesoram</a></h3>
+              <p>EPS dilution narrows from <b>3.38% to 0.12%</b> as synergies reach their full run rate.</p>
+              <div class="read">
+                View case study
+                <svg class="i right" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M3 10h14m-6-6 6 6-6 6" />
+                </svg>
               </div>
-              <div class="model-viewer" data-model="UltraTech_Kesoram_WSP" aria-label="UltraTech Cement × Kesoram Industries worksheets" role="group"></div>
-            </article>
-            <article class="project-feature">
-              <div class="project-copy">
-                <p class="project-kicker">Company valuation</p>
-                <h3>Persistent Systems</h3>
-                <p>Compare DCF, trading multiples and precedent transactions. Test how WACC and terminal growth affect valuation.</p>
-                <div class="project-actions">
-                  <a class="project-open" href="projects/dcf-valuation.html">View project</a>
-                  <a class="project-download" href="projects/Persistent_Systems_Project_2_Expanded.xlsx" download>Download Excel</a>
-                </div>
+            </div>
+          </article>
+          <article class="card sector1">
+            <div class="plate"></div>
+            <div class="copy">
+              <p class="eyebrow">Equity valuation</p>
+              <h3><a href="projects/dcf-valuation.html">Persistent Systems</a></h3>
+              <p>My DCF values the shares at <b>₹1,753.85</b>, 62.3% below the March 2026 reference.</p>
+              <div class="read">
+                View case study
+                <svg class="i right" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M3 10h14m-6-6 6 6-6 6" />
+                </svg>
               </div>
-              <div class="model-viewer" data-model="Persistent_Systems_Project_2_Expanded" aria-label="Persistent Systems worksheets" role="group"></div>
-            </article>
-            <article class="project-feature">
-              <div class="project-copy">
-                <p class="project-kicker">Three-statement financial model</p>
-                <h3>Asian Paints</h3>
-                <p>Follow operating assumptions through the three financial statements from FY27E to FY31E.</p>
-                <div class="project-actions">
-                  <a class="project-open" href="projects/financial-modelling.html">View project</a>
-                  <a class="project-download" href="projects/Asian_Paints_Revised.xlsx" download>Download Excel</a>
-                </div>
+            </div>
+          </article>
+          <article class="card sector2">
+            <div class="plate"></div>
+            <div class="copy">
+              <p class="eyebrow">Three-statement model</p>
+              <h3><a href="projects/financial-modelling.html">Asian Paints</a></h3>
+              <p>Operating revenue reaches <b>₹55,529 crore</b> by FY31E at 9.3% annualised growth.</p>
+              <div class="read">
+                View case study
+                <svg class="i right" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M3 10h14m-6-6 6 6-6 6" />
+                </svg>
               </div>
-              <div class="model-viewer" data-model="Asian_Paints_Revised" aria-label="Asian Paints worksheets" role="group"></div>
-            </article>
-          </div>
-          <p class="project-disclaimer">Previews show saved model results. Download the Excel workbooks to inspect formulas and assumptions.</p>
+            </div>
+          </article>
+        </div>
+        <div class="dots" role="group" aria-label="Go to project">
+          <button aria-label="UltraTech × Kesoram" aria-pressed="true"></button
+          ><button aria-label="Persistent Systems" aria-pressed="false"></button
+          ><button aria-label="Asian Paints" aria-pressed="false"></button>
         </div>
       </section>
-
-      <section class="section focus-section" id="focus" aria-labelledby="focus-title">
-        <div class="section-content">
-          <div class="section-heading">
-            <p class="eyebrow">Skills &amp; certifications</p>
-            <h2 id="focus-title">The foundations<br /><em>behind the work.</em></h2>
+      <section class="wrap about reveal" id="profile">
+        <div>
+          <h2>About me</h2>
+          <p>
+            I’m studying Banking &amp; Finance at Manipal Academy of Higher Education in Bengaluru. I use
+            financial statements to explore what drives a company’s value and how a deal changes earnings for
+            shareholders.
+          </p>
+        </div>
+        <dl id="focus">
+          <div>
+            <dt>Finance club</dt>
+            <dd>Finnova · Technical core team<br />August 2025 – August 2026</dd>
           </div>
-          <div class="focus-grid">
-            <article class="focus-item focus-item-featured">
-              <span class="focus-index">01 / Finance</span>
-              <h3>Analysis &amp; valuation</h3>
-              <p>Academic and project interests across core corporate finance topics.</p>
-              <ul><li>Financial Analysis</li><li>Financial Modelling</li><li>Business Valuation</li><li>Company Analysis</li><li>M&amp;A Analysis</li></ul>
-            </article>
-            <article class="focus-item">
-              <span class="focus-index">02 / Tools</span>
-              <h3>Clear, structured work</h3>
-              <p>Experience working with tools used to organize analysis and communicate findings.</p>
-              <div class="tool-pills"><span>Microsoft Excel</span><span>Microsoft PowerPoint</span></div>
-            </article>
-            <article class="focus-item">
-              <span class="focus-index">03 / Market learning</span>
-              <h3>Bloomberg Market Concepts</h3>
-              <p>Completed BMC, a foundational introduction to financial markets and key market concepts.</p>
-              <span class="completion-mark"><i></i> Completed</span>
-            </article>
+          <div>
+            <dt>Certification</dt>
+            <dd>Bloomberg Market Concepts</dd>
           </div>
-          <p class="focus-footnote">Finance topics are areas of focus and development—not claims of professional-level proficiency.</p>
-        </div>
-      </section>
-
-      <section class="contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="contact-copy">
-          <p class="eyebrow">Open to the next conversation</p>
-          <h2 id="contact-title">Let’s talk<br /><em>about what’s next.</em></h2>
-          <p>For professional enquiries or discussion of my academic work and finance projects, please get in touch.</p>
-        </div>
-        <div class="contact-links">
-          <a href="mailto:Patlolaramcharanreddy@gmail.com">
-            <span>Email · Send a message</span><strong>Patlolaramcharanreddy@gmail.com</strong>
-          </a>
-          <a href="https://www.linkedin.com/in/patlolaramcharanreddy/" target="_blank" rel="noreferrer">
-            <span>LinkedIn · Connect</span><strong>Patlola Ramcharan Reddy</strong>
-          </a>
-          <a href="assets/resume.pdf" download>
-            <span>Résumé</span><strong>Download PDF</strong>
-          </a>
-        </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Microsoft Excel and PowerPoint</dd>
+          </div>
+        </dl>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <span>© <b id="year"></b> Patlola Ramcharan Reddy</span>
-      <span>B.Com (Hons.) Banking &amp; Finance · MAHE</span>
-      <a href="#top">Back to top</a>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <h2>Get in touch</h2>
+          <a href="mailto:Patlolaramcharanreddy@gmail.com"
+            ><svg class="i mail" aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M2 4h16v12H2zM2 5l8 6 8-6" /></svg
+            >Patlolaramcharanreddy@gmail.com</a
+          >
+          <a href="https://www.linkedin.com/in/patlolaramcharanreddy/" target="_blank" rel="noreferrer"
+            >LinkedIn
+            <svg class="i ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+          ></a>
+        </div>
+        <div class="end"><span>© Patlola Ramcharan Reddy</span><a href="#top">Back to top ↑</a></div>
+      </div>
     </footer>
-
-    <script src="script.js?v=models-4"></script>
   </body>
 </html>

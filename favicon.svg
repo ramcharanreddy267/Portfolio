@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="8" fill="#0b1f33"/>
-  <path d="M17 14h30v6H24v9h20v6H24v15h-7V14Z" fill="#fff"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#10283e" rx="8"/><text x="4" y="34" fill="white" font-family="Georgia,serif" font-size="29">PR</text></svg>

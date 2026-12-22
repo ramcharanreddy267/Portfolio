@@ -1,9 +1,3 @@
-.model-title { display: block; min-height: 0; }
-#worksheets {
-  padding: 0 var(--gutter) 4vw;
-  background: var(--navy);
-  scroll-margin-top: 76px;
-}
 .model-viewer {
   min-width: 0;
   color: var(--ink);
@@ -11,12 +5,17 @@
   height: clamp(380px, 32vw, 456px);
   border: 1px solid var(--line);
 }
-.model-viewer:not(dialog), dialog.model-viewer[open] {
+.model-viewer:not(dialog),
+dialog.model-viewer[open] {
   display: flex;
   flex-direction: column;
 }
-#worksheets .model-viewer { height: 65vh; min-height: 360px; }
-.sheet-tools, .sheet-actions {
+#worksheets .model-viewer {
+  height: 65vh;
+  min-height: 360px;
+}
+.sheet-tools,
+.sheet-actions {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -35,18 +34,33 @@
   border: 0;
   white-space: nowrap;
 }
-.sheet-tools :is(button, select) { cursor: pointer; }
-.sheet-tools select { min-width: 0; padding-left: 0; text-overflow: ellipsis; }
+.sheet-tools :is(button, select) {
+  cursor: pointer;
+}
+.sheet-tools select {
+  min-width: 0;
+  padding-left: 0;
+  text-overflow: ellipsis;
+}
 .model-viewer :focus-visible {
   outline: 2px solid var(--copper);
   outline-offset: -2px;
 }
-.sheet-tools .sheet-toggle { border: 1px solid var(--line); }
-.sheet-tools :is(button,a):hover, .sheet-tools button[aria-pressed=true] {
+.sheet-tools .sheet-toggle {
+  border: 1px solid var(--line);
+}
+.sheet-tools :is(button, a):hover,
+.sheet-tools button[aria-pressed="true"] {
   box-shadow: inset 0 -2px var(--copper);
 }
-.sheet-actions button[aria-label] { font-size: 19px; }
-.sheet-actions output { min-width: 6ch; padding: 0; text-align: center; }
+.sheet-actions button[aria-label] {
+  font-size: 19px;
+}
+.sheet-actions output {
+  min-width: 6ch;
+  padding: 0;
+  text-align: center;
+}
 .sheet-scroll {
   flex: 1;
   min-height: 0;
@@ -60,7 +74,9 @@
   height: auto;
   cursor: zoom-in;
 }
-.sheet-open { overflow: hidden; }
+.sheet-open {
+  overflow: hidden;
+}
 dialog.model-viewer {
   position: fixed;
   inset: 0;
@@ -72,18 +88,48 @@ dialog.model-viewer {
   max-height: none;
   border: 0;
 }
-dialog .sheet-scroll { background: var(--navy); overscroll-behavior: contain; }
-dialog .sheet-scroll img { min-width: 0; margin: auto; cursor: auto; }
-dialog .sheet-tools { flex-wrap: wrap; }
-dialog .sheet-toggle { background: var(--navy); color: white; }
+dialog .sheet-scroll {
+  background: var(--navy);
+  overscroll-behavior: contain;
+}
+dialog .sheet-scroll img {
+  min-width: 0;
+  margin: auto;
+  cursor: auto;
+}
+dialog .sheet-tools {
+  flex-wrap: wrap;
+}
+dialog .sheet-toggle {
+  background: var(--navy);
+  color: white;
+}
 @media (max-width: 850px) {
-  dialog .sheet-actions { order: 1; width: 100%; justify-content: center; }
-  dialog .sheet-tools select { max-width: calc(100% - 165px); }
+  dialog .sheet-actions {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+  }
+  dialog .sheet-tools select {
+    max-width: calc(100% - 165px);
+  }
 }
 @media (max-width: 600px) {
-  .project-feature .model-viewer { height: 340px; }
-  .sheet-tools { padding: 6px; gap: 4px; }
-  .sheet-tools :is(button, select, a) { padding: 10px 5px; font-size: 12px; }
-  .sheet-scroll img { min-width: 840px; }
-  dialog .sheet-scroll img { min-width: 0; }
+  .project-feature .model-viewer {
+    height: 340px;
+  }
+  .sheet-tools {
+    padding: 6px;
+    gap: 4px;
+  }
+  .sheet-tools :is(button, select, a) {
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+  .sheet-scroll img {
+    min-width: 840px;
+  }
+  dialog .sheet-scroll img {
+    min-width: 0;
+  }
 }

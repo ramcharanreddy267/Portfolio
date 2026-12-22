@@ -1,67 +1,162 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Asian Paints three-statement financial model and five-year forecast.">
-  <title>Asian Paints Financial Model | Patlola Ramcharan Reddy</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="project.css?v=models-4">
-  <link rel="stylesheet" href="viewer.css?v=renders-1">
-  <script defer src="viewer.js?v=renders-1"></script>
-</head>
-<body>
-  <header class="project-header">
-    <div class="project-header-inner">
-      <a href="../index.html">Patlola Ramcharan Reddy</a>
-      <a class="back-link" href="../index.html#projects">Back to projects</a>
-    </div>
-  </header>
-  <main>
-    <section class="project-hero">
-      <div class="project-hero-inner model-title">
-        <div>
-          <p class="project-category">Three-statement financial model</p>
-          <h1>Asian Paints</h1>
-          <a class="project-cta project-cta-light" href="Asian_Paints_Revised.xlsx" download>Download Excel</a>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asian Paints | Patlola Ramcharan Reddy</title>
+    <meta
+      name="description"
+      content="How much can sales and cash flow grow if margins recover gradually? Operating revenue reaches ₹55,529 crore by FY31E at 9.3% annualised growth."
+    />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script defer src="../script.js"></script>
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="viewer.css" />
+    <script defer src="models.js"></script>
+    <script defer src="scenario.js"></script>
+    <script defer src="viewer.js"></script>
+  </head>
+  <body id="top" class="case">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../index.html#top">PRR<span>Finance Portfolio</span></a>
+        <nav id="nav" aria-label="Primary">
+          <a href="../index.html#top">Overview</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#profile">About</a>
+          <a class="button" href="#contact"
+            >Get in touch
+            <svg class="i ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+          ></a>
+        </nav>
+        <button class="toggle" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false">
+          <svg class="i menu" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 6h16M2 14h16" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap sector2">
+        <section class="intro">
+          <div>
+            <div class="trail">
+              <a href="../index.html#projects">← Projects</a><span>/</span
+              ><span class="eyebrow">Three-statement model</span>
+            </div>
+            <h1>Asian Paints</h1>
+            <p>How much can sales and cash flow grow if margins recover gradually?</p>
+            <div class="actions">
+              <a
+                class="button primary"
+                href="Asian_Paints_Research_Report_Chart_Corrected.pdf"
+                target="_blank"
+                rel="noopener"
+                ><svg class="i book" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M3 2h9l5 5v11H3zM11 2v6h6m-10 3h6m-6 3h5" />
+                </svg>
+                Read report</a
+              >
+              <a class="button" href="Asian_Paints_Revised.xlsx" download
+                ><svg class="i download" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M10 2v11m-5-5 5 5 5-5M2 13v4h16v-4" />
+                </svg>
+                Download Excel</a
+              >
+              <a class="preview" href="#worksheets">Worksheets ↓</a>
+            </div>
+          </div>
+          <div class="plate"></div>
+        </section>
+        <section class="finding">
+          <h2>My conclusion</h2>
+          <p>
+            I project operating revenue of <strong>₹55,529 crore in FY31</strong>, a 9.3% compound annual
+            increase from FY26. Free cash flow reaches ₹5,701 crore, while the EBITDA margin on sales recovers
+            to 18.3%, still below FY26.
+          </p>
+        </section>
+        <section class="simulation" data-case="2" aria-label="Interactive scenario" hidden>
+          <div class="controls">
+            <div class="row">
+              <h2>Test assumptions</h2>
+              <button class="reset">
+                <svg class="i" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M3 3v5h5M3 8a7 7 0 1 1 0 5" />
+                </svg>
+                Reset
+              </button>
+            </div>
+            <div class="ranges"></div>
+            <p>
+              H1 sales stay fixed. The margin control adjusts FY27 direct costs to target EBITDA as a share of
+              net sales. Later years retain the workbook’s growth and cost ratios.
+            </p>
+          </div>
+          <div class="results">
+            <div class="numbers" aria-live="polite" aria-atomic="true"></div>
+            <h3>Operating EBITDA · ₹ crore</h3>
+            <div class="chart"></div>
+            <p class="inspect">Hover, tap or focus a bar for details.</p>
+          </div>
+        </section>
+        <section class="notes reveal">
+          <div>
+            <h2>Approach</h2>
+            <p>
+              I linked the income statement, balance sheet and cash flow statement. Sales drive costs and
+              working capital. I deducted capital spending from operating cash flow to estimate free cash
+              flow.
+            </p>
+          </div>
+          <div>
+            <h2>Key assumptions</h2>
+            <p>
+              I held reported first-half FY27 sales fixed. Growth slows to 10% in the second half and reaches
+              7.5% in FY31. Direct costs fall from 57.4% to 56.7% of operating revenue over the forecast.
+            </p>
+          </div>
+          <div>
+            <h2>Limitations</h2>
+            <p>
+              These are my estimates. The forecast holds inventory and collection days constant and excludes
+              exceptional items and share issues. Slower collections would reduce cash generation.
+            </p>
+          </div>
+        </section>
+        <section id="worksheets" class="reveal">
+          <h2>Workbook preview</h2>
+          <p>These sheets show the saved Excel results. Download the workbook to inspect formulas.</p>
+          <div
+            class="model-viewer"
+            data-model="Asian_Paints_Revised"
+            aria-label="Asian Paints worksheets"
+            role="group"
+          ></div>
+        </section>
+        <div class="next">
+          <a href="../index.html#projects">← All projects</a>
+          <a href="ma-deal-analysis.html">UltraTech × Kesoram →</a>
         </div>
       </div>
-    </section>
-    <div id="worksheets"><div class="model-viewer" data-model="Asian_Paints_Revised" aria-label="Asian Paints worksheets" role="group"></div></div>
-    <section class="project-body">
-      <aside class="project-aside">
-        <dl>
-          <div><dt>Company</dt><dd>Asian Paints</dd></div>
-          <div><dt>Model</dt><dd>Integrated three-statement forecast</dd></div>
-          <div><dt>Forecast period</dt><dd>FY27E–FY31E</dd></div>
-          <div><dt>Workbook</dt><dd>Asian_Paints_Revised.xlsx</dd></div>
-        </dl>
-      </aside>
-      <article class="project-content">
-        <section class="project-section">
-          <h2>Project overview</h2>
-          <p>An integrated financial model for Asian Paints, linking the income statement, balance sheet and cash flow statement to a five-year operating forecast.</p>
-        </section>
-        <section class="project-section">
-          <h2>Methodology</h2>
-          <p>Use FY25 and FY26 actuals as the starting point for the operating forecast. Link the supporting schedules to the three statements and check that assets balance against liabilities and equity.</p>
-        </section>
-        <section class="project-section">
-          <h2>Model components</h2>
-          <p>The workbook includes FY25A and FY26A historical figures, FY27E–FY31E estimates, operating assumptions, detailed schedules and source notes. Forecast assumptions are documented in the model.</p>
-        </section>
-        <section class="project-section">
-          <h2>Forecast context</h2>
-          <p>FY27E through FY31E are model estimates, not reported results. The workbook preview separates those estimates from the historical actual periods.</p>
-        </section>
-      </article>
-    </section>
-  </main>
-  <footer class="project-footer">
-    <div class="project-footer-inner">
-      <span>Patlola Ramcharan Reddy</span>
-      <a href="../index.html#projects">View all projects</a>
-    </div>
-  </footer>
-</body>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <h2>Get in touch</h2>
+          <a href="mailto:Patlolaramcharanreddy@gmail.com"
+            ><svg class="i mail" aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M2 4h16v12H2zM2 5l8 6 8-6" /></svg
+            >Patlolaramcharanreddy@gmail.com</a
+          >
+          <a href="https://www.linkedin.com/in/patlolaramcharanreddy/" target="_blank" rel="noreferrer"
+            >LinkedIn
+            <svg class="i ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+          ></a>
+        </div>
+        <div class="end"><span>© Patlola Ramcharan Reddy</span><a href="#top">Back to top ↑</a></div>
+      </div>
+    </footer>
+  </body>
 </html>
