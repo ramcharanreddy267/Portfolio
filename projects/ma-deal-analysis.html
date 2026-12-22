@@ -10,15 +10,16 @@
     />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../styles.css?v=currency1" />
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../styles.css?v=theme1" />
     <script defer src="../script.js"></script>
-    <link rel="stylesheet" href="project.css" />
-    <link rel="stylesheet" href="viewer.css" />
+    <link rel="stylesheet" href="project.css?v=theme1" />
+    <link rel="stylesheet" href="viewer.css?v=theme1" />
     <script defer src="models.js"></script>
     <script defer src="scenario.js"></script>
     <script defer src="analysis.js"></script>
     <script defer src="viewer.js"></script>
-    <script defer src="../currency.js"></script>
+    <script defer src="../currency.js?v=theme1"></script>
   </head>
   <body id="top" class="case">
     <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +35,15 @@
             <svg class="i ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
           ></a>
         </nav>
+        <button type="button" class="theme-toggle" aria-label="Switch color theme">
+          <svg class="i moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z" />
+          </svg>
+          <svg class="i sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+          </svg>
+        </button>
         <button class="toggle" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false">
           <svg class="i menu" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 6h16M2 14h16" /></svg>
         </button>

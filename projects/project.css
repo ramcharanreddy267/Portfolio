@@ -81,7 +81,7 @@
 }
 .simulation {
   scroll-margin-top: 20px;
-  background: white;
+  background: var(--surface);
   box-shadow: 0 4px 18px #1b324409;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -135,14 +135,14 @@
   height: 34px;
   appearance: none;
   accent-color: var(--teal);
-  background: linear-gradient(to right, var(--teal) var(--fill), #dde6e5 var(--fill)) left center / 100% 5px
-    no-repeat;
+  background: linear-gradient(to right, var(--teal) var(--fill), var(--rail, #dde6e5) var(--fill)) left
+    center / 100% 5px no-repeat;
 }
 .field input::-webkit-slider-thumb {
   appearance: none;
   border-radius: 50%;
   background: var(--teal);
-  border: 3px solid white;
+  border: 3px solid var(--surface);
   width: 21px;
   height: 21px;
   box-shadow:
@@ -152,7 +152,7 @@
 .field input::-moz-range-thumb {
   border-radius: 50%;
   background: var(--teal);
-  border: 3px solid white;
+  border: 3px solid var(--surface);
   width: 16px;
   height: 16px;
   box-shadow: 0 0 0 1px var(--teal);
@@ -204,13 +204,13 @@
 }
 .track {
   position: relative;
-  background: #eff3f4;
+  background: var(--bar-track, #eff3f4);
   border-radius: 3px;
   height: 15px;
 }
 .track i {
   position: absolute;
-  background: #365670;
+  background: var(--bar, #365670);
   height: 100%;
   border-radius: 3px;
   transition:
@@ -235,7 +235,7 @@
   font-weight: 700;
 }
 .chart .inspected {
-  background: #eef7f4;
+  background: var(--hover, #eef7f4);
 }
 .case .inspect {
   margin-top: 10px;
@@ -397,4 +397,15 @@
   .trail .eyebrow {
     letter-spacing: 0.04em;
   }
+}
+
+[data-theme="dark"] .case {
+  --rail: #536b7c;
+  --bar-track: #2c4353;
+  --bar: #9cc7ec;
+  --hover: #224340;
+}
+[data-theme="dark"] .case main p:not(.point, .inspect.shown),
+[data-theme="dark"] .study li {
+  color: var(--muted);
 }

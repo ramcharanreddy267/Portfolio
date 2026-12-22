@@ -21,13 +21,21 @@
     frame,
     lastPaint = 0;
   let pointer = null;
-  const fade = 300;
+  const fade = 240;
+  const interval = () => 1000 + Math.random() * 2000;
+  let ink, glow;
+  function palette() {
+    const style = getComputedStyle(document.documentElement);
+    ink = style.getPropertyValue("--grid-ink").trim();
+    glow = style.getPropertyValue("--grid-glow").trim();
+    for (const cell of cells) paint(cell, 1, cell.lit);
+  }
   const randomIndex = (n) => Math.floor(Math.random() * n);
 
   function paint(cell, opacity = 1, light = 0) {
     const { x, y } = cell;
     ctx.clearRect(x, y, pitch, pitch);
-    ctx.fillStyle = light ? "#008573" : "#23465a";
+    ctx.fillStyle = light ? glow : ink;
     ctx.globalAlpha = (cell.ink + light * 0.56) * opacity;
     ctx.fillText(symbols[cell.index], x + pitch / 2, y + pitch / 2);
     cell.lit = light;
@@ -56,8 +64,8 @@
           x,
           y,
           index: randomIndex(symbols.length),
-          ink: 0.095 + Math.random() * 0.055,
-          due: now + Math.random() * 6000,
+          ink: 0.145 + Math.random() * 0.06,
+          due: now + interval() - fade / 2,
           switched: false,
         };
         cells.push(cell);
@@ -93,7 +101,8 @@
           opacity = Math.abs((2 * elapsed) / fade - 1);
         } else {
           cell.switched = false;
-          cell.due = now + 1800 + Math.random() * 6900;
+          // Measure between fade starts so the fade itself adds no delay.
+          cell.due = Math.max(cell.due + interval(), now + fade);
         }
       }
       paint(cell, opacity, light);
@@ -122,13 +131,15 @@
     const now = performance.now();
     for (const cell of cells) {
       if (cell.due <= now) {
-        cell.due = now + Math.random() * 6000;
+        cell.due = now + interval() - fade / 2;
         cell.switched = false;
         paint(cell);
       }
     }
     frame = requestAnimationFrame(animate);
   }
+  palette();
+  window.addEventListener("themechange", palette);
   layout();
   new ResizeObserver(layout).observe(canvas);
   window.addEventListener("resize", layout, { passive: true });
