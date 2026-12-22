@@ -20,9 +20,11 @@ document.addEventListener("focusin", (e) => {
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = matchMedia("(hover:hover) and (pointer:fine)");
+const header = document.querySelector("header");
 const sections = [...nav.querySelectorAll("a")];
 const isHome = document.body.classList.contains("home");
 function activeSection() {
+  header.classList.toggle("scrolled", scrollY > 8);
   let current = isHome ? 0 : 1;
   if (isHome) {
     if (document.querySelector("#projects").getBoundingClientRect().top < 150) current = 1;
@@ -81,8 +83,9 @@ if (isHome) {
 
   hero.onpointermove = (e) => {
     if (reduced.matches || !finePointer.matches) return;
-    hero.style.setProperty("--x", e.clientX + "px");
-    hero.style.setProperty("--y", e.clientY - hero.getBoundingClientRect().y + "px");
+    const rect = hero.getBoundingClientRect();
+    hero.style.setProperty("--x", e.clientX - rect.left + "px");
+    hero.style.setProperty("--y", e.clientY - rect.top + "px");
   };
   for (const card of projects) {
     card.onpointermove = (e) => {

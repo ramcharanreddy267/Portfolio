@@ -140,7 +140,15 @@
       bar.style.height = (100 * v) / peak + "%";
       bars.append(bar);
     });
-    b.append(bars, labels[i]);
+    b.append(bars);
+    if (label.startsWith("EV/")) {
+      const caption = document.createElement("span");
+      caption.className = "multiple-label";
+      caption.append("EV/", document.createElement("wbr"), label.slice(3));
+      b.append(caption);
+    } else {
+      b.append(label);
+    }
     b.onfocus = b.onclick = () => highlight(i);
     b.onpointerenter = (e) => {
       if (e.pointerType === "mouse") highlight(i);

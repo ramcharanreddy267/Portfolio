@@ -6,7 +6,7 @@
   gap: 5%;
 }
 .intro {
-  padding-block: 50px 42px;
+  padding: var(--pad);
   grid-template-columns: 1.6fr 1fr;
   align-items: center;
 }
@@ -22,7 +22,7 @@
   gap: 14px;
 }
 .trail > span:first-of-type {
-  color: #91a0aa;
+  color: var(--muted);
   font-weight: 400;
 }
 .case h1 {
@@ -42,7 +42,7 @@
   margin-top: 24px;
 }
 .preview {
-  margin-left: 8px;
+  margin-left: 4px;
 }
 .intro .plate {
   border-radius: 12px;
@@ -58,9 +58,9 @@
   text-underline-offset: 4px;
 }
 .finding {
-  grid-template-columns: 22% 1fr;
-  border-block: 1px solid var(--line);
-  padding: 32px 0;
+  grid-template-columns: minmax(190px, 22%) 1fr;
+  padding: var(--pad);
+  align-items: start;
 }
 .finding p {
   font-size: 18px;
@@ -80,16 +80,15 @@
   gap: 0;
 }
 .simulation {
-  scroll-margin-top: 20px;
+  scroll-margin-top: 2px;
   background: var(--panel);
   box-shadow: 0 4px 18px #1b324409;
   border: 1px solid var(--line);
   border-radius: 14px;
-  margin: 40px 0;
 }
 .controls,
 .results {
-  padding: clamp(24px, 2.6vw, 40px);
+  padding: var(--pad);
 }
 .controls {
   border-right: 1px solid var(--line);
@@ -248,8 +247,7 @@
 .notes {
   grid-template-columns: repeat(3, 1fr);
   gap: 4%;
-  padding-block: 16px 48px;
-  border-bottom: 1px solid var(--line);
+  padding: var(--pad);
 }
 .notes p {
   margin-top: 14px;
@@ -258,14 +256,15 @@
   display: flex;
   gap: 10px;
   justify-content: space-between;
-  padding-block: 32px 56px;
+  padding: 18px var(--pad);
+  align-items: center;
 }
 .next a:last-child {
   text-align: right;
 }
 @media (max-width: 1000px) {
   .intro {
-    grid-template-columns: 1.6fr 1fr;
+    grid-template-columns: 1.65fr 1fr;
     gap: 2%;
   }
   .intro .plate {
@@ -294,21 +293,18 @@
   .notes,
   .finding,
   .simulation:not([hidden]) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
   .intro .plate {
     display: none;
   }
-  .intro {
-    padding: 28px 0;
-  }
+
   .case h1 {
-    font-size: clamp(36px, 8vw, 46px);
+    font-size: clamp(30px, 8.4vw, 46px);
     margin: 22px 0 12px;
   }
   .finding {
-    padding: 24px 0;
     gap: 12px;
   }
   .finding p,
@@ -324,23 +320,17 @@
     margin: 15px 0 0;
   }
   .notes {
-    gap: 26px;
-    padding: 8px 0 30px;
+    gap: 18px;
   }
   .notes p {
     margin-top: 10px;
   }
-  .simulation {
-    margin: 25px 0;
-  }
+
   .case .inspect {
-    min-height: 42px;
+    min-height: 40px;
   }
   .chart button {
     min-height: 42px;
-  }
-  .next {
-    padding-bottom: 36px;
   }
 }
 @media (max-width: 520px) {
@@ -352,17 +342,12 @@
   .intro .actions {
     gap: 8px;
   }
-  .preview {
-    padding-top: 8px;
-    width: 100%;
-  }
+
   .controls,
   .results {
-    padding: 18px;
+    padding: var(--pad);
   }
-  .results {
-    padding-bottom: 10px;
-  }
+
   .numbers {
     font-size: 12px;
   }
@@ -408,4 +393,118 @@
 [data-theme="dark"] .case main p:not(.point, .inspect.shown),
 [data-theme="dark"] .study li {
   color: var(--muted);
+}
+.case main > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+  padding-top: var(--space);
+}
+.case main > .wrap > *,
+.controls,
+.results {
+  min-width: 0;
+}
+.finding {
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent), var(--panel);
+}
+.finding h2,
+.case main .sensitivity .eyebrow {
+  color: var(--accent);
+}
+.case .intro .actions {
+  gap: 10px;
+}
+.case .intro .preview {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.case .intro p {
+  text-wrap: pretty;
+}
+.numbers > div {
+  min-width: 0;
+}
+.case .inspect {
+  min-height: 21px;
+}
+.notes > div + div {
+  padding-left: clamp(16px, 2.4vw, 36px);
+  border-left: 1px solid var(--line);
+}
+.notes {
+  gap: clamp(16px, 2.4vw, 36px);
+}
+.next a {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+}
+.next a:last-child {
+  justify-content: end;
+}
+@media (max-width: 1050px) and (min-width: 801px) {
+  .case .intro .actions {
+    gap: 8px;
+  }
+  .case .intro .button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .preview {
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .notes > div + div {
+    padding: 18px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .intro .actions {
+    margin-top: 18px;
+  }
+  .case .inspect {
+    min-height: 40px;
+  }
+}
+@media (max-width: 540px) {
+  .case .intro .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .case .intro .preview {
+    grid-column: 1/-1;
+    justify-content: center;
+    margin: 0;
+    min-height: 36px;
+    font-size: 14px;
+  }
+  .case .intro {
+    padding-bottom: calc(var(--pad) - 6px);
+  }
+  .case .next {
+    padding-block: 12px;
+  }
+  .case main h2 {
+    font-size: 27px;
+  }
+  .case main p:not(.point, .unit, .inspect, .eyebrow, .controls p) {
+    font-size: 15.5px;
+  }
+  .case h1 {
+    margin-top: 16px;
+  }
+  .numbers strong {
+    font-size: clamp(16px, 5vw, 24px);
+  }
+  .field output {
+    font-size: 13px;
+  }
+  .field {
+    font-size: 13px;
+  }
 }

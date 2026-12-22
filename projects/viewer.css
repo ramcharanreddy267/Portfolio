@@ -6,14 +6,14 @@
   grid-template-columns: repeat(3, 1fr);
 }
 .highlights {
-  margin-bottom: 32px;
+  gap: var(--space);
 }
 .highlights div {
   background: var(--panel);
   border: 1px solid var(--line);
   border-top: 3px solid var(--accent);
   border-radius: 10px;
-  padding: 26px;
+  padding: var(--pad);
 }
 .highlights strong {
   display: block;
@@ -31,8 +31,8 @@
 .study {
   grid-template-columns: 1fr 1fr;
   gap: 6%;
-  padding: 46px 0;
-  border-bottom: 1px solid var(--line);
+  padding: var(--pad);
+  align-items: center;
 }
 .study h2,
 .sensitivity h2 {
@@ -54,8 +54,7 @@
   padding-left: 22px;
 }
 .study.process {
-  padding-bottom: 18px;
-  border: none;
+  align-items: start;
 }
 .series,
 .legend,
@@ -89,7 +88,7 @@
   font-weight: 600;
   border-radius: 5px;
 }
-.series button span {
+.series button span:first-child {
   display: flex;
   height: 156px;
   align-items: end;
@@ -131,7 +130,7 @@
 }
 /* Financial tables */
 .sensitivity {
-  margin: 0 0 42px;
+  padding: var(--pad);
 }
 .sensitivity .eyebrow {
   margin-bottom: 10px;
@@ -140,7 +139,7 @@
   position: relative;
   overflow: auto;
   border: 1px solid var(--line);
-  background: var(--panel);
+  background: var(--surface);
   border-radius: 10px;
   max-height: 60vh;
 }
@@ -232,7 +231,7 @@
 }
 #worksheets,
 #report {
-  padding-top: 40px;
+  padding: var(--pad);
 }
 #worksheets .row,
 #report .row {
@@ -309,7 +308,7 @@
 }
 .paper {
   overflow: auto;
-  background: #dfe6e955;
+  background: #e8eeef;
   height: min(69vh, 940px);
   height: min(69dvh, 940px);
   padding-block: 14px;
@@ -372,9 +371,9 @@ html:has(#report dialog[open]) {
 }
 @media (max-width: 900px) {
   .study {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 22px;
-    padding: 32px 0;
+    align-items: start;
   }
   .highlights {
     gap: 10px;
@@ -387,7 +386,6 @@ html:has(#report dialog[open]) {
   .highlights {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-bottom: 24px;
   }
   .highlights div {
     padding: 16px 12px;
@@ -421,8 +419,8 @@ html:has(#report dialog[open]) {
     min-width: 61px;
   }
   .paper {
-    height: min(60vh, 125vw);
-    height: min(60dvh, 125vw);
+    height: min(57vh, calc((92vw - 2 * var(--pad) - 4px) * 1.414));
+    height: min(57dvh, calc((92vw - 2 * var(--pad) - 4px) * 1.414));
     padding-block: 0;
   }
   .series button {
@@ -446,9 +444,7 @@ html:has(#report dialog[open]) {
   #worksheets select {
     width: 100%;
   }
-  .intro .actions {
-    gap: 10px;
-  }
+
   .case .intro .button {
     padding-inline: 8px;
   }
@@ -485,9 +481,152 @@ html:has(#report dialog[open]) {
   color: var(--ink);
 }
 [data-theme="dark"] .paper {
-  background: #08121b66;
+  background: #0c1925;
 }
 /* Render the paper and its ink together, preserving the original source pages. */
 [data-theme="dark"] .paper img {
   filter: invert(1) hue-rotate(180deg) contrast(0.84);
+}
+.study li:last-child {
+  padding-bottom: 0;
+}
+.study > section + section {
+  position: relative;
+}
+.study > section + section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -6.38%;
+  border-left: 1px solid var(--line);
+}
+.study .point {
+  min-height: 2.8em;
+  line-height: 1.4;
+}
+.series button {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.series button span:first-child {
+  width: 100%;
+}
+#report .row {
+  margin-bottom: var(--space);
+}
+.highlights div {
+  border-radius: var(--radius);
+}
+.reader-tools button,
+.reader select {
+  background: var(--surface);
+}
+@media (max-width: 900px) {
+  .study {
+    gap: var(--pad);
+  }
+  .study > section + section {
+    padding-top: var(--pad);
+    border-top: 1px solid var(--line);
+  }
+  .study > section + section::before {
+    display: none;
+  }
+  .series button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 650px) {
+  .highlights {
+    gap: 12px;
+  }
+  .highlights div {
+    padding: 16px 14px;
+  }
+  .highlights span {
+    display: block;
+    margin-top: 3px;
+  }
+  .reader-tools {
+    padding: 10px;
+    gap: 8px;
+  }
+  .reader-tools > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .reader-tools button {
+    min-width: 42px;
+  }
+  .reader-tools button[data-action="expand"] {
+    flex: 1;
+    max-width: 110px;
+  }
+  .reader-tools label {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .reader-tools select {
+    padding-inline: 9px;
+  }
+  .series button {
+    font-size: clamp(10px, 2.5vw, 13px);
+    line-height: 1.35;
+  }
+  .legend {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .case main .point {
+    font-size: 13px;
+    min-height: 3em;
+  }
+  #worksheets .row {
+    gap: 12px;
+  }
+  .formula {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .scrollbox tr > th:first-child {
+    max-width: 115px;
+    min-width: 88px;
+  }
+}
+@media (max-width: 380px) {
+  .reader-tools button {
+    min-width: 36px;
+  }
+  .reader-tools button[data-action="expand"] {
+    padding-inline: 4px;
+  }
+  .highlights div {
+    padding: 13px 10px;
+  }
+  .highlights strong {
+    font-size: 20px;
+  }
+}
+
+/* Keep neighbouring valuation labels apart on small screens. */
+@media (max-width: 440px) {
+  .sector1 .series button {
+    font-size: clamp(10px, 2.8vw, 11px);
+  }
+  .multiple-label {
+    text-wrap: balance;
+    padding-inline: 3px;
+  }
+  .sector1 .series button:nth-child(3),
+  .sector1 .series button:nth-child(4) {
+    flex: 1.12;
+  }
+  .sector1 .series button:nth-child(2),
+  .sector1 .series button:nth-child(5) {
+    flex: 0.85;
+  }
 }
