@@ -98,17 +98,49 @@ if (isHome) {
   }
 }
 
-if ("IntersectionObserver" in window && !reduced.matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries)
-      if (entry.isIntersecting) {
-        entry.target.classList.remove("pending");
-        observer.unobserve(entry.target);
-      }
-  });
-  for (const block of document.querySelectorAll(".reveal, .cards")) {
-    if (block.getBoundingClientRect().top < innerHeight) continue;
-    block.classList.add("pending", "reveal");
-    observer.observe(block);
+// Only animate items as they come into view. A failed or unsupported animation
+// cannot leave a hidden class or inline styles behind.
+if ("IntersectionObserver" in window && Element.prototype.animate) {
+  const running = new Set();
+  const delays = new WeakMap();
+  function rise(element) {
+    const animation = element.animate(
+      [
+        { opacity: 0, translate: "0 14px", filter: "blur(4px)" },
+        { opacity: 1, translate: "0 0", filter: "blur(0px)" },
+      ],
+      {
+        duration: 420,
+        delay: delays.get(element),
+        easing: "cubic-bezier(.2,.72,.24,1)",
+        fill: "backwards",
+      },
+    );
+    running.add(animation);
+    animation.onfinish = animation.oncancel = () => running.delete(animation);
   }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (reduced.matches || target.contains(document.activeElement)) continue;
+        rise(target);
+      }
+    },
+    { rootMargin: "0px 0px 12px" },
+  );
+  const groups = document.querySelectorAll(".home main > section, .case main > .wrap > *, footer > .wrap");
+  for (const group of groups) {
+    const items = group.matches(".work")
+      ? group.querySelectorAll(".row, .card")
+      : group.querySelectorAll(":scope > :not(.sky, dialog)");
+    items.forEach((item, i) => {
+      delays.set(item, Math.min(i, 3) * 45);
+      observer.observe(item);
+    });
+  }
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) for (const animation of running) animation.cancel();
+  });
 }

@@ -13,18 +13,17 @@
     return;
   }
   document.body.prepend(canvas);
-  const footer = document.querySelector("footer");
+
   const fade = 240;
   const random = (n) => Math.floor(Math.random() * n);
   const interval = () => 1000 + random(2000);
   let cells = [],
     columns,
     pitch,
-    scale,
-    footerY;
+    scale;
   let ink,
-    bright,
     glow,
+    boost,
     pointer,
     frame,
     lastPaint = 0;
@@ -32,10 +31,9 @@
 
   function paint(cell, opacity = 1, light = 0) {
     const { x, y } = cell;
-    const navy = y + pitch / 2 >= footerY;
     ctx.clearRect(x, y, pitch, pitch);
-    ctx.fillStyle = navy ? (light ? "#8affb0" : bright) : light ? glow : ink;
-    const strength = !navy && ink !== bright ? cell.ink + 0.07 : cell.ink;
+    ctx.fillStyle = light ? glow : ink;
+    const strength = cell.ink + boost;
     ctx.globalAlpha = (strength + light * 0.38) * opacity;
     ctx.fillText(symbols[cell.index], x + pitch / 2, y + pitch / 2);
     if (light) lit.add(cell);
@@ -45,8 +43,8 @@
 
   function palette() {
     const style = getComputedStyle(document.documentElement);
+    boost = document.documentElement.dataset.theme === "light" ? 0.13 : 0;
     ink = style.getPropertyValue("--grid-ink").trim();
-    bright = style.getPropertyValue("--grid-bright").trim();
     glow = style.getPropertyValue("--grid-glow").trim();
     for (const cell of cells) paint(cell);
   }
@@ -70,12 +68,10 @@
     scale = size / step;
     const w = Math.round(width * scale),
       h = Math.round(height * scale);
-    const edge = footer ? footer.offsetTop * scale : Infinity;
-    if (w === canvas.width && h === canvas.height && edge === footerY && size === pitch) return;
+    if (w === canvas.width && h === canvas.height && size === pitch) return;
     canvas.width = w;
     canvas.height = h;
     pitch = size;
-    footerY = edge;
     ctx.font = Math.round((phone ? 10 : 11) * scale) + "px Currency";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -166,7 +162,6 @@
   layout();
   const observer = new ResizeObserver(layout);
   observer.observe(canvas);
-  if (footer) observer.observe(footer);
   window.addEventListener("themechange", palette);
   window.addEventListener("resize", layout, { passive: true });
   window.addEventListener("pointermove", illuminate, { passive: true });

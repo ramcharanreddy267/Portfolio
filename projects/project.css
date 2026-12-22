@@ -6,7 +6,6 @@
   gap: 5%;
 }
 .intro {
-  padding: var(--pad);
   grid-template-columns: 1.6fr 1fr;
   align-items: center;
 }
@@ -45,10 +44,8 @@
   margin-left: 4px;
 }
 .intro .plate {
-  border-radius: 12px;
   background-size: auto 305%;
   aspect-ratio: 2;
-  box-shadow: inset 0 0 0 1px #10263e1a;
 }
 .preview:hover,
 .trail a:hover,
@@ -59,7 +56,6 @@
 }
 .finding {
   grid-template-columns: minmax(190px, 22%) 1fr;
-  padding: var(--pad);
   align-items: start;
 }
 .finding p {
@@ -76,22 +72,11 @@
   margin-top: 4px;
 }
 .simulation:not([hidden]) {
-  grid-template-columns: 40% minmax(0, 1fr);
-  gap: 0;
+  grid-template-columns: 37% minmax(0, 1fr);
+  gap: 6%;
 }
 .simulation {
   scroll-margin-top: 2px;
-  background: var(--panel);
-  box-shadow: 0 4px 18px #1b324409;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-}
-.controls,
-.results {
-  padding: var(--pad);
-}
-.controls {
-  border-right: 1px solid var(--line);
 }
 .case main .controls h2 {
   font-size: clamp(24px, 2vw, 31px);
@@ -139,22 +124,18 @@
 }
 .field input::-webkit-slider-thumb {
   appearance: none;
+  border: 0;
   border-radius: 50%;
   background: var(--teal);
-  border: 3px solid var(--surface);
   width: 21px;
   height: 21px;
-  box-shadow:
-    0 0 0 1px var(--teal),
-    0 1px 6px #08344945;
 }
 .field input::-moz-range-thumb {
+  border: 0;
   border-radius: 50%;
   background: var(--teal);
-  border: 3px solid var(--surface);
   width: 16px;
   height: 16px;
-  box-shadow: 0 0 0 1px var(--teal);
 }
 .field input:active {
   cursor: grabbing;
@@ -184,8 +165,6 @@
   font: 650 15px var(--sans);
   letter-spacing: 0;
   margin: 18px 0 6px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
 }
 .chart button {
   display: grid;
@@ -204,14 +183,12 @@
 .track {
   position: relative;
   background: var(--bar-track, #eff3f4);
-  border-radius: 3px;
   height: 15px;
 }
 .track i {
   position: absolute;
   background: var(--bar, #365670);
   height: 100%;
-  border-radius: 3px;
   transition:
     width 0.13s,
     left 0.13s;
@@ -247,7 +224,6 @@
 .notes {
   grid-template-columns: repeat(3, 1fr);
   gap: 4%;
-  padding: var(--pad);
 }
 .notes p {
   margin-top: 14px;
@@ -256,7 +232,6 @@
   display: flex;
   gap: 10px;
   justify-content: space-between;
-  padding: 18px var(--pad);
   align-items: center;
 }
 .next a:last-child {
@@ -272,10 +247,6 @@
   }
   .preview {
     margin-left: 0;
-  }
-  .controls,
-  .results {
-    padding: 22px;
   }
   .case .intro .button {
     font-size: 14px;
@@ -294,7 +265,7 @@
   .finding,
   .simulation:not([hidden]) {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    gap: 20px;
   }
   .intro .plate {
     display: none;
@@ -310,10 +281,6 @@
   .finding p,
   .case .intro p {
     font-size: 16px;
-  }
-  .controls {
-    border: 0;
-    border-bottom: 1px solid var(--line);
   }
   .field,
   .controls p {
@@ -341,11 +308,6 @@
   }
   .intro .actions {
     gap: 8px;
-  }
-
-  .controls,
-  .results {
-    padding: var(--pad);
   }
 
   .numbers {
@@ -397,17 +359,12 @@
 .case main > .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space);
-  padding-top: var(--space);
+  width: 100%;
 }
 .case main > .wrap > *,
 .controls,
 .results {
   min-width: 0;
-}
-.finding {
-  background:
-    linear-gradient(100deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent), var(--panel);
 }
 .finding h2,
 .case main .sensitivity .eyebrow {
@@ -429,10 +386,6 @@
 }
 .case .inspect {
   min-height: 21px;
-}
-.notes > div + div {
-  padding-left: clamp(16px, 2.4vw, 36px);
-  border-left: 1px solid var(--line);
 }
 .notes {
   gap: clamp(16px, 2.4vw, 36px);
@@ -458,11 +411,6 @@
   }
 }
 @media (max-width: 800px) {
-  .notes > div + div {
-    padding: 18px 0 0;
-    border: 0;
-    border-top: 1px solid var(--line);
-  }
   .intro .actions {
     margin-top: 18px;
   }
@@ -482,12 +430,6 @@
     margin: 0;
     min-height: 36px;
     font-size: 14px;
-  }
-  .case .intro {
-    padding-bottom: calc(var(--pad) - 6px);
-  }
-  .case .next {
-    padding-block: 12px;
   }
   .case main h2 {
     font-size: 27px;
