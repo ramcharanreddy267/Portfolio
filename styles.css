@@ -1,4 +1,26 @@
 @font-face {
+  font-family: Currency;
+  src: url(assets/currencies.woff) format("woff");
+  unicode-range: U+0024, U+00A3, U+00A5, U+0E3F, U+20A9, U+20AB-20AC, U+20B9-20BA, U+20BD;
+}
+body {
+  isolation: isolate;
+}
+.currency-grid {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+}
+@media print {
+  .currency-grid {
+    display: none;
+  }
+}
+@font-face {
   font-family: DM;
   src: url(assets/dm-sans.woff2) format("woff2");
   font-weight: 100 1000;
@@ -211,7 +233,7 @@ nav .button {
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: radial-gradient(ellipse 420px 360px at var(--x, 68%) var(--y, 40%), #c0dcd858, transparent)
-    var(--paper);
+    #fcfbf748;
 }
 .hero .wrap {
   padding-block: clamp(45px, 3.7vw, 60px) clamp(46px, 3.8vw, 62px);
@@ -747,5 +769,32 @@ footer a:hover {
   * {
     scale: none !important;
     transform: none !important;
+  }
+}
+
+/* Translucent paper keeps the grid visible in open space around the copy. */
+.hero .wrap {
+  background: linear-gradient(90deg, #fcfbf784 0%, #fcfbf765 40%, transparent 67%);
+}
+.hero .button:not(.primary),
+.case .button:not(.primary) {
+  background-color: var(--paper);
+}
+.about,
+.work .row h2 {
+  background-color: #fcfbf7c2;
+  box-shadow: 0 0 18px 12px #fcfbf7c2;
+}
+.case main > .wrap {
+  background-color: #fcfbf78c;
+  box-shadow: 0 0 18px 12px #fcfbf78c;
+}
+.case :is(.comparison, .notes, .process, .finding, .sensitivity) {
+  background-color: #fcfbf7a6;
+  box-shadow: 0 0 12px 6px #fcfbf7a6;
+}
+@media (max-width: 740px) {
+  .hero .wrap {
+    background: linear-gradient(#fcfbf77a 0%, #fcfbf78a 54%, transparent 72%);
   }
 }
