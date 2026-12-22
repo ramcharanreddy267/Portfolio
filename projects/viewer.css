@@ -9,7 +9,7 @@
   margin-bottom: 32px;
 }
 .highlights div {
-  background: var(--surface);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-top: 3px solid var(--accent);
   border-radius: 10px;
@@ -140,7 +140,7 @@
   position: relative;
   overflow: auto;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--panel);
   border-radius: 10px;
   max-height: 60vh;
 }
@@ -156,7 +156,6 @@
   font-variant-numeric: tabular-nums;
 }
 .scrollbox :is(td, th) {
-  background: var(--surface);
   padding: 10px 16px;
   border-bottom: 1px solid var(--rule, #e6ebed);
   white-space: nowrap;
@@ -176,7 +175,7 @@
   max-width: 310px;
 }
 .scrollbox tr > th.subhead {
-  position: static;
+  position: relative;
   background: var(--subhead, #e5eeec);
   color: var(--teal);
 }
@@ -310,7 +309,7 @@
 }
 .paper {
   overflow: auto;
-  background: #dfe6e9;
+  background: #dfe6e955;
   height: min(69vh, 940px);
   height: min(69dvh, 940px);
   padding-block: 14px;
@@ -486,7 +485,7 @@ html:has(#report dialog[open]) {
   color: var(--ink);
 }
 [data-theme="dark"] .paper {
-  background: #08121b;
+  background: #08121b66;
 }
 /* Render the paper and its ink together, preserving the original source pages. */
 [data-theme="dark"] .paper img {

@@ -38,8 +38,10 @@ body {
   --paper-rgb: 252, 251, 247;
   --surface: white;
   --on-accent: white;
-  --grid-ink: #005039;
-  --grid-glow: #007c4b;
+  --grid-ink: #008d34;
+  --grid-bright: #38ff86;
+  --panel: rgba(255, 255, 255, 0.4);
+  --grid-glow: #008333;
   --navy: #10263e;
   --ink: #10263e;
   --muted: #495867;
@@ -240,7 +242,7 @@ nav .button {
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: radial-gradient(ellipse 420px 360px at var(--x, 68%) var(--y, 40%), #c0dcd858, transparent)
-    rgba(var(--paper-rgb), 0.282);
+    rgba(var(--paper-rgb), 0.14);
 }
 .hero .wrap {
   padding-block: clamp(45px, 3.7vw, 60px) clamp(46px, 3.8vw, 62px);
@@ -359,7 +361,7 @@ h2 {
   flex-direction: column;
   position: relative;
   min-width: 0;
-  background: var(--surface);
+  background: var(--panel);
   border: 1px solid #d4dada;
   border-radius: 12px;
   overflow: hidden;
@@ -478,8 +480,17 @@ dd {
   font-weight: 550;
 }
 footer {
-  background: #10263e;
+  position: relative;
   color: white;
+}
+/* The footer fill scrolls below the fixed grid. Its contents stay above both. */
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: #10263e;
 }
 .contact {
   padding: 65px 0;
@@ -783,8 +794,8 @@ footer a:hover {
 .hero .wrap {
   background: linear-gradient(
     90deg,
-    rgba(var(--paper-rgb), 0.518) 0%,
-    rgba(var(--paper-rgb), 0.396) 40%,
+    rgba(var(--paper-rgb), 0.21) 0%,
+    rgba(var(--paper-rgb), 0.17) 40%,
     transparent 67%
   );
 }
@@ -794,22 +805,22 @@ footer a:hover {
 }
 .about,
 .work .row h2 {
-  background-color: rgba(var(--paper-rgb), 0.761);
-  box-shadow: 0 0 18px 12px rgba(var(--paper-rgb), 0.761);
+  background-color: rgba(var(--paper-rgb), 0.32);
+  box-shadow: 0 0 18px 12px rgba(var(--paper-rgb), 0.32);
 }
 .case main > .wrap {
-  background-color: rgba(var(--paper-rgb), 0.549);
-  box-shadow: 0 0 18px 12px rgba(var(--paper-rgb), 0.549);
+  background-color: rgba(var(--paper-rgb), 0.18);
+  box-shadow: 0 0 18px 12px rgba(var(--paper-rgb), 0.18);
 }
 .case :is(.comparison, .notes, .process, .finding, .sensitivity) {
-  background-color: rgba(var(--paper-rgb), 0.651);
-  box-shadow: 0 0 12px 6px rgba(var(--paper-rgb), 0.651);
+  background-color: rgba(var(--paper-rgb), 0.19);
+  box-shadow: 0 0 12px 6px rgba(var(--paper-rgb), 0.19);
 }
 @media (max-width: 740px) {
   .hero .wrap {
     background: linear-gradient(
-      rgba(var(--paper-rgb), 0.478) 0%,
-      rgba(var(--paper-rgb), 0.541) 54%,
+      rgba(var(--paper-rgb), 0.21) 0%,
+      rgba(var(--paper-rgb), 0.18) 54%,
       transparent 72%
     );
   }
@@ -862,12 +873,13 @@ footer a:hover {
   --line: #354b5b;
   --teal: #6ee4bb;
   --on-accent: #0c1925;
-  --grid-ink: #55ef9b;
+  --grid-ink: var(--grid-bright);
+  --panel: rgba(27, 49, 69, 0.58);
   --grid-glow: #73ffae;
 }
 [data-theme="dark"] .hero {
   background: radial-gradient(ellipse 420px 360px at var(--x, 68%) var(--y, 40%), #23534948, transparent)
-    rgba(var(--paper-rgb), 0.28);
+    rgba(var(--paper-rgb), 0.14);
 }
 [data-theme="dark"] .sky {
   mix-blend-mode: screen;
@@ -909,6 +921,59 @@ footer a:hover {
 [data-theme="dark"] .dots button:not([aria-pressed="true"]):before {
   background: #647888;
 }
-[data-theme="dark"] footer {
+[data-theme="dark"] footer::before {
   background: #08131d;
+}
+
+/* Opaque backgrounds shield sticky labels and reader controls from scrolling
+   content. Tint the shared glyph mask inside each of these stacking contexts. */
+@media screen {
+  /* Keep type crisp without covering the spaces between lines. */
+  header,
+  main,
+  footer {
+    --halo: var(--paper);
+    text-shadow:
+      0 0 2px var(--halo),
+      0 0 4px var(--halo);
+  }
+  footer {
+    --halo: #10263e;
+  }
+  :is(.button, button, select, input, .scrollbox, .reader) {
+    text-shadow: none;
+  }
+  :is(.reader, .formula, .scrollbox th.subhead) {
+    position: relative;
+    isolation: isolate;
+  }
+  :is(header, nav.open, .reader, .formula, .scrollbox th)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-color: var(--grid-ink);
+    opacity: 0.27;
+    -webkit-mask-image: var(--currency-mask, linear-gradient(transparent, transparent));
+    mask-image: var(--currency-mask, linear-gradient(transparent, transparent));
+  }
+  header::before {
+    opacity: 0.35;
+  }
+  .scrollbox thead th::before {
+    background-color: var(--grid-bright);
+    opacity: 0.3;
+  }
+  @media (min-width: 741px) {
+    nav.open::before {
+      content: none;
+    }
+  }
+  @media (max-width: 740px) {
+    nav.open {
+      isolation: isolate;
+    }
+  }
 }

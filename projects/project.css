@@ -81,7 +81,7 @@
 }
 .simulation {
   scroll-margin-top: 20px;
-  background: var(--surface);
+  background: var(--panel);
   box-shadow: 0 4px 18px #1b324409;
   border: 1px solid var(--line);
   border-radius: 14px;
