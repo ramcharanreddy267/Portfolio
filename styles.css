@@ -17,6 +17,38 @@ body {
   z-index: -1;
   pointer-events: none;
 }
+.currency-spot {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+  color: var(--grid-glow);
+}
+.currency-spot i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  text-align: center;
+  font: 13px/16px Currency;
+}
+.currency-spot i::before {
+  content: attr(data-glyph);
+}
+/* The footer wash is an ::after element at -1. Keep its text in front. */
+footer .currency-spot {
+  z-index: auto;
+}
+footer .currency-spot + .wrap {
+  position: relative;
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .currency-spot {
+    display: none;
+  }
+}
 @media print {
   .currency-grid {
     display: none;

@@ -20,6 +20,7 @@
   const bands = [...document.querySelectorAll(".home main > section, .case main > .wrap > *, footer")];
   let cells = [],
     lastLayout,
+    grid,
     pitch,
     scale;
   let ink,
@@ -27,6 +28,8 @@
     boost,
     pointer,
     frame,
+    lastPointer,
+    lastScroll,
     lastPaint = 0;
   const lit = new Set();
 
@@ -35,7 +38,7 @@
     ctx.clearRect(x, y, pitch, pitch);
     ctx.fillStyle = light ? glow : ink;
     const strength = cell.ink + boost;
-    ctx.globalAlpha = (strength + light * 0.24) * opacity;
+    ctx.globalAlpha = (strength + light * 0.54) * opacity;
     ctx.fillText(symbols[cell.index], x + pitch / 2, y + pitch / 2);
     if (light) lit.add(cell);
     else if (cell.light) lit.delete(cell);
@@ -89,6 +92,7 @@
     const previous = cells;
     const count = Math.floor((width - 2 * margin) / step);
     const start = Math.round((w - count * pitch) / 2);
+    grid = { step, phone, first: (start + pitch / 2) / scale };
     cells = [];
     lit.clear();
     for (const edge of edges) {
@@ -112,12 +116,141 @@
     }
   }
 
+  // The original canvas sits behind the frosted bands. Temporary glyphs
+  // sit just inside each band, above its frost but below the reading layer.
+  const header = document.querySelector("header");
+  const surfaces = header ? [header, ...bands] : bands;
+  const layers = new Map();
+  const range = document.createRange();
+
+  function exclusions(band) {
+    const boxes = [];
+    // Measure lines of text, not the entire width of their containing block.
+    // Treat artwork, charts, controls and readers as solid silhouettes.
+    function visit(node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        if (node.data.trim()) {
+          range.selectNodeContents(node);
+          boxes.push(...range.getClientRects());
+        }
+      } else if (node.nodeType === Node.ELEMENT_NODE && !node.matches(".currency-spot, [hidden]")) {
+        if (
+          node.matches(
+            "a, button, select, input, svg, img, .sky, .plate, .trend, .comparison, .results, .ranges, .scrollbox, .reader, dialog, ol, ul, .formula, nav.open",
+          )
+        ) {
+          boxes.push(...node.getClientRects());
+        } else {
+          for (const child of node.childNodes) visit(child);
+        }
+      }
+    }
+    for (const child of band.childNodes) visit(child);
+    return boxes;
+  }
+
+  function clearance(x, y, boxes) {
+    let nearest = 36;
+    for (const r of boxes) {
+      const dx = Math.max(r.left - x, x - r.right, 0);
+      const dy = Math.max(r.top - y, y - r.bottom, 0);
+      if (dx >= nearest || dy >= nearest) continue;
+      nearest = Math.min(nearest, Math.hypot(dx, dy));
+      if (nearest <= 12) return 0;
+    }
+    return (nearest - 12) / 24;
+  }
+
+  function spotlight(now, intensity) {
+    const active = new Map();
+    if (pointer && grid && !document.querySelector("dialog[open]")) {
+      const { x, y, radius } = pointer;
+      const { step, first } = grid;
+      const bar = (header?.querySelector("nav.open") || header)?.getBoundingClientRect().bottom || 0;
+      for (const band of surfaces) {
+        const rect = band.getBoundingClientRect();
+        if (!rect.height || rect.top > y + radius || rect.bottom < y - radius) continue;
+        const boxes = exclusions(band);
+        const spots = [];
+        // Fit whole rows between the existing canvas rows at each seam.
+        const rows = Math.max(1, Math.round(rect.height / step));
+        const spacing = rect.height / rows;
+        const offset = grid.phone && band !== header ? 0 : 0.5;
+        const start = band === header ? 0 : 1;
+        const end = band === header || band.matches("footer") || !offset ? rows : rows - 1;
+        for (let j = Math.max(start, Math.floor((y - radius - rect.top) / spacing)); j < end; j++) {
+          const cy = rect.top + (j + offset) * spacing;
+          if (cy > y + radius) break;
+          if (band !== header && cy < bar + 10) continue;
+          const col = Math.ceil((Math.max(7, x - radius) - first) / step);
+          for (let i = col; first + i * step < Math.min(rect.width - 7, x + radius); i++) {
+            const cx = first + i * step;
+            const distance = ((cx - x) ** 2 + (cy - y) ** 2) / radius ** 2;
+            if (distance >= 1) continue;
+            const light = (1 - distance) ** 2 * clearance(cx, cy, boxes);
+            if (light > 0.015)
+              spots.push({ key: j + "/" + i, left: cx - rect.left, top: cy - rect.top, light });
+          }
+        }
+        if (spots.length) active.set(band, spots);
+      }
+    }
+
+    // Keep the layout reads above separate from DOM writes. Only the small
+    // illuminated patch exists, and each cell keeps its own random clock.
+    for (const [band, layer] of layers) {
+      if (active.has(band)) continue;
+      layer.root.remove();
+      layers.delete(band);
+    }
+    for (const [band, spots] of active) {
+      if (!layers.has(band)) {
+        const root = document.createElement("span");
+        root.className = "currency-spot";
+        root.setAttribute("aria-hidden", "true");
+        band.prepend(root);
+        layers.set(band, { root, cells: new Map() });
+      }
+      const layer = layers.get(band);
+      const next = new Map();
+      for (const { key, left, top, light } of spots) {
+        let cell = layer.cells.get(key);
+        if (!cell) {
+          const el = document.createElement("i");
+          el.dataset.glyph = symbols[random(symbols.length)];
+          layer.root.append(el);
+          cell = { el, due: now + 300 + random(1800) };
+        }
+        const { el } = cell;
+        if (now >= cell.due) {
+          const index = symbols.indexOf(el.dataset.glyph);
+          el.dataset.glyph = symbols[(index + 1 + random(symbols.length - 1)) % symbols.length];
+          cell.changed = now;
+          cell.due = now + interval();
+        }
+        const dim = Math.min(1, (cell.due - now) / 175, (now - (cell.changed ?? -Infinity)) / 175);
+        el.style.left = left + "px";
+        el.style.top = top + "px";
+        el.style.opacity = (0.84 * light * intensity * dim).toFixed(3);
+        next.set(key, cell);
+        layer.cells.delete(key);
+      }
+      for (const cell of layer.cells.values()) cell.el.remove();
+      layer.cells = next;
+    }
+  }
+
   function animate(now) {
     frame = requestAnimationFrame(animate);
-    if (now - lastPaint < 32) return;
+    // Follow movement at display cadence. Idle symbol changes need only 30 fps.
+    const moving = pointer && (pointer !== lastPointer || scrollY !== lastScroll);
+    if (!moving && now - lastPaint < 32) return;
+    lastPointer = pointer;
+    lastScroll = scrollY;
     lastPaint = now;
     if (pointer && now >= pointer.until) pointer = null;
     const intensity = pointer ? Math.min(1, (pointer.until - now) / 520) : 0;
+    if (pointer || layers.size) spotlight(now, intensity);
     const top = scrollY * scale;
     // Animate just the visible rows and a small buffer. Stale rows rejoin
     // on independent timers so a quick scroll never triggers a mass flip.
@@ -128,9 +261,9 @@
       if (cell.y < top - pitch || cell.y > top + innerHeight * scale) continue;
       let light = 0;
       if (pointer) {
-        const dx = cell.x + pitch / 2 - pointer.x;
-        const dy = cell.y + pitch / 2 - pointer.y - top;
-        const distance = (dx * dx + dy * dy) / pointer.radiusSquared;
+        const dx = cell.x + pitch / 2 - pointer.x * scale;
+        const dy = cell.y + pitch / 2 - pointer.y * scale - top;
+        const distance = (dx * dx + dy * dy) / (pointer.radius * scale) ** 2;
         if (distance < 1) light = (1 - distance) ** 2 * intensity;
       }
       const elapsed = now - cell.due;
@@ -151,18 +284,26 @@
   }
 
   function illuminate(e) {
-    if (reduced.matches || (e.type === "pointermove" && e.pointerType !== "mouse")) return;
-    const tap = e.pointerType !== "mouse";
-    pointer = {
-      x: e.clientX * scale,
-      y: e.clientY * scale,
-      radiusSquared: ((tap ? 94 : 116) * scale) ** 2,
-      until: tap ? performance.now() + 750 : Infinity,
-    };
+    if (reduced.matches || e.pointerType !== "mouse") return;
+    pointer = { x: e.clientX, y: e.clientY, radius: 164, until: Infinity };
+  }
+
+  // Browsers cancel pointer events once native scrolling starts. Passive
+  // touch events continue to report the finger without taking over gestures.
+  function touch(e) {
+    if (reduced.matches || e.touches.length > 1 || e.type === "touchcancel") {
+      pointer = null;
+    } else if (e.touches.length === 1) {
+      const finger = e.touches[0];
+      pointer = { x: finger.clientX, y: finger.clientY, radius: 104, until: Infinity };
+    } else if (pointer) {
+      pointer.until = performance.now() + 1000;
+    }
   }
   function syncMotion() {
     cancelAnimationFrame(frame);
     pointer = null;
+    spotlight(0, 0);
     if (document.hidden) return;
     if (reduced.matches) {
       for (const cell of cells) paint(cell);
@@ -179,6 +320,9 @@
   window.addEventListener("resize", layout, { passive: true });
   window.addEventListener("pointermove", illuminate, { passive: true });
   window.addEventListener("pointerdown", illuminate, { passive: true });
+  for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"]) {
+    window.addEventListener(type, touch, { passive: true, capture: true });
+  }
   document.addEventListener("pointerleave", (event) => {
     if (event.pointerType === "mouse") pointer = null;
   });
