@@ -287,12 +287,19 @@
     // Follow movement at display cadence. Idle symbol changes need only 30 fps.
     const scroll = scrollY;
     const moving = pointer && (pointer !== lastPointer || scroll !== lastScroll);
-    const wave = pointer?.phone ? (now - pointer.start) / rippleTime : Infinity;
     if (!moving && now - lastPaint < 32) return;
     lastPointer = pointer;
     lastScroll = scroll;
     lastPaint = now;
     if (pointer && now >= pointer.until) pointer = null;
+    // A delayed paint must not jump across the ring. Keep the fade tied to
+    // real time so a slow frame never prolongs the effect after release.
+    if (pointer?.phone) {
+      const elapsed = Math.max(0, now - pointer.lastFrame);
+      pointer.wave += Math.min(elapsed / rippleTime, 0.1);
+      pointer.lastFrame = now;
+    }
+    const wave = pointer?.wave ?? Infinity;
     const intensity = pointer ? Math.min(1, (pointer.until - now) / fadeOut) : 0;
     const top = scroll * scale;
     const bottom = top + innerHeight * scale;
@@ -346,7 +353,8 @@
       const phone = grid?.phone;
       pointer = {
         phone,
-        start: performance.now(),
+        wave: 0,
+        lastFrame: performance.now(),
         x: finger.clientX,
         y: finger.clientY - (phone ? lift : 0),
         radius: phone ? touchRadius : 104,
