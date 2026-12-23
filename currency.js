@@ -14,9 +14,9 @@
   }
   document.body.prepend(canvas);
 
-  const fade = 480;
+  const fade = 160;
   const random = (n) => Math.floor(Math.random() * n);
-  const interval = () => 1400 + random(1600);
+  const interval = () => 500 + random(501);
   const bands = [...document.querySelectorAll(".home main > section, .case main > .wrap > *, footer")];
   let cells = [],
     lastLayout,
@@ -74,7 +74,7 @@
 
   function palette() {
     const style = getComputedStyle(document.documentElement);
-    boost = document.documentElement.dataset.theme === "light" ? 0.045 : 0;
+    boost = document.documentElement.dataset.theme === "light" ? 0.18 : 0.065;
     ink = style.getPropertyValue("--grid-ink").trim();
     glow = style.getPropertyValue("--grid-glow").trim();
     for (const cell of cells) paint(cell);
@@ -131,8 +131,7 @@
           const cell = previous[cells.length] || {
             index: random(symbols.length),
             ink: 0.19 + Math.random() * 0.13,
-            due: now + interval() - fade / 2,
-            switched: false,
+            due: now + interval(),
           };
           cell.x = start + column * pitch;
           cell.y = y;
@@ -248,18 +247,13 @@
         let cell = layer.cells.get(key);
         if (!cell) {
           const el = document.createElement("i");
-          el.dataset.glyph = symbols[random(symbols.length)];
+          const index = random(symbols.length);
+          el.dataset.glyph = symbols[index];
           layer.root.append(el);
-          cell = { el, due: now + 300 + random(1800) };
+          cell = { el, index, due: now + interval() };
         }
         const { el } = cell;
-        if (now >= cell.due) {
-          const index = symbols.indexOf(el.dataset.glyph);
-          el.dataset.glyph = symbols[(index + 1 + random(symbols.length - 1)) % symbols.length];
-          cell.changed = now;
-          cell.due = now + interval();
-        }
-        const dim = Math.min(1, (cell.due - now) / 175, (now - (cell.changed ?? -Infinity)) / 175);
+        const dim = cycle(cell, now);
         if (cell.left !== left || cell.top !== top) {
           el.style.left = left + "px";
           el.style.top = top + "px";
@@ -280,6 +274,20 @@
       for (const cell of layer.cells.values()) cell.el.remove();
       layer.cells = next;
     }
+  }
+
+  // Use the same random cadence for background rows and the spotlight.
+  function cycle(cell, now) {
+    if (now >= cell.due) {
+      cell.index = (cell.index + 1 + random(symbols.length - 1)) % symbols.length;
+      // Keep the clock independent of frame rate. Skip the fade-in for
+      // long-overdue rows when they come back into view.
+      cell.changed = Math.max(cell.due, now - fade / 2);
+      cell.due = cell.changed + interval();
+      if (cell.el) cell.el.dataset.glyph = symbols[cell.index];
+      else cell.opacity = undefined;
+    }
+    return Math.min(1, (cell.due - now) / (fade / 2), (now - (cell.changed ?? -Infinity)) / (fade / 2));
   }
 
   function animate(now) {
@@ -319,19 +327,9 @@
           light = (pointer.phone ? touchLight(distance, wave) : (1 - distance) ** 2) * intensity;
         }
       }
-      const elapsed = now - cell.due;
-      if (elapsed < 0 && cell.light === light) continue;
-      let opacity = 1;
-      if (elapsed >= fade) {
-        cell.switched = false;
-        cell.due = (elapsed > fade + 100 ? now : cell.due) + interval();
-      } else if (elapsed >= 0) {
-        if (elapsed >= fade / 2 && !cell.switched) {
-          cell.index = (cell.index + 1 + random(symbols.length - 1)) % symbols.length;
-          cell.switched = true;
-        }
-        opacity = Math.abs((2 * elapsed) / fade - 1);
-      }
+      const opacity = cycle(cell, now);
+      if (opacity === 1 && cell.opacity === 1 && cell.light === light) continue;
+      cell.opacity = opacity;
       paint(cell, opacity, light);
     }
     // Update DOM layers last so canvas work cannot force a second layout.

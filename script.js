@@ -23,24 +23,6 @@ const finePointer = matchMedia("(hover:hover) and (pointer:fine)");
 const header = document.querySelector("header");
 const sections = [...nav.querySelectorAll("a")];
 const isHome = document.body.classList.contains("home");
-// Preserve the main navigation while showing the current part of a long case study.
-const sectionLabel = document.querySelector(".brand span");
-const sectionLabels = [
-  "Finance Portfolio",
-  "Results",
-  "Conclusion",
-  "Overview",
-  "Method",
-  "Scenario",
-  "Sensitivity",
-  "Risks",
-  "Model tables",
-  "Report",
-  "Next project",
-  "Contact",
-];
-const bands = isHome ? [] : [...document.querySelectorAll(".case main>.wrap>*, footer")];
-if (!isHome) sectionLabel.parentNode.setAttribute("aria-label", "PRR · Finance Portfolio");
 const progress = document.querySelector(".progress");
 function activeSection() {
   const remaining = document.documentElement.scrollHeight - innerHeight;
@@ -53,13 +35,6 @@ function activeSection() {
   }
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   if (atEnd && scrollY > 0 && (!isHome || location.hash !== "#profile")) current = 3;
-  if (!isHome) {
-    const index = atEnd
-      ? bands.length - 1
-      : bands.findLastIndex((band) => band.getBoundingClientRect().top <= innerHeight * 0.4);
-    const label = sectionLabels[index] || sectionLabels[0];
-    if (sectionLabel.textContent !== label) sectionLabel.textContent = label;
-  }
   sections.forEach((a, i) => {
     if (i === current) a.setAttribute("aria-current", "location");
     else a.removeAttribute("aria-current");

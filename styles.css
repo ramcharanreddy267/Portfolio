@@ -190,15 +190,10 @@ nav,
   position: relative;
 }
 .brand {
-  font: 540 32px/1 var(--serif);
-  letter-spacing: -0.075em;
+  font: 730 clamp(32px, 2.7vw, 43px)/1 var(--serif);
+  letter-spacing: -0.045em;
+  min-height: 44px;
   padding-top: 5px;
-}
-.brand span {
-  margin: -5px 0 0 17px;
-  padding: 3px 0;
-  font: 550 15px/1.2 var(--sans);
-  letter-spacing: -0.02em;
 }
 nav {
   margin-left: auto;
@@ -257,10 +252,11 @@ nav .button {
 }
 .sky {
   position: absolute;
-  inset: auto var(--gutter) 20px auto;
+  inset: 0 var(--gutter) 64px auto;
+  margin-block: auto;
   width: 60%;
   aspect-ratio: 2;
-  max-height: calc(100% - 40px);
+  max-height: calc(100% - 80px);
   background: url(assets/bengaluru.webp) no-repeat bottom right/100% auto;
   z-index: -1;
   filter: saturate(0.62);
@@ -530,12 +526,8 @@ footer a:hover {
   :root {
     --header: 74px;
   }
-  .brand span {
-    font-size: 14px;
-    margin-left: 12px;
-  }
   .brand {
-    font-size: 28px;
+    font-size: clamp(27px, 7.7vw, 32px);
   }
   nav {
     gap: 19px;
@@ -595,12 +587,15 @@ footer a:hover {
   nav a:not(.button) {
     align-self: flex-start;
   }
-  .hero .identity {
-    padding-bottom: 44vw;
-  }
   .sky {
-    width: calc(100% - 2 * var(--gutter));
-    max-height: 55%;
+    position: static;
+    order: 1;
+    width: 100%;
+    max-height: 46%;
+    min-height: 0;
+    margin: 0 auto auto;
+    background-position: center;
+    background-size: contain;
     --sky-fade: linear-gradient(90deg, transparent, #0008 26%, black 72%, black 94%, transparent);
   }
   h1 {
@@ -860,11 +855,6 @@ footer a:hover {
   }
 }
 @media (max-width: 380px) {
-  .brand span {
-    margin-left: 8px;
-
-    font-size: 12px;
-  }
   .contact a {
     font-size: clamp(12px, 3.7vw, 14px);
   }
@@ -922,7 +912,13 @@ footer a:hover {
 .case main > .wrap > :nth-child(even) {
   --tint: var(--wash);
 }
-main .hero {
+/* The header and introduction share one visible viewport. */
+.home main > .hero {
+  height: calc(100vh - var(--header));
+  height: calc(100dvh - var(--header));
+  display: flex;
+  flex-direction: column;
+  padding-block: clamp(16px, 4vh, 52px) max(28px, env(safe-area-inset-bottom));
   --tint:
     radial-gradient(ellipse 460px 380px at var(--x, 68%) var(--y, 40%), var(--spot), transparent),
     var(--frost);
@@ -993,9 +989,6 @@ footer::after {
 }
 nav a[aria-current] {
   font-weight: 700;
-}
-.brand span {
-  color: var(--muted);
 }
 .modes button:not([aria-pressed="true"]) {
   color: var(--muted);
@@ -1098,12 +1091,36 @@ input[type="range"]:focus-visible {
 }
 
 /* Masthead and editorial hierarchy */
-.brand span {
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.hero .identity {
+  flex: none;
+  margin-block: auto;
 }
+.project-jump {
+  order: 2;
+  flex: none;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font: 600 16px/1.25 var(--sans);
+  color: var(--teal);
+}
+.project-jump .down {
+  width: 26px;
+  height: 26px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-jump .down {
+    animation: point-to-projects 2s ease-in-out infinite;
+  }
+}
+@keyframes point-to-projects {
+  0%, 55%, 100% { transform: translateY(0); }
+  28% { transform: translateY(5px); }
+}
+
 nav .button:not(.primary),
 .hero .button:not(.primary) {
   background: none;
@@ -1205,11 +1222,6 @@ nav a[aria-current] {
   .about {
     gap: 24px;
   }
-  .brand span {
-    font-size: 10px;
-    letter-spacing: 0.07em;
-    margin-left: 10px;
-  }
 }
 @media (max-width: 740px) {
   .hero .actions {
@@ -1232,22 +1244,8 @@ nav a[aria-current] {
   }
 }
 @media (max-width: 380px) {
-  .brand span {
-    font-size: 9px;
-  }
   .hero .actions {
     column-gap: 8px;
-  }
-}
-.case .brand span {
-  max-width: min(15vw, 205px);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-@media (max-width: 740px) {
-  .case .brand span {
-    max-width: calc(88vw - 190px);
   }
 }
 
@@ -1278,4 +1276,64 @@ nav a[aria-current] {
   .card .copy p {
     max-width: 58ch;
   }
+}
+
+@media (max-width: 740px) {
+  .hero .identity {
+    margin-bottom: 0;
+  }
+  .project-jump {
+    font-size: 15px;
+  }
+}
+/* Keep the actions accessible on short screens, including landscape phones. */
+@media (max-height: 530px) {
+  .home main > .hero {
+    padding-block: 8px max(15px, env(safe-area-inset-bottom));
+  }
+  .hero .actions {
+    margin-top: 5px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, min(8.6vw, 11vh), 56px);
+    margin-block: 0 6px;
+  }
+  .hero .bio {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .hero .cohort {
+    display: inline;
+  }
+  .hero .cohort::before {
+    content: "·";
+  }
+  .project-jump {
+    flex-direction: row;
+    min-height: 44px;
+    padding-block: 0;
+    font-size: 14px;
+  }
+  .project-jump .down {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (min-width: 540px) and (max-height: 530px) {
+  .hero .identity {
+    margin-block: auto;
+  }
+  .hero .sky {
+    position: absolute;
+    width: 46%;
+    max-height: 72%;
+    margin-block: auto;
+    background-position: center right;
+    background-size: contain;
+  }
+}
+@media (max-height: 380px) {
+  .home { --header: 52px; }
+  .hero .bio { font-size: 13px; }
+  .hero .actions .button { min-height: 40px; }
 }
