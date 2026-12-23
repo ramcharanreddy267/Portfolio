@@ -15,8 +15,9 @@
     <script defer src="../script.js?v=screen1"></script>
     <link rel="stylesheet" href="project.css?v=wide1" />
     <link rel="stylesheet" href="viewer.css?v=wide1" />
+    <link rel="stylesheet" href="scenario.css?v=workspace1" />
     <script defer src="models.js"></script>
-    <script defer src="scenario.js"></script>
+    <script defer src="scenario.js?v=workspace1"></script>
     <script defer src="analysis.js?v=wide1"></script>
     <script defer src="viewer.js?v=wide1"></script>
     <link rel="stylesheet" href="../motion.css?v=wide1" />
@@ -162,24 +163,25 @@
               net sales. Later years retain the workbook’s growth and cost ratios.
             </p>
           </div>
-          <div class="results">
-            <div class="numbers" aria-live="polite" aria-atomic="true"></div>
-            <h3>Operating EBITDA · ₹ crore</h3>
-            <div class="chart"></div>
-            <p class="inspect">Hover, tap or focus a bar for details.</p>
+          <div class="outcomes">
+            <div class="results numbers" aria-live="polite" aria-atomic="true"></div>
+            <div class="results breakdown">
+              <h3>Operating EBITDA · ₹ crore</h3>
+              <div class="chart"></div>
+              <p class="inspect">Hover, tap or focus a bar for details.</p>
+            </div>
+            <section class="sensitivity">
+              <p class="eyebrow">Sensitivity analysis</p>
+              <h2>FY27 operating EBITDA</h2>
+              <p>H2 sales growth by full-year EBITDA margin · ₹ crore. Select a cell to apply its assumptions.</p>
+              <div
+                class="matrix scrollbox"
+                role="region"
+                tabindex="0"
+                aria-label="Interactive sensitivity table"
+              ></div>
+            </section>
           </div>
-        </section>
-
-        <section class="sensitivity">
-          <p class="eyebrow">Sensitivity analysis</p>
-          <h2>FY27 operating EBITDA</h2>
-          <p>H2 sales growth by full-year EBITDA margin · ₹ crore. Select a cell to apply its assumptions.</p>
-          <div
-            class="matrix scrollbox"
-            role="region"
-            tabindex="0"
-            aria-label="Interactive sensitivity table"
-          ></div>
         </section>
         <section class="notes">
           <div>

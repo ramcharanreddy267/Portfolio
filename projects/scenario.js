@@ -18,8 +18,8 @@
         const results = merger(amount === 269.31 ? annualSynergies : amount, fraction(stock));
         return {
           metrics: [
-            ["Year 1 EPS", money(results[0].eps)],
-            ["Run-rate EPS", money(results[2].eps)],
+            ["Year 1 EPS", results[0].eps, money],
+            ["Run-rate EPS", results[2].eps, money],
           ],
           bars: results.map(({ eps, impact }, i) => ({
             label: ["Year 1", "Year 2", "Run rate"][i],
@@ -50,8 +50,8 @@
         const price = bars.find((b) => b.selected).value;
         return {
           metrics: [
-            ["DCF per share", money(price)],
-            ["vs March 2026", pct(price / reference - 1)],
+            ["DCF per share", price, money],
+            ["vs March 2026", price / reference - 1, pct],
           ],
           bars,
         };
@@ -66,8 +66,8 @@
         const years = paints(fraction(growth), margin === 17.64 ? baseMargin : fraction(margin));
         return {
           metrics: [
-            ["FY27 revenue · cr", money(years[0].revenue)],
-            ["FY27 EBITDA · cr", money(years[0].ebitda)],
+            ["FY27 revenue · cr", years[0].revenue, money],
+            ["FY27 EBITDA · cr", years[0].ebitda, money],
           ],
           bars: years.map(({ revenue, ebitda }, i) => ({
             label: "FY" + (27 + i) + "E",
@@ -80,6 +80,17 @@
     },
   ];
   const { controls, calculate } = cases[root.dataset.case];
+  const baseline = calculate(...controls.map((control) => control[4]));
+  const periods = root.querySelector(".periods");
+  function change(value, initial, render) {
+    const percentage = render === pct;
+    const difference = (value - initial) * (percentage ? 100 : 1);
+    const amount = Math.abs(difference);
+    const sign = difference > 0 ? "+" : difference < 0 ? "−" : "";
+    const digits = amount && amount < 0.005 ? 4 : 2;
+    const text = (percentage ? "" : "₹") + format(amount, digits) + (percentage ? " pp" : "");
+    return `<span class="delta">${sign}${text} <span>vs default</span></span>`;
+  }
   const ranges = root.querySelector(".ranges");
   const chart = root.querySelector(".chart");
   const hint = root.querySelector(".inspect");
@@ -162,6 +173,7 @@
     const low = Math.min(...numbers.flat());
     const span = Math.max(...numbers.flat()) - low;
     const focused = matrix.contains(document.activeElement);
+    matrix.style.setProperty("--rows", rows.length);
     matrix.innerHTML = `<table><thead><tr><th scope="col">${grid.axis}</th>${cols.map((b) => '<th scope="col">' + grid.col(b) + "</th>").join("")}</tr></thead>
     <tbody>${rows
       .map(
@@ -174,12 +186,22 @@
             .join("")}</tr>`,
       )
       .join("")}</tbody></table>`;
+    if (focused) matrix.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+  }
+
+  // Keep the active cell clear of the frozen axes without moving the page.
+  function revealCell() {
     const current = matrix.querySelector('[aria-pressed="true"]');
-    if (focused) current.focus({ preventScroll: true });
-    if (matrix.clientWidth < matrix.scrollWidth)
-      matrix.scrollLeft =
-        current.parentNode.offsetLeft -
-        (matrix.clientWidth + matrix.querySelector("th").offsetWidth - current.offsetWidth) / 2;
+    if (!current || !matrix.clientWidth) return;
+    const cell = current.getBoundingClientRect();
+    const axes = matrix.querySelector("th").getBoundingClientRect();
+    const frame = matrix.getBoundingClientRect();
+    if (cell.left < axes.right) matrix.scrollLeft += cell.left - axes.right;
+    else if (cell.right > frame.left + matrix.clientWidth)
+      matrix.scrollLeft += cell.right - frame.left - matrix.clientWidth;
+    if (cell.top < axes.bottom) matrix.scrollTop += cell.top - axes.bottom;
+    else if (cell.bottom > frame.top + matrix.clientHeight)
+      matrix.scrollTop += cell.bottom - frame.top - matrix.clientHeight;
   }
   matrix.onclick = (e) => {
     const button = e.target.closest("button");
@@ -201,8 +223,17 @@
     renderGrid(values);
     const { metrics, bars } = calculate(...values);
     root.querySelector(".numbers").innerHTML = metrics
-      .map(([label, value]) => `<div>${label}<strong>${value}</strong></div>`)
+      .map(([label, value, render], i) =>
+        `<div><span>${label}</span><strong>${render(value)}</strong>${change(value, baseline.metrics[i][1], render)}</div>`,
+      )
       .join("");
+    if (periods) {
+      periods.innerHTML = bars
+        .map(({ label, value, text }, i) =>
+          `<div>${label}<b>${text}</b>${change(value, baseline.bars[i].value, pct)}</div>`,
+        )
+        .join("");
+    }
     const low = Math.min(0, ...bars.map((b) => b.value));
     const high = Math.max(0, ...bars.map((b) => b.value));
     const span = high - low || 1;
@@ -219,11 +250,13 @@
       fill.style.width = (Math.abs(bar.value) / span) * 100 + "%";
     });
     inspect(null);
+    revealCell();
   }
   root.querySelector(".reset").onclick = () => {
     inputs.forEach((input) => (input.value = input.defaultValue));
     update();
   };
-  update();
   root.hidden = false;
+  update();
+  new ResizeObserver(revealCell).observe(matrix);
 })();
