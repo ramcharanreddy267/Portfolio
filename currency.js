@@ -56,9 +56,9 @@
     ctx.globalAlpha = Math.min(1, strength + light * (touch ? 0.8 : 0.54)) * opacity;
     const cx = x + pitch / 2;
     const cy = y + pitch / 2;
-    if (touch) {
+    if (touch || (light && pointer?.mouse)) {
       // Scale the loaded font in place without resolving a new font for every cell.
-      const zoom = 1 + light * 0.8;
+      const zoom = 1 + light * (touch ? 0.8 : 0.4);
       ctx.save();
       ctx.translate(cx, cy);
       ctx.scale(zoom, zoom);
@@ -149,10 +149,84 @@
   const layers = new Map();
   const range = document.createRange();
 
+  // The skyline is opaque, even in the blank sky. Sample the unfiltered
+  // artwork once per size so the same ink mask works in either theme.
+  const sky = document.querySelector(".hero .sky");
+  let image, mask, unreadable;
+  function skyMask(rect) {
+    if (unreadable) return;
+    if (!image) {
+      const url = getComputedStyle(sky).backgroundImage.match(/^url\("(.+)"\)$/);
+      if (!url) return;
+      image = new Image();
+      image.src = url[1];
+    }
+    if (!image.complete || !image.naturalWidth) return;
+    const { width, height } = rect;
+    if (mask?.width === width && mask.height === height) return mask;
+    const style = getComputedStyle(sky);
+    const ratio = image.naturalWidth / image.naturalHeight;
+    const w = style.backgroundSize === "contain" ? Math.min(width, height * ratio) : width;
+    const h = w / ratio;
+    const left = (width - w) * parseFloat(style.backgroundPositionX) / 100;
+    const top = (height - h) * parseFloat(style.backgroundPositionY) / 100;
+
+    // Match the CSS crop, including short windows. A two-pixel sample
+    // retains the fine cloud strokes while keeping the lookup small.
+    const buffer = document.createElement("canvas");
+    const cols = Math.ceil(width / 2);
+    const rows = Math.ceil(height / 2);
+    if (!cols || !rows) return;
+    buffer.width = cols;
+    buffer.height = rows;
+    const pen = buffer.getContext("2d");
+    if (!pen) return;
+    pen.imageSmoothingQuality = "high";
+    pen.drawImage(image, left / 2, top / 2, w / 2, h / 2);
+    let rgba;
+    try {
+      rgba = pen.getImageData(0, 0, cols, rows).data;
+    } catch {
+      // When pixel access is blocked, keep the original safe exclusion.
+      unreadable = true;
+      return;
+    }
+    const ink = new Uint8Array(cols * rows);
+    for (let i = 0; i < ink.length; i++) {
+      const p = 4 * i;
+      // Ignore near-white compression noise on the paper.
+      ink[i] = rgba[p + 3] && rgba[p] + 2 * rgba[p + 1] + rgba[p + 2] < 4 * 246;
+    }
+    mask = { width, height, cols, rows, ink, distances: new Map() };
+    return mask;
+  }
+
+  function inkDistance(x, y, art) {
+    const { rect, cols, rows, ink, distances } = art;
+    const u = Math.floor((x - rect.left) / 2);
+    const v = Math.floor((y - rect.top) / 2);
+    // Cache the nearest stroke for each grid location, including points
+    // just outside the artwork. Scroll and pointer moves reuse these.
+    const radius = 18;
+    if (u < -radius || v < -radius || u >= cols + radius || v >= rows + radius) return Infinity;
+    const key = v * (cols + 2 * radius) + u;
+    if (distances.has(key)) return distances.get(key);
+    let d2 = radius ** 2;
+    for (let j = Math.max(0, v - radius); j <= Math.min(rows - 1, v + radius); j++) {
+      for (let i = Math.max(0, u - radius); i <= Math.min(cols - 1, u + radius); i++) {
+        if (ink[j * cols + i]) d2 = Math.min(d2, (i - u) ** 2 + (j - v) ** 2);
+      }
+    }
+    const distance = 2 * Math.sqrt(d2);
+    distances.set(key, distance);
+    return distance;
+  }
+
   function exclusions(band) {
     const boxes = [];
+    let artwork;
     // Measure lines of text, not the entire width of their containing block.
-    // Treat artwork, charts, controls and readers as solid silhouettes.
+    // Full-bleed illustrations, charts, controls and reports stay protected.
     function visit(node) {
       if (node.nodeType === Node.TEXT_NODE) {
         if (node.data.trim()) {
@@ -160,6 +234,14 @@
           boxes.push(...range.getClientRects());
         }
       } else if (node.nodeType === Node.ELEMENT_NODE && !node.matches(".currency-spot, [hidden]")) {
+        if (node === sky && pointer.mouse) {
+          const rect = sky.getBoundingClientRect();
+          artwork = skyMask(rect);
+          if (artwork) {
+            artwork.rect = rect;
+            return;
+          }
+        }
         if (
           node.matches(
             "a, button, select, input, svg, img, .sky, .plate, .trend, .comparison, .results, .ranges, .scrollbox, .reader, dialog, ol, ul, .formula, nav.open",
@@ -172,10 +254,10 @@
       }
     }
     for (const child of band.childNodes) visit(child);
-    return boxes;
+    return { boxes, artwork };
   }
 
-  function clearance(x, y, boxes) {
+  function clearance(x, y, { boxes, artwork }) {
     const padding = pointer.phone ? 14 : 12;
     const feather = pointer.phone ? 10 : 24;
     let nearest = padding + feather;
@@ -186,7 +268,8 @@
       nearest = Math.min(nearest, Math.hypot(dx, dy));
       if (nearest <= padding) return 0;
     }
-    return (nearest - padding) / feather;
+    if (artwork) nearest = Math.min(nearest, inkDistance(x, y, artwork));
+    return Math.max(0, (nearest - padding) / feather);
   }
 
   function spotlight(now, intensity, wave) {
@@ -198,7 +281,7 @@
       for (const band of surfaces) {
         const rect = band.getBoundingClientRect();
         if (!rect.height || rect.top > y + radius || rect.bottom < y - radius) continue;
-        const boxes = exclusions(band);
+        const protectedAreas = exclusions(band);
         const spots = [];
         // Fit whole rows between the existing canvas rows at each seam.
         const rows = Math.max(1, Math.round(rect.height / step));
@@ -216,7 +299,7 @@
             const distance = ((cx - x) ** 2 + (cy - y) ** 2) / radius ** 2;
             if (distance >= 1) continue;
             const profile = pointer.phone ? touchLight(distance, wave) : (1 - distance) ** 2;
-            const light = profile * clearance(cx, cy, boxes);
+            const light = profile * clearance(cx, cy, protectedAreas);
             if (light > 0.015)
               spots.push({ key: j + "/" + i, left: cx - rect.left, top: cy - rect.top, light });
           }
@@ -241,6 +324,12 @@
         layers.set(band, { root, cells: new Map() });
       }
       const layer = layers.get(band);
+      // Paint above the opaque white sky, still behind text and links.
+      // Touch keeps the original stacking, even on hybrid laptops.
+      if (sky?.parentElement === band) {
+        if (pointer.mouse && sky.nextElementSibling !== layer.root) sky.after(layer.root);
+        if (!pointer.mouse && band.firstElementChild !== layer.root) band.prepend(layer.root);
+      }
       layer.root.classList.toggle("touch-spot", !!pointer.phone);
       const next = new Map();
       for (const { key, left, top, light } of spots) {
@@ -263,6 +352,8 @@
         if (pointer.phone) {
           // Use one transform per glyph only while the crest is passing.
           el.style.scale = light > 0.92 ? (1 + (light - 0.92) * 0.55).toFixed(3) : "";
+        } else if (pointer.mouse) {
+          el.style.scale = (1 + 0.4 * light).toFixed(3);
         } else if (el.style.scale) {
           el.style.scale = "";
         }
@@ -338,7 +429,7 @@
 
   function illuminate(e) {
     if (reduced.matches || e.pointerType !== "mouse") return;
-    pointer = { x: e.clientX, y: e.clientY, radius: 164, until: Infinity };
+    pointer = { x: e.clientX, y: e.clientY, radius: 164, mouse: true, until: Infinity };
   }
 
   // Browsers cancel pointer events once native scrolling starts. Passive
