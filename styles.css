@@ -37,6 +37,16 @@ body {
 .currency-spot i::before {
   content: attr(data-glyph);
 }
+.currency-spot.touch-spot i {
+  font-size: 18px;
+  text-shadow: 0 0 5px color-mix(in srgb, currentColor 35%, transparent);
+}
+[data-theme="light"] .currency-spot.touch-spot {
+  color: #c47d00;
+}
+[data-theme="dark"] .currency-spot.touch-spot {
+  color: #5aff95;
+}
 /* The footer wash is an ::after element at -1. Keep its text in front. */
 footer .currency-spot {
   z-index: auto;

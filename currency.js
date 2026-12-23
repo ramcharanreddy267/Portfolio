@@ -32,14 +32,41 @@
     lastScroll,
     lastPaint = 0;
   const lit = new Set();
+  const touchRadius = 140;
+  const lift = 44;
+  const fadeOut = 520;
+  const rippleTime = 640;
+
+  // Brighten and enlarge successive rings without moving glyphs into content.
+  // The same wave crosses the permanent canvas rows and the gaps between them.
+  function touchLight(distance, wave) {
+    const d = Math.sqrt(distance);
+    const edge = Math.min(1, (1 - d) * 2.8);
+    const crest = Math.max(0, 1 - Math.abs(d - wave) * 5);
+    const fill = d > wave ? 0.22 : 0.92;
+    return edge * (fill + (1.32 - fill) * crest);
+  }
 
   function paint(cell, opacity = 1, light = 0) {
     const { x, y } = cell;
     ctx.clearRect(x, y, pitch, pitch);
     ctx.fillStyle = light ? glow : ink;
     const strength = cell.ink + boost;
-    ctx.globalAlpha = (strength + light * 0.54) * opacity;
-    ctx.fillText(symbols[cell.index], x + pitch / 2, y + pitch / 2);
+    const touch = light && pointer?.phone;
+    ctx.globalAlpha = Math.min(1, strength + light * (touch ? 0.8 : 0.54)) * opacity;
+    const cx = x + pitch / 2;
+    const cy = y + pitch / 2;
+    if (touch) {
+      // Scale the loaded font in place without resolving a new font for every cell.
+      const zoom = 1 + light * 0.8;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(zoom, zoom);
+      ctx.fillText(symbols[cell.index], 0, 0);
+      ctx.restore();
+    } else {
+      ctx.fillText(symbols[cell.index], cx, cy);
+    }
     if (light) lit.add(cell);
     else if (cell.light) lit.delete(cell);
     cell.light = light;
@@ -150,18 +177,20 @@
   }
 
   function clearance(x, y, boxes) {
-    let nearest = 36;
+    const padding = pointer.phone ? 14 : 12;
+    const feather = pointer.phone ? 10 : 24;
+    let nearest = padding + feather;
     for (const r of boxes) {
       const dx = Math.max(r.left - x, x - r.right, 0);
       const dy = Math.max(r.top - y, y - r.bottom, 0);
       if (dx >= nearest || dy >= nearest) continue;
       nearest = Math.min(nearest, Math.hypot(dx, dy));
-      if (nearest <= 12) return 0;
+      if (nearest <= padding) return 0;
     }
-    return (nearest - 12) / 24;
+    return (nearest - padding) / feather;
   }
 
-  function spotlight(now, intensity) {
+  function spotlight(now, intensity, wave) {
     const active = new Map();
     if (pointer && grid && !document.querySelector("dialog[open]")) {
       const { x, y, radius } = pointer;
@@ -187,7 +216,8 @@
             const cx = first + i * step;
             const distance = ((cx - x) ** 2 + (cy - y) ** 2) / radius ** 2;
             if (distance >= 1) continue;
-            const light = (1 - distance) ** 2 * clearance(cx, cy, boxes);
+            const profile = pointer.phone ? touchLight(distance, wave) : (1 - distance) ** 2;
+            const light = profile * clearance(cx, cy, boxes);
             if (light > 0.015)
               spots.push({ key: j + "/" + i, left: cx - rect.left, top: cy - rect.top, light });
           }
@@ -212,6 +242,7 @@
         layers.set(band, { root, cells: new Map() });
       }
       const layer = layers.get(band);
+      layer.root.classList.toggle("touch-spot", !!pointer.phone);
       const next = new Map();
       for (const { key, left, top, light } of spots) {
         let cell = layer.cells.get(key);
@@ -229,9 +260,20 @@
           cell.due = now + interval();
         }
         const dim = Math.min(1, (cell.due - now) / 175, (now - (cell.changed ?? -Infinity)) / 175);
-        el.style.left = left + "px";
-        el.style.top = top + "px";
-        el.style.opacity = (0.84 * light * intensity * dim).toFixed(3);
+        if (cell.left !== left || cell.top !== top) {
+          el.style.left = left + "px";
+          el.style.top = top + "px";
+          cell.left = left;
+          cell.top = top;
+        }
+        if (pointer.phone) {
+          // Use one transform per glyph only while the crest is passing.
+          el.style.scale = light > 0.92 ? (1 + (light - 0.92) * 0.55).toFixed(3) : "";
+        } else if (el.style.scale) {
+          el.style.scale = "";
+        }
+        const brightness = pointer.phone ? Math.min(1, light) : 0.84 * light;
+        el.style.opacity = (brightness * intensity * dim).toFixed(3);
         next.set(key, cell);
         layer.cells.delete(key);
       }
@@ -243,28 +285,32 @@
   function animate(now) {
     frame = requestAnimationFrame(animate);
     // Follow movement at display cadence. Idle symbol changes need only 30 fps.
-    const moving = pointer && (pointer !== lastPointer || scrollY !== lastScroll);
+    const scroll = scrollY;
+    const moving = pointer && (pointer !== lastPointer || scroll !== lastScroll);
+    const wave = pointer?.phone ? (now - pointer.start) / rippleTime : Infinity;
     if (!moving && now - lastPaint < 32) return;
     lastPointer = pointer;
-    lastScroll = scrollY;
+    lastScroll = scroll;
     lastPaint = now;
     if (pointer && now >= pointer.until) pointer = null;
-    const intensity = pointer ? Math.min(1, (pointer.until - now) / 520) : 0;
-    if (pointer || layers.size) spotlight(now, intensity);
-    const top = scrollY * scale;
+    const intensity = pointer ? Math.min(1, (pointer.until - now) / fadeOut) : 0;
+    const top = scroll * scale;
+    const bottom = top + innerHeight * scale;
     // Animate just the visible rows and a small buffer. Stale rows rejoin
     // on independent timers so a quick scroll never triggers a mass flip.
     for (const cell of lit) {
-      if (cell.y < top - pitch || cell.y > top + innerHeight * scale) paint(cell);
+      if (cell.y < top - pitch || cell.y > bottom) paint(cell);
     }
     for (const cell of cells) {
-      if (cell.y < top - pitch || cell.y > top + innerHeight * scale) continue;
+      if (cell.y < top - pitch || cell.y > bottom) continue;
       let light = 0;
       if (pointer) {
         const dx = cell.x + pitch / 2 - pointer.x * scale;
         const dy = cell.y + pitch / 2 - pointer.y * scale - top;
         const distance = (dx * dx + dy * dy) / (pointer.radius * scale) ** 2;
-        if (distance < 1) light = (1 - distance) ** 2 * intensity;
+        if (distance < 1) {
+          light = (pointer.phone ? touchLight(distance, wave) : (1 - distance) ** 2) * intensity;
+        }
       }
       const elapsed = now - cell.due;
       if (elapsed < 0 && cell.light === light) continue;
@@ -281,6 +327,8 @@
       }
       paint(cell, opacity, light);
     }
+    // Update DOM layers last so canvas work cannot force a second layout.
+    if (pointer || layers.size) spotlight(now, intensity, wave);
   }
 
   function illuminate(e) {
@@ -293,11 +341,22 @@
   function touch(e) {
     if (reduced.matches || e.touches.length > 1 || e.type === "touchcancel") {
       pointer = null;
-    } else if (e.touches.length === 1) {
+    } else if (e.type === "touchstart") {
       const finger = e.touches[0];
-      pointer = { x: finger.clientX, y: finger.clientY, radius: 104, until: Infinity };
-    } else if (pointer) {
-      pointer.until = performance.now() + 1000;
+      const phone = grid?.phone;
+      pointer = {
+        phone,
+        start: performance.now(),
+        x: finger.clientX,
+        y: finger.clientY - (phone ? lift : 0),
+        radius: phone ? touchRadius : 104,
+        until: Infinity,
+      };
+    } else if (pointer && e.type === "touchmove") {
+      const finger = e.touches[0];
+      pointer = { ...pointer, x: finger.clientX, y: finger.clientY - (pointer.phone ? lift : 0) };
+    } else if (pointer && !e.touches.length) {
+      pointer.until = performance.now() + (pointer.phone ? 2000 + fadeOut : 1000);
     }
   }
   function syncMotion() {
