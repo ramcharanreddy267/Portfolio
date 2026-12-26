@@ -1,44 +1,24 @@
-// A single, page-sized canvas. Cell positions are in document coordinates.
+// Only create currency glyphs inside the active mouse or touch spotlight.
 (async () => {
   const symbols = "₹$€£¥₩₽₺₫฿";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const canvas = document.createElement("canvas");
-  canvas.className = "currency-grid";
-  canvas.setAttribute("aria-hidden", "true");
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
   try {
     await document.fonts.load("11px Currency", symbols);
   } catch {
     return;
   }
-  document.body.prepend(canvas);
 
   const fade = 160;
   const random = (n) => Math.floor(Math.random() * n);
   const interval = () => 500 + random(501);
   const bands = [...document.querySelectorAll(".home main > section, .case main > .wrap > *, footer")];
-  let cells = [],
-    lastLayout,
-    grid,
-    pitch,
-    scale;
-  let ink,
-    glow,
-    boost,
-    pointer,
-    frame,
-    lastPointer,
-    lastScroll,
-    lastPaint = 0;
-  const lit = new Set();
+  let grid, pointer, frame, lastPointer, lastScroll, lastPaint = 0;
   const touchRadius = 140;
   const lift = 44;
   const fadeOut = 520;
   const rippleTime = 640;
 
   // Brighten and enlarge successive rings without moving glyphs into content.
-  // The same wave crosses the permanent canvas rows and the gaps between them.
   function touchLight(distance, wave) {
     const d = Math.sqrt(distance);
     const edge = Math.min(1, (1 - d) * 2.8);
@@ -47,103 +27,15 @@
     return edge * (fill + (1.32 - fill) * crest);
   }
 
-  function paint(cell, opacity = 1, light = 0) {
-    const { x, y } = cell;
-    ctx.clearRect(x, y, pitch, pitch);
-    ctx.fillStyle = light ? glow : ink;
-    const strength = cell.ink + boost;
-    const touch = light && pointer?.phone;
-    ctx.globalAlpha = Math.min(1, strength + light * (touch ? 0.8 : 0.54)) * opacity;
-    const cx = x + pitch / 2;
-    const cy = y + pitch / 2;
-    if (touch || (light && pointer?.mouse)) {
-      // Scale the loaded font in place without resolving a new font for every cell.
-      const zoom = 1 + light * (touch ? 0.8 : 0.4);
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(zoom, zoom);
-      ctx.fillText(symbols[cell.index], 0, 0);
-      ctx.restore();
-    } else {
-      ctx.fillText(symbols[cell.index], cx, cy);
-    }
-    if (light) lit.add(cell);
-    else if (cell.light) lit.delete(cell);
-    cell.light = light;
-  }
-
-  function palette() {
-    const style = getComputedStyle(document.documentElement);
-    boost = document.documentElement.dataset.theme === "light" ? 0.18 : 0.065;
-    ink = style.getPropertyValue("--grid-ink").trim();
-    glow = style.getPropertyValue("--grid-glow").trim();
-    for (const cell of cells) paint(cell);
-  }
-
   function layout() {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    if (!width || !height) return;
+    const width = document.body.clientWidth;
     const phone = width <= 740 || (matchMedia("(pointer:coarse)").matches && innerHeight < 600);
-    // Limit bitmap memory on long case studies and high-density screens.
-    const limit = Math.min(
-      devicePixelRatio || 1,
-      2,
-      8192 / Math.max(width, height),
-      Math.sqrt(10000000 / (width * height)),
-    );
-    // Snap the bitmap resolution, keeping the CSS grid spacing constant.
-    // A change in report height should not move glyphs at the top of the page.
     const step = phone ? 24 : 22;
-    const size = Math.max(1, Math.floor(step * limit));
-    scale = size / step;
-    const w = Math.round(width * scale),
-      h = Math.round(height * scale);
-    // Place glyphs only in the padding where two bands meet. Leave the
-    // reading area, the skyline and both outer margins completely clear.
-    const origin = canvas.getBoundingClientRect().top;
-    const edges = bands
-      .filter((b) => b.offsetHeight)
-      .map((b) => Math.round(b.getBoundingClientRect().top - origin));
-    const margin = Math.ceil(document.querySelector("header .wrap")?.getBoundingClientRect().left || 16);
-    const signature = [w, h, size, step, margin, ...edges].join("/");
-    if (lastLayout === signature) return;
-    lastLayout = signature;
-    canvas.width = w;
-    canvas.height = h;
-    pitch = size;
-    ctx.font = Math.round((phone ? 10 : 11) * scale) + "px Currency";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    const now = performance.now();
-    const previous = cells;
+    const margin = Math.ceil(header?.querySelector(".wrap")?.getBoundingClientRect().left || 16);
     const count = Math.floor((width - 2 * margin) / step);
-    const start = Math.round((w - count * pitch) / 2);
-    grid = { step, phone, first: (start + pitch / 2) / scale };
-    cells = [];
-    lit.clear();
-    for (const edge of edges) {
-      const center = Math.round(edge * scale);
-      const rows = phone ? [0] : [-0.5, 0.5];
-      for (const row of rows) {
-        const y = center + Math.round((row - 0.5) * pitch);
-        for (let column = 0; column < count; column++) {
-          const cell = previous[cells.length] || {
-            index: random(symbols.length),
-            ink: 0.19 + Math.random() * 0.13,
-            due: now + interval(),
-          };
-          cell.x = start + column * pitch;
-          cell.y = y;
-          cells.push(cell);
-          paint(cell);
-        }
-      }
-    }
+    grid = { step, phone, first: (width - (count - 1) * step) / 2 };
   }
 
-  // The original canvas sits behind the frosted bands. Temporary glyphs
-  // sit just inside each band, above its frost but below the reading layer.
   const header = document.querySelector("header");
   const surfaces = header ? [header, ...bands] : bands;
   const layers = new Map();
@@ -283,13 +175,10 @@
         if (!rect.height || rect.top > y + radius || rect.bottom < y - radius) continue;
         const protectedAreas = exclusions(band);
         const spots = [];
-        // Fit whole rows between the existing canvas rows at each seam.
         const rows = Math.max(1, Math.round(rect.height / step));
         const spacing = rect.height / rows;
         const offset = grid.phone && band !== header ? 0 : 0.5;
-        const start = band === header ? 0 : 1;
-        const end = band === header || band.matches("footer") || !offset ? rows : rows - 1;
-        for (let j = Math.max(start, Math.floor((y - radius - rect.top) / spacing)); j < end; j++) {
+        for (let j = Math.max(0, Math.floor((y - radius - rect.top) / spacing)); j < rows; j++) {
           const cy = rect.top + (j + offset) * spacing;
           if (cy > y + radius) break;
           if (band !== header && cy < bar + 10) continue;
@@ -367,26 +256,23 @@
     }
   }
 
-  // Use the same random cadence for background rows and the spotlight.
   function cycle(cell, now) {
     if (now >= cell.due) {
       cell.index = (cell.index + 1 + random(symbols.length - 1)) % symbols.length;
-      // Keep the clock independent of frame rate. Skip the fade-in for
-      // long-overdue rows when they come back into view.
+      // Keep the clock independent of frame rate.
       cell.changed = Math.max(cell.due, now - fade / 2);
       cell.due = cell.changed + interval();
-      if (cell.el) cell.el.dataset.glyph = symbols[cell.index];
-      else cell.opacity = undefined;
+      cell.el.dataset.glyph = symbols[cell.index];
     }
     return Math.min(1, (cell.due - now) / (fade / 2), (now - (cell.changed ?? -Infinity)) / (fade / 2));
   }
 
   function animate(now) {
-    frame = requestAnimationFrame(animate);
+    frame = pointer ? requestAnimationFrame(animate) : null;
     // Follow movement at display cadence. Idle symbol changes need only 30 fps.
     const scroll = scrollY;
     const moving = pointer && (pointer !== lastPointer || scroll !== lastScroll);
-    if (!moving && now - lastPaint < 32) return;
+    if (pointer && !moving && now - lastPaint < 32) return;
     lastPointer = pointer;
     lastScroll = scroll;
     lastPaint = now;
@@ -400,36 +286,17 @@
     }
     const wave = pointer?.wave ?? Infinity;
     const intensity = pointer ? Math.min(1, (pointer.until - now) / fadeOut) : 0;
-    const top = scroll * scale;
-    const bottom = top + innerHeight * scale;
-    // Animate just the visible rows and a small buffer. Stale rows rejoin
-    // on independent timers so a quick scroll never triggers a mass flip.
-    for (const cell of lit) {
-      if (cell.y < top - pitch || cell.y > bottom) paint(cell);
-    }
-    for (const cell of cells) {
-      if (cell.y < top - pitch || cell.y > bottom) continue;
-      let light = 0;
-      if (pointer) {
-        const dx = cell.x + pitch / 2 - pointer.x * scale;
-        const dy = cell.y + pitch / 2 - pointer.y * scale - top;
-        const distance = (dx * dx + dy * dy) / (pointer.radius * scale) ** 2;
-        if (distance < 1) {
-          light = (pointer.phone ? touchLight(distance, wave) : (1 - distance) ** 2) * intensity;
-        }
-      }
-      const opacity = cycle(cell, now);
-      if (opacity === 1 && cell.opacity === 1 && cell.light === light) continue;
-      cell.opacity = opacity;
-      paint(cell, opacity, light);
-    }
-    // Update DOM layers last so canvas work cannot force a second layout.
     if (pointer || layers.size) spotlight(now, intensity, wave);
+  }
+
+  function start() {
+    if (pointer && frame == null) frame = requestAnimationFrame(animate);
   }
 
   function illuminate(e) {
     if (reduced.matches || e.pointerType !== "mouse") return;
     pointer = { x: e.clientX, y: e.clientY, radius: 164, mouse: true, until: Infinity };
+    start();
   }
 
   // Browsers cancel pointer events once native scrolling starts. Passive
@@ -449,6 +316,7 @@
         radius: phone ? touchRadius : 104,
         until: Infinity,
       };
+      start();
     } else if (pointer && e.type === "touchmove") {
       const finger = e.touches[0];
       pointer = { ...pointer, x: finger.clientX, y: finger.clientY - (pointer.phone ? lift : 0) };
@@ -458,21 +326,12 @@
   }
   function syncMotion() {
     cancelAnimationFrame(frame);
+    frame = null;
     pointer = null;
     spotlight(0, 0);
-    if (document.hidden) return;
-    if (reduced.matches) {
-      for (const cell of cells) paint(cell);
-    } else {
-      frame = requestAnimationFrame(animate);
-    }
   }
-  palette();
   layout();
-  const observer = new ResizeObserver(layout);
-  observer.observe(canvas);
-  for (const band of bands) observer.observe(band);
-  window.addEventListener("themechange", palette);
+  new ResizeObserver(layout).observe(document.body);
   window.addEventListener("resize", layout, { passive: true });
   window.addEventListener("pointermove", illuminate, { passive: true });
   window.addEventListener("pointerdown", illuminate, { passive: true });
@@ -485,5 +344,4 @@
   window.addEventListener("blur", () => (pointer = null));
   document.addEventListener("visibilitychange", syncMotion);
   reduced.addEventListener("change", syncMotion);
-  syncMotion();
 })();

@@ -9,14 +9,6 @@ body {
   min-height: 100vh;
   isolation: isolate;
 }
-.currency-grid {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-}
 .currency-spot {
   position: absolute;
   inset: 0;
@@ -56,11 +48,6 @@ footer .currency-spot + .wrap {
 }
 @media print, (prefers-reduced-motion: reduce) {
   .currency-spot {
-    display: none;
-  }
-}
-@media print {
-  .currency-grid {
     display: none;
   }
 }
@@ -978,7 +965,7 @@ footer {
   --blend: clamp(72px, 7vw, 104px);
   padding-block: calc(var(--blend) + 12px) var(--air);
 }
-/* The navy wash sits below the same scrolling grid as the main content. */
+/* Blend the navy footer into the last section. */
 footer::before {
   content: "";
   position: absolute;
