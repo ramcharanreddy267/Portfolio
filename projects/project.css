@@ -25,9 +25,10 @@
   font-weight: 400;
 }
 .case h1 {
-  font-size: clamp(43px, 4.55vw, 92px);
+  font-size: clamp(36px, 4vw, 70px);
   margin: 26px 0 10px;
-  line-height: 1;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 .case main p {
   color: #415364;
@@ -65,7 +66,7 @@
   color: var(--navy);
 }
 .case main h2 {
-  font-size: clamp(29px, 2.52vw, 48px);
+  font-size: clamp(26px, 2.15vw, 38px);
   letter-spacing: -0.03em;
 }
 .finding h2 {
@@ -79,7 +80,7 @@
   scroll-margin-top: 2px;
 }
 .case main .controls h2 {
-  font-size: clamp(24px, 2vw, 31px);
+  font-size: clamp(21px, 1.85vw, 29px);
   padding-top: 4px;
 }
 .controls .row {
@@ -92,7 +93,7 @@
   gap: 5px;
   color: var(--teal);
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
   padding-block: 8px;
 }
 .reset:hover {
@@ -107,10 +108,25 @@
   color: var(--teal);
   font-size: 14px;
   text-align: right;
-  font-weight: 680;
 }
-.simulation {
+.field output,
+.results:not(.breakdown),
+.chart button,
+.inspect.shown,
+.plot button {
+  font-family: var(--font-mono);
+  font-weight: 450;
   font-variant-numeric: tabular-nums;
+}
+.field label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.chart button {
+  line-height: 1.35;
+}
+.periods b {
+  font-weight: 500;
 }
 .field input {
   margin: 5px 0 0;
@@ -158,12 +174,12 @@
   display: block;
   color: var(--navy);
   font-size: clamp(22px, 2.2vw, 34px);
-  letter-spacing: -0.04em;
-  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-weight: 500;
 }
 .case h3 {
-  font: 650 15px var(--sans);
-  letter-spacing: 0;
+  font: 600 16px/1.25 var(--font-heading);
+  letter-spacing: -0.03em;
   margin: 18px 0 6px;
 }
 .chart button {
@@ -178,7 +194,7 @@
 }
 .chart strong {
   text-align: right;
-  font-weight: 600;
+  font-weight: 500;
 }
 .track {
   position: relative;
@@ -208,7 +224,7 @@
 }
 .chart .selected {
   color: var(--teal);
-  font-weight: 700;
+  font-weight: 500;
 }
 .chart .inspected {
   background: var(--hover, #eef7f4);
@@ -219,7 +235,7 @@
 }
 .case .inspect.shown {
   color: var(--teal);
-  font-weight: 600;
+  font-weight: 500;
 }
 .notes {
   grid-template-columns: repeat(3, 1fr);
@@ -272,7 +288,7 @@
   }
 
   .case h1 {
-    font-size: clamp(30px, 8.4vw, 46px);
+    font-size: clamp(27px, 7.8vw, 42px);
     margin: 22px 0 12px;
   }
   .finding {
@@ -316,6 +332,9 @@
   .numbers strong {
     font-size: clamp(18px, 5.55vw, 26px);
   }
+  .chart button > span:first-child {
+    letter-spacing: -0.03em;
+  }
   .chart button {
     grid-template-columns: 56px 1fr 75px;
     font-size: 12px;
@@ -331,7 +350,7 @@
     font-size: 10px;
   }
   .case main .controls h2 {
-    font-size: 23px;
+    font-size: 21px;
   }
   .case .intro .button .i {
     width: 16px;
@@ -432,7 +451,7 @@
     font-size: 14px;
   }
   .case main h2 {
-    font-size: 27px;
+    font-size: 24px;
   }
   .case main p:not(.point, .unit, .inspect, .eyebrow, .controls p) {
     font-size: 15.5px;
@@ -470,12 +489,13 @@
   color: var(--accent);
 }
 .trend figcaption {
+  font-family: var(--font-mono);
   color: var(--ink);
-  font-weight: 620;
-  font-size: 16px;
+  font-weight: 500;
+  font-size: 15px;
 }
 .trend output {
-  font: 600 14px/1.8 var(--sans);
+  font: 500 14px/1.8 var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 .plot {
@@ -494,8 +514,8 @@
 .plot button {
   flex: 1;
   min-width: 0;
-  font-size: clamp(11px, 1vw, 14px);
-  font-weight: 550;
+  font-size: clamp(10px, 0.93vw, 14px);
+  font-weight: 450;
   color: var(--muted);
   position: relative;
   padding-top: calc(var(--height) + 7px);
@@ -513,7 +533,7 @@
 }
 .plot button[aria-pressed="true"] {
   color: var(--accent);
-  font-weight: 750;
+  font-weight: 500;
 }
 .plot button[aria-pressed="true"]::before {
   width: 20px;
@@ -527,7 +547,8 @@
 .next a:last-child {
   flex-direction: column;
   align-items: end;
-  font: 500 clamp(19px, 2.2vw, 32px)/1.2 var(--serif);
+  font: 600 clamp(17px, 1.85vw, 29px)/1.2 var(--font-heading);
+  letter-spacing: -0.02em;
   gap: 6px;
 }
 .next .eyebrow {
@@ -539,7 +560,7 @@
     gap: 24px;
   }
   .plot button {
-    font-size: clamp(10px, 2.6vw, 13px);
+    font-size: clamp(10px, 2.55vw, 13px);
   }
 }
 @media (max-width: 380px) {
@@ -547,7 +568,7 @@
     font-size: 9px;
   }
   .next a:last-child {
-    font-size: 17px;
+    font-size: 15px;
   }
 }
 

@@ -22,4 +22,5 @@ text and charts before publishing a new version.
 The public site contains research for educational use. The spreadsheet
 tables are base cases. Visitor scenarios do not change those saved values.
 
-DM Sans and Newsreader are self-hosted with their licenses in `assets/`.
+The site self-hosts three WOFF2 families in `assets/` alongside their licences.
+[General Sans Semibold](https://www.fontshare.com/fonts/general-sans) is the original Fontshare webfont for this site. [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) and [Geist Mono](https://github.com/google/fonts/tree/main/ofl/geistmono) are variable fonts from Google Fonts, compressed to WOFF2 using FontTools. The currency effect uses a separate symbol font.

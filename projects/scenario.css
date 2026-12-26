@@ -30,7 +30,7 @@
   flex-direction: column;
 }
 #scenario output {
-  font-size: clamp(18px, 1.55vw, 24px);
+  font-size: clamp(16px, 1.4vw, 22px);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
@@ -50,7 +50,7 @@
   z-index: 4;
   padding: 16px 0 12px;
   background: linear-gradient(var(--wash), var(--wash)), var(--paper);
-  font-weight: 550;
+  font-weight: 450;
 }
 .numbers > div {
   display: flex;
@@ -62,20 +62,19 @@
   flex-basis: 100%;
 }
 #scenario .numbers strong {
-  font-size: clamp(24px, 2.35vw, 36px);
+  font-size: clamp(22px, 2.08vw, 32px);
   line-height: 1.18;
   white-space: nowrap;
 }
 .delta {
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 500;
   white-space: nowrap;
   color: var(--teal);
 }
 .delta span {
   color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
+  font: 500 13px/1.4 var(--font-body);
 }
 #scenario .breakdown h3 {
   margin: 6px 0;
@@ -99,12 +98,12 @@
   margin-bottom: 4px;
 }
 #scenario .sensitivity h2 {
-  font-size: clamp(24px, 1.9vw, 30px);
+  font-size: clamp(22px, 1.75vw, 27px);
   margin-bottom: 4px;
 }
 #scenario .sensitivity p:not(.eyebrow) {
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.65;
   max-width: none;
 }
 #scenario .matrix {
@@ -217,14 +216,14 @@
     flex-wrap: wrap;
   }
   #scenario .field output {
-    font-size: 14px;
+    font-size: 13px;
   }
   #scenario .field input {
     height: 40px;
     margin: 0;
   }
   #scenario .controls p {
-    line-height: 1.5;
+    line-height: 1.65;
   }
   #scenario .numbers,
   #scenario .periods {
@@ -234,7 +233,7 @@
     font-size: clamp(12px, 3.4vw, 14px);
   }
   #scenario .numbers strong {
-    font-size: clamp(18px, 5.45vw, 25px);
+    font-size: clamp(17px, 5vw, 24px);
   }
   .numbers > div {
     flex-direction: column;
@@ -246,7 +245,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     text-align: center;
-    font-weight: 550;
+    font-weight: 450;
     color: var(--muted);
     position: sticky;
     top: var(--pin);
